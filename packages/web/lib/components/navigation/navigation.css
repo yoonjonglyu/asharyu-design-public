@@ -1,0 +1,76 @@
+/* Asharyu Navigation - Precise Docs Spec */
+.ash-navigation {
+  display: flex;
+  align-items: center;
+  background-color: var(--asharyu-color-semantic-background);
+  border: var(--asharyu-stroke-weight-sharp) solid var(--asharyu-color-semantic-border-primary);
+  border-radius: var(--asharyu-radius-gentle);
+  padding: var(--asharyu-spacing-compact) var(--asharyu-spacing-base);
+  box-shadow: var(--asharyu-elevation-dam-muk);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 480px;
+}
+
+.ash-nav-inner {
+  display: flex;
+  width: 100%;
+  justify-content: space-around;
+  align-items: center;
+  gap: var(--asharyu-spacing-base);
+}
+
+.ash-nav-item {
+  background: none;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  padding: var(--asharyu-spacing-fine) var(--asharyu-spacing-moderate);
+  color: var(--asharyu-color-semantic-info-soft);
+  transition: var(--asharyu-interaction-flow-sang-saeng);
+  font-family: var(--asharyu-font-family-sans);
+  position: relative;
+  text-decoration: none;
+}
+
+.ash-nav-item:hover,
+.ash-nav-item.ash-active {
+  color: var(--asharyu-color-semantic-action-primary);
+}
+
+.ash-nav-icon {
+  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ash-nav-label {
+  font-size: var(--asharyu-font-semantic-caption);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.ash-nav-item.ash-active .ash-nav-label {
+  font-weight: 700;
+}
+
+.ash-nav-ink-line {
+  position: absolute;
+  bottom: -4px;
+  left: 20%;
+  right: 20%;
+  height: var(--asharyu-stroke-weight-sharp);
+  background-color: var(--asharyu-color-semantic-action-primary);
+  opacity: 0;
+  transform: scaleX(0);
+  transition: all var(--asharyu-motion-duration-flow) var(--asharyu-motion-ki-un-gentle);
+}
+
+.ash-nav-item.ash-active .ash-nav-ink-line {
+  opacity: 1;
+  transform: scaleX(1);
+}

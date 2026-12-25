@@ -1,0 +1,41 @@
+.ash-box {
+  /* 양(陽): 한지의 미색 배경 */
+  background-color: var(--asharyu-color-semantic-background);
+  color: var(--asharyu-color-semantic-text);
+  box-sizing: border-box;
+  transition: var(--asharyu-interaction-flow-sang-saeng);
+  display: block;
+  position: relative;
+}
+
+/* ✵ 여백(Void) - 정보가 숨 쉬는 깊이 */
+.ash-void-none   { padding: 0; }
+.ash-void-small  { padding: var(--asharyu-font-raw-rem-12); }
+.ash-void-medium { padding: var(--asharyu-font-raw-rem-24); }
+.ash-void-large  { padding: var(--asharyu-font-raw-rem-48); }
+.ash-void-huge   { padding: var(--asharyu-font-raw-rem-64); }
+
+/* 🖌️ 필압(Pressure) - 예리한 묵선의 경계 */
+.ash-pressure-none {
+  border: none;
+}
+
+.ash-pressure-fine {
+  border: var(--asharyu-stroke-weight-sharp) solid var(--asharyu-color-semantic-stroke);
+}
+
+.ash-pressure-bold {
+  border: var(--asharyu-stroke-weight-bold) solid var(--asharyu-color-semantic-stroke);
+}
+
+/* 🖌️ 번짐(Bleed) - 묵선 너머로 퍼지는 기운 */
+.ash-bleed {
+  box-shadow: 0 0 1.2px 0.5px var(--asharyu-color-semantic-bleed-primary);
+}
+
+/* 음(陰) 모드 전환 시 묵빛 배경으로 변화 */
+[data-theme='dark'] .ash-box,
+[data-theme='yin'] .ash-box {
+  background-color: var(--asharyu-color-semantic-background);
+  border-color: var(--asharyu-color-semantic-stroke);
+}

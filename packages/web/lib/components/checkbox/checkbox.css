@@ -1,0 +1,127 @@
+@import '../../../../design-token/dist/index.css';
+
+/* ==========================================================================
+   Asharyu Checkbox Component
+   0.5px 예리한 묵선 프레임, 한지 질감, 목(木) 담청/심묵 인디케이터
+   ========================================================================== */
+
+.ash-checkbox-root {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--asharyu-spacing-compact, 8px);
+  cursor: pointer;
+  user-select: none;
+  font-family: inherit;
+  font-size: var(--asharyu-font-semantic-body2, 14px);
+  color: var(--asharyu-color-semantic-text, #121212);
+  vertical-align: middle;
+}
+
+.ash-checkbox-input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  margin: 0;
+  pointer-events: none;
+}
+
+.ash-checkbox-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  background-color: var(--asharyu-color-semantic-background, #FAFAF7);
+  border: var(--asharyu-stroke-weight-sharp, 0.5px) solid var(--asharyu-color-semantic-border-primary, #CCCCCC);
+  border-radius: var(--asharyu-radius-sharp, 3px);
+  transition:
+    background-color var(--asharyu-motion-duration-decisive, 150ms) ease,
+    border-color var(--asharyu-motion-duration-decisive, 150ms) ease,
+    box-shadow var(--asharyu-motion-duration-decisive, 150ms) ease;
+}
+
+/* 크기 규격 */
+.ash-checkbox-root.ash-size-sm .ash-checkbox-box {
+  width: 16px;
+  height: 16px;
+}
+.ash-checkbox-root.ash-size-sm {
+  font-size: var(--asharyu-font-semantic-caption, 12px);
+}
+
+.ash-checkbox-root.ash-size-md .ash-checkbox-box {
+  width: 20px;
+  height: 20px;
+}
+.ash-checkbox-root.ash-size-md {
+  font-size: var(--asharyu-font-semantic-body2, 14px);
+}
+
+.ash-checkbox-root.ash-size-lg .ash-checkbox-box {
+  width: 24px;
+  height: 24px;
+}
+.ash-checkbox-root.ash-size-lg {
+  font-size: var(--asharyu-font-semantic-body1, 16px);
+}
+
+/* 체크 아이콘 */
+.ash-checkbox-icon {
+  width: 70%;
+  height: 70%;
+  color: #FFFFFF;
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity var(--asharyu-motion-duration-decisive, 150ms) ease,
+    transform var(--asharyu-motion-duration-decisive, 150ms) cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* 체크 상태 (Checked) - 벽(碧) 목(木) 계열 */
+.ash-checkbox-root.ash-variant-byeok.ash-checkbox-checked .ash-checkbox-box {
+  background-color: var(--asharyu-color-semantic-action-primary, #1B65A4);
+  border-color: var(--asharyu-color-semantic-action-primary, #1B65A4);
+}
+
+/* 체크 상태 (Checked) - 묵(墨) 수(水) 계열 */
+.ash-checkbox-root.ash-variant-muk.ash-checkbox-checked .ash-checkbox-box {
+  background-color: var(--asharyu-color-semantic-text, #121212);
+  border-color: var(--asharyu-color-semantic-text, #121212);
+}
+
+.ash-checkbox-root.ash-checkbox-checked .ash-checkbox-icon,
+.ash-checkbox-root.ash-checkbox-indeterminate .ash-checkbox-icon {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* 포커스 시 잉크 번짐 (Bleed) */
+.ash-checkbox-root:focus-within .ash-checkbox-box {
+  box-shadow: 0 0 0 3px rgba(27, 101, 164, 0.2);
+}
+
+.ash-checkbox-root.ash-variant-muk:focus-within .ash-checkbox-box {
+  box-shadow: 0 0 0 3px rgba(18, 18, 18, 0.15);
+}
+
+/* 오류 상태 */
+.ash-checkbox-root.ash-checkbox-error .ash-checkbox-box {
+  border-color: var(--asharyu-color-semantic-danger-primary, #E53935);
+}
+
+/* 비활성화 상태 */
+.ash-checkbox-root.ash-checkbox-disabled {
+  cursor: not-allowed;
+  color: var(--asharyu-color-semantic-info-soft, #8E8E93);
+}
+
+.ash-checkbox-root.ash-checkbox-disabled .ash-checkbox-box {
+  background-color: var(--asharyu-color-semantic-surface-subtle, #F0EFEA);
+  border-color: var(--asharyu-color-semantic-border-primary, #CCCCCC);
+}
+
+.ash-checkbox-root.ash-checkbox-disabled.ash-checkbox-checked .ash-checkbox-box {
+  background-color: var(--asharyu-color-semantic-border-primary, #CCCCCC);
+  border-color: var(--asharyu-color-semantic-border-primary, #CCCCCC);
+}

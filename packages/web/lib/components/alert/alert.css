@@ -1,0 +1,91 @@
+/* Asharyu Alert - Precise Docs Spec */
+.ash-alert {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  padding: var(--asharyu-spacing-base);
+  background-color: var(--asharyu-surface-card, var(--asharyu-color-semantic-background));
+  border: var(--asharyu-stroke-weight-sharp) solid
+    var(--asharyu-surface-card-border, var(--asharyu-color-semantic-border-primary));
+  border-radius: var(--asharyu-radius-gentle);
+  box-shadow: var(--asharyu-elevation-dam-muk);
+  gap: var(--asharyu-spacing-moderate);
+  box-sizing: border-box;
+  overflow: hidden;
+  transition: var(--asharyu-interaction-flow-sang-saeng);
+}
+
+/* 좌측 묵선 강조선 (Ink Line) */
+.ash-alert-ink-line {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--asharyu-stroke-weight-bold);
+  background-color: var(--element-primary, var(--asharyu-color-semantic-action-primary));
+}
+
+.ash-alert-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.ash-alert-title {
+  margin: 0 0 var(--asharyu-spacing-fine) 0;
+  color: var(--asharyu-color-semantic-text);
+  font-size: var(--asharyu-font-semantic-h6);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.ash-alert-description {
+  color: var(--asharyu-color-semantic-info-primary);
+  font-size: var(--asharyu-font-semantic-body2);
+  line-height: var(--asharyu-font-line-height-normal);
+  margin: 0;
+}
+
+.ash-alert-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: var(--asharyu-spacing-fine);
+  color: var(--asharyu-color-semantic-info-soft);
+  font-size: 1.1rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.15s ease;
+}
+
+.ash-alert-close:hover {
+  color: var(--asharyu-color-semantic-text);
+}
+
+/* ✵ 오행(五行) 상태 기운 변조 */
+.ash-alert.ash-variant-wood,
+.ash-alert.ash-variant-primary {
+  --element-primary: var(--asharyu-color-semantic-action-primary);
+}
+
+.ash-alert.ash-variant-fire,
+.ash-alert.ash-variant-danger {
+  --element-primary: var(--asharyu-color-semantic-danger-primary);
+}
+
+.ash-alert.ash-variant-earth,
+.ash-alert.ash-variant-warning {
+  --element-primary: var(--asharyu-color-semantic-status-sub-surface-primary, #d97706);
+}
+
+.ash-alert.ash-variant-water,
+.ash-alert.ash-variant-info {
+  --element-primary: var(--asharyu-color-semantic-info-primary);
+}
+
+.ash-alert.ash-variant-nok,
+.ash-alert.ash-variant-success {
+  --element-primary: var(--asharyu-color-semantic-status-success-primary, #2e7d32);
+}

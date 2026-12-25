@@ -1,0 +1,105 @@
+@import '../../../../design-token/dist/index.css';
+
+/* ==========================================================================
+   Asharyu Textarea Component
+   0.5px 예리한 묵선, 한지 배경 질감, 지혜로운 여백과 기운생동 번짐 포커스
+   ========================================================================== */
+
+.ash-textarea-root {
+  display: inline-flex;
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.ash-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  font-family: inherit;
+  font-size: var(--asharyu-font-semantic-body2, 14px);
+  line-height: var(--asharyu-font-line-height-relaxed, 1.6);
+  color: var(--asharyu-color-semantic-text, #121212);
+  background-color: var(--asharyu-color-semantic-background, #FAFAF7);
+  border: var(--asharyu-stroke-weight-sharp, 0.5px) solid var(--asharyu-color-semantic-border-primary, #CCCCCC);
+  border-radius: var(--asharyu-radius-sharp, 4px);
+  padding: var(--asharyu-spacing-compact, 10px) var(--asharyu-spacing-base, 14px);
+  outline: none;
+  transition:
+    border-color var(--asharyu-motion-duration-decisive, 150ms) var(--asharyu-motion-ki-un-gentle, cubic-bezier(0.4, 0, 0.2, 1)),
+    box-shadow var(--asharyu-motion-duration-decisive, 150ms) var(--asharyu-motion-ki-un-gentle, cubic-bezier(0.4, 0, 0.2, 1)),
+    background-color var(--asharyu-motion-duration-decisive, 150ms) var(--asharyu-motion-ki-un-gentle, cubic-bezier(0.4, 0, 0.2, 1));
+  resize: vertical;
+  min-height: 80px;
+}
+
+.ash-textarea::placeholder {
+  color: var(--asharyu-color-semantic-info-soft, #8E8E93);
+  opacity: 0.8;
+}
+
+/* 크기 변형 (Sizes) */
+.ash-textarea.ash-size-sm {
+  font-size: var(--asharyu-font-semantic-caption, 12px);
+  padding: var(--asharyu-spacing-fine, 6px) var(--asharyu-spacing-compact, 10px);
+  min-height: 64px;
+}
+
+.ash-textarea.ash-size-md {
+  font-size: var(--asharyu-font-semantic-body2, 14px);
+  padding: var(--asharyu-spacing-compact, 10px) var(--asharyu-spacing-base, 14px);
+  min-height: 88px;
+}
+
+.ash-textarea.ash-size-lg {
+  font-size: var(--asharyu-font-semantic-body1, 16px);
+  padding: var(--asharyu-spacing-base, 14px) var(--asharyu-spacing-void, 18px);
+  min-height: 112px;
+}
+
+/* 포커스 및 번짐 (Bleed) - 벽(碧) 청록빛 기운 */
+.ash-textarea-root.ash-variant-byeok .ash-textarea:focus {
+  border-color: var(--asharyu-color-semantic-action-primary, #1B65A4);
+  box-shadow: 0 0 0 3px rgba(27, 101, 164, 0.18);
+}
+
+/* 포커스 및 번짐 (Bleed) - 자(紫) 보랏빛 기운 */
+.ash-textarea-root.ash-variant-ja .ash-textarea:focus {
+  border-color: #7B3FE4;
+  box-shadow: 0 0 0 3px rgba(123, 63, 228, 0.18);
+}
+
+/* 리사이즈 속성 제어 */
+.ash-textarea-resize-none {
+  resize: none;
+}
+
+.ash-textarea-resize-vertical {
+  resize: vertical;
+}
+
+.ash-textarea-resize-horizontal {
+  resize: horizontal;
+}
+
+.ash-textarea-resize-both {
+  resize: both;
+}
+
+/* 오류 상태 (화 火) */
+.ash-textarea-root.ash-textarea-error .ash-textarea {
+  border-color: var(--asharyu-color-semantic-danger-primary, #E53935);
+}
+
+.ash-textarea-root.ash-textarea-error .ash-textarea:focus {
+  border-color: var(--asharyu-color-semantic-danger-primary, #E53935);
+  box-shadow: 0 0 0 3px rgba(229, 57, 53, 0.2);
+}
+
+/* 비활성화 상태 */
+.ash-textarea-root.ash-textarea-disabled .ash-textarea {
+  background-color: var(--asharyu-color-semantic-surface-subtle, #F0EFEA);
+  color: var(--asharyu-color-semantic-info-soft, #8E8E93);
+  border-color: var(--asharyu-color-semantic-border-primary, #CCCCCC);
+  cursor: not-allowed;
+  resize: none;
+}

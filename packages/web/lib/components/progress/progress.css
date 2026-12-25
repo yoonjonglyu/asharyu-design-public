@@ -1,0 +1,85 @@
+.ash-progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--asharyu-font-raw-rem-8);
+  width: 100%;
+}
+
+.ash-progress-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 0 0.125rem;
+}
+
+.ash-progress-track {
+  position: relative;
+  width: 100%;
+  background-color: var(--asharyu-color-semantic-scale-sharp); /* 한지의 결이 느껴지는 보조 배경 */
+  border: var(--asharyu-stroke-weight-sharp) solid var(--asharyu-color-semantic-stroke);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.ash-progress-fill {
+  height: 100%;
+  background-color: var(--element-primary);
+  transition: width var(--asharyu-motion-duration-flow) var(--asharyu-motion-ki-un-gentle);
+  position: relative;
+}
+
+/* 🖌️ 담채의 번짐(Bleed) 효과: 진행의 끝단에서 퍼지는 기운 */
+.ash-progress-fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 4px;
+  background-color: var(--element-primary);
+  filter: blur(1.2px);
+  opacity: 0.8;
+}
+
+/* ✵ 크기(Size) 변주 */
+.ash-size-small .ash-progress-track { height: var(--asharyu-spacing-compact); }
+.ash-size-medium .ash-progress-track { height: var(--asharyu-font-raw-rem-8); }
+.ash-size-large .ash-progress-track { height: var(--asharyu-font-raw-rem-16); }
+
+/* ✵ 오행(五行)의 기운 */
+/* 목(木): 성장 (Action) */
+.ash-progress.ash-variant-wood {
+  --element-primary: var(--asharyu-color-semantic-action-primary);
+}
+/* 화(火): 확산/경고 (Danger) */
+.ash-progress.ash-variant-fire {
+  --element-primary: var(--asharyu-color-semantic-danger-primary);
+}
+/* 토(土): 조화 (Surface) */
+.ash-progress.ash-variant-earth {
+  --element-primary: var(--asharyu-color-semantic-surface-primary);
+}
+/* 금(金): 결단 (Metal) */
+.ash-progress.ash-variant-metal {
+  --element-primary: var(--asharyu-color-semantic-border-deep);
+}
+/* 수(水): 흐름 (Info) */
+.ash-progress.ash-variant-water {
+  --element-primary: var(--asharyu-color-semantic-info-primary);
+}
+/* 녹(綠): 완료 (Success) */
+.ash-progress.ash-variant-nok {
+  --element-primary: var(--asharyu-color-semantic-status-success-primary);
+}
+
+/* 음(陰) 모드에서의 깊이감 조절 */
+[data-theme='dark'] .ash-progress-track,
+[data-theme='yin'] .ash-progress-track {
+  background-color: var(--asharyu-color-semantic-scale-deep);
+  border-color: var(--asharyu-color-semantic-stroke);
+}
+
+[data-theme='dark'] .ash-progress-fill::after,
+[data-theme='yin'] .ash-progress-fill::after {
+  filter: blur(2px);
+}

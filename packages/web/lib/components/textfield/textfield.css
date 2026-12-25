@@ -1,0 +1,12 @@
+/* ==========================================================================
+   Asharyu TextField Component (Composite Molecule)
+   Field(컨테이너) + Input/Textarea(프리미티브)를 조합한 폼 편의 컴포넌트
+   ========================================================================== */
+
+.ash-textfield-root {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 480px;
+  box-sizing: border-box;
+}

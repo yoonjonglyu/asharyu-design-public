@@ -1,0 +1,117 @@
+@import '../../../../design-token/dist/index.css';
+
+/* ==========================================================================
+   Asharyu Select Component
+   0.5px 예리한 묵선, 한지 배경 질감, 절제된 먹선 드롭다운 화살표와 번짐 포커스
+   ========================================================================== */
+
+.ash-select-root {
+  display: inline-flex;
+  position: relative;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.ash-select {
+  width: 100%;
+  box-sizing: border-box;
+  font-family: inherit;
+  color: var(--asharyu-color-semantic-text, #121212);
+  background-color: var(--asharyu-color-semantic-background, #FAFAF7);
+  border: var(--asharyu-stroke-weight-sharp, 0.5px) solid var(--asharyu-color-semantic-border-primary, #CCCCCC);
+  border-radius: var(--asharyu-radius-sharp, 4px);
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  transition:
+    border-color var(--asharyu-motion-duration-decisive, 150ms) var(--asharyu-motion-ki-un-gentle, cubic-bezier(0.4, 0, 0.2, 1)),
+    box-shadow var(--asharyu-motion-duration-decisive, 150ms) var(--asharyu-motion-ki-un-gentle, cubic-bezier(0.4, 0, 0.2, 1)),
+    background-color var(--asharyu-motion-duration-decisive, 150ms) var(--asharyu-motion-ki-un-gentle, cubic-bezier(0.4, 0, 0.2, 1));
+}
+
+/* 크기 규격 (Sizes: Input과 완벽히 동기화) */
+.ash-select.ash-size-sm {
+  height: 32px;
+  font-size: var(--asharyu-font-semantic-caption, 12px);
+  padding: 0 28px 0 var(--asharyu-spacing-compact, 10px);
+}
+
+.ash-select.ash-size-md {
+  height: 40px;
+  font-size: var(--asharyu-font-semantic-body2, 14px);
+  padding: 0 34px 0 var(--asharyu-spacing-base, 14px);
+}
+
+.ash-select.ash-size-lg {
+  height: 48px;
+  font-size: var(--asharyu-font-semantic-body1, 16px);
+  padding: 0 40px 0 var(--asharyu-spacing-void, 18px);
+}
+
+/* 포커스 및 번짐 (Bleed) - 벽(碧) 청록빛 기운 */
+.ash-select-root.ash-variant-byeok .ash-select:focus {
+  border-color: var(--asharyu-color-semantic-action-primary, #1B65A4);
+  box-shadow: 0 0 0 3px rgba(27, 101, 164, 0.18);
+}
+
+/* 포커스 및 번짐 (Bleed) - 자(紫) 보랏빛 기운 */
+.ash-select-root.ash-variant-ja .ash-select:focus {
+  border-color: #7B3FE4;
+  box-shadow: 0 0 0 3px rgba(123, 63, 228, 0.18);
+}
+
+/* 화살표 아이콘 (Chevron) */
+.ash-select-arrow {
+  position: absolute;
+  right: var(--asharyu-spacing-compact, 10px);
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--asharyu-color-semantic-info-primary, #555555);
+  transition: transform var(--asharyu-motion-duration-decisive, 150ms) ease;
+}
+
+.ash-select-root.ash-size-sm .ash-select-arrow {
+  right: 8px;
+  width: 14px;
+  height: 14px;
+}
+
+.ash-select-root.ash-size-md .ash-select-arrow {
+  right: 12px;
+  width: 16px;
+  height: 16px;
+}
+
+.ash-select-root.ash-size-lg .ash-select-arrow {
+  right: 14px;
+  width: 18px;
+  height: 18px;
+}
+
+/* 오류 상태 (화 火) */
+.ash-select-root.ash-select-error .ash-select {
+  border-color: var(--asharyu-color-semantic-danger-primary, #E53935);
+}
+
+.ash-select-root.ash-select-error .ash-select:focus {
+  border-color: var(--asharyu-color-semantic-danger-primary, #E53935);
+  box-shadow: 0 0 0 3px rgba(229, 57, 53, 0.2);
+}
+
+/* 비활성화 상태 */
+.ash-select-root.ash-select-disabled .ash-select {
+  background-color: var(--asharyu-color-semantic-surface-subtle, #F0EFEA);
+  color: var(--asharyu-color-semantic-info-soft, #8E8E93);
+  border-color: var(--asharyu-color-semantic-border-primary, #CCCCCC);
+  cursor: not-allowed;
+}
+
+.ash-select-root.ash-select-disabled .ash-select-arrow {
+  color: var(--asharyu-color-semantic-info-soft, #8E8E93);
+  opacity: 0.6;
+}

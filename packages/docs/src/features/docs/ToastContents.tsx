@@ -1,0 +1,257 @@
+import React, { useState } from 'react';
+import styled from '@emotion/styled';
+import { Toast, Button } from 'asharyu-design-react';
+import { useI18n } from '../../i18n/I18nContext';
+import SpecCodeTabs from '../../components/common/SpecCodeTabs';
+import SpecTable, { PropItem } from '../../components/common/SpecTable';
+
+const Container = styled.div`
+  max-width: 1040px;
+  margin: 0 auto;
+  color: var(--asharyu-color-semantic-text);
+  font-family: var(--asharyu-font-family-sans);
+  padding-bottom: var(--asharyu-spacing-vast);
+`;
+
+const Header = styled.header`
+  padding: var(--asharyu-spacing-vast) 0 var(--asharyu-spacing-spacious);
+  border-bottom: var(--asharyu-stroke-weight-sharp) solid
+    var(--asharyu-color-semantic-border-primary);
+  margin-bottom: var(--asharyu-spacing-spacious);
+`;
+
+const BadgeTag = styled.span`
+  display: inline-flex;
+  align-items: center;
+  gap: var(--asharyu-spacing-compact);
+  padding: 4px 10px;
+  background-color: var(--asharyu-surface-card, rgba(255, 255, 255, 0.88));
+  border: var(--asharyu-stroke-weight-sharp) solid
+    var(--asharyu-color-semantic-action-primary);
+  border-radius: var(--asharyu-radius-delicate);
+  font-size: var(--asharyu-font-semantic-caption);
+  font-family: var(--asharyu-font-family-mono);
+  color: var(--asharyu-color-semantic-action-primary);
+  font-weight: 600;
+  margin-bottom: var(--asharyu-spacing-base);
+`;
+
+const Title = styled.h1`
+  font-size: var(--asharyu-font-semantic-h1);
+  font-family: var(--asharyu-font-family-serif);
+  font-weight: 700;
+  margin: 0 0 var(--asharyu-spacing-moderate) 0;
+  line-height: var(--asharyu-font-line-height-tight);
+
+  & span {
+    color: var(--asharyu-color-semantic-action-primary);
+  }
+`;
+
+const Subtitle = styled.p`
+  font-size: var(--asharyu-font-semantic-h4);
+  color: var(--asharyu-color-semantic-info-primary);
+  line-height: var(--asharyu-font-line-height-relaxed);
+  margin: 0;
+  font-weight: 400;
+  word-break: keep-all;
+`;
+
+const Section = styled.section`
+  margin-bottom: var(--asharyu-spacing-vast);
+`;
+
+const SectionTitle = styled.h2`
+  font-size: var(--asharyu-font-semantic-h2);
+  font-family: var(--asharyu-font-family-serif);
+  font-weight: 600;
+  margin: 0 0 var(--asharyu-spacing-base) 0;
+  display: flex;
+  align-items: center;
+  gap: var(--asharyu-spacing-compact);
+`;
+
+const SectionDesc = styled.p`
+  font-size: var(--asharyu-font-semantic-body1);
+  color: var(--asharyu-color-semantic-info-primary);
+  line-height: var(--asharyu-font-line-height-normal);
+  margin: 0 0 var(--asharyu-spacing-void) 0;
+  word-break: keep-all;
+`;
+
+const DemoSurface = styled.div`
+  padding: var(--asharyu-spacing-spacious);
+  background-color: var(--asharyu-surface-card, rgba(255, 255, 255, 0.88));
+  border: var(--asharyu-stroke-weight-sharp) solid
+    var(--asharyu-surface-card-border, var(--asharyu-color-semantic-border-primary));
+  border-radius: var(--asharyu-radius-gentle);
+  display: flex;
+  flex-direction: column;
+  gap: var(--asharyu-spacing-base);
+  margin-bottom: var(--asharyu-spacing-void);
+`;
+
+const DemoLabel = styled.div`
+  width: 100%;
+  font-size: var(--asharyu-font-semantic-caption);
+  font-family: var(--asharyu-font-family-mono);
+  color: var(--asharyu-color-semantic-info-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+`;
+
+const toastPropsList: PropItem[] = [
+  {
+    name: 'variant',
+    type: "'info' | 'success' | 'warning' | 'danger'",
+    defaultValue: "'info'",
+    description: '오행에 기반한 알림 유형 (info: 수/심묵, success: 목/청록, warning: 토/담황, danger: 화/연적).',
+  },
+  {
+    name: 'title',
+    type: 'string',
+    defaultValue: 'undefined',
+    description: '토스트 상단 강조 제목.',
+  },
+  {
+    name: 'message',
+    type: 'string',
+    defaultValue: 'undefined',
+    description: '토스트 본문 안내 메시지.',
+  },
+  {
+    name: 'closable',
+    type: 'boolean',
+    defaultValue: 'true',
+    description: '우측 상단 닫기 ✕ 버튼 활성화 여부.',
+  },
+  {
+    name: 'onClose',
+    type: '() => void',
+    defaultValue: 'undefined',
+    description: '토스트 닫기 이벤트 콜백입니다.',
+  },
+];
+
+const reactCodeSnippet = `import React from 'react';
+import { Toast, showToast } from 'asharyu-design-react';
+
+export const ToastDemo = () => {
+  return (
+    <div>
+      <Toast
+        variant="success"
+        title="동기화 성공"
+        message="디자인 토큰이 안전하게 보관되었습니다."
+      />
+      <button onClick={() => showToast({ title: '동적 알림', variant: 'info' })}>
+        토스트 띄우기
+      </button>
+    </div>
+  );
+};`;
+
+const webComponentCodeSnippet = `<!-- W3C Custom Element 선언적 사용 -->
+<ash-toast
+  variant="success"
+  title="작업 완료"
+  message="수묵 캔버스가 저장되었습니다."
+></ash-toast>`;
+
+const specCodeSnippet = `import { ComponentSpec } from 'asharyu-design-web';
+
+export const ToastSpec: ComponentSpec<ToastProps, ToastState> = {
+  name: 'ash-toast',
+  defaultProps: { variant: 'info', closable: true },
+  render: (props, state, ctx) => (
+    <div role="alert" className={cx('ash-toast-root', \`ash-toast-\${props.variant}\`)}>
+      ...
+    </div>
+  ),
+};`;
+
+const ToastContents: React.FC = () => {
+  const { t } = useI18n();
+  const [showDemo, setShowDemo] = useState(true);
+
+  return (
+    <Container>
+      <Header>
+        <BadgeTag>{t.componentShowcase.badge} • TOAST SPEC</BadgeTag>
+        <Title>
+          {t.componentShowcase.toastTitle} <span>Spec</span>
+        </Title>
+        <Subtitle>
+          {t.componentShowcase.toastSubtitle}
+        </Subtitle>
+      </Header>
+
+      {/* 1. Live Interactive Demo */}
+      <Section>
+        <SectionTitle>{t.componentShowcase.sectionVariants}</SectionTitle>
+        <SectionDesc>
+          {t.componentShowcase.sectionVariantsDesc}
+        </SectionDesc>
+
+        <DemoSurface>
+          <DemoLabel>Wu-Xing Toast Variants</DemoLabel>
+          <Toast
+            variant="success"
+            title="동기화 완료"
+            message="Figma Variables와 JSON DTCG 토큰이 성공적으로 빌드되었습니다."
+          />
+          <Toast
+            variant="info"
+            title="새로운 소식"
+            message="Asharyu Design Web 컴포넌트 v0.3.0이 릴리즈되었습니다."
+          />
+          <Toast
+            variant="warning"
+            title="주의 안내"
+            message="0.5px 미세 묵선은 고해상도 HiDPI 화면에서 가장 선명하게 표현됩니다."
+          />
+          <Toast
+            variant="danger"
+            title="연결 실패"
+            message="서버와의 상생 연결이 일시적으로 중단되었습니다. 잠시 후 재시도하세요."
+          />
+
+          {showDemo ? (
+            <Toast
+              variant="info"
+              title="닫기 가능한 토스트"
+              message="오른쪽 ✕ 버튼을 누르면 부드럽게 사라집니다."
+              onClose={() => setShowDemo(false)}
+            />
+          ) : (
+            <div style={{ marginTop: '8px' }}>
+              <Button size="small" variant="secondary" onClick={() => setShowDemo(true)}>
+                닫힌 토스트 다시 표시
+              </Button>
+            </div>
+          )}
+        </DemoSurface>
+      </Section>
+
+      {/* 2. Code Tabs */}
+      <Section>
+        <SectionTitle>{t.componentShowcase.sectionCode}</SectionTitle>
+        <SpecCodeTabs
+          componentName="Toast"
+          reactCode={reactCodeSnippet}
+          webComponentCode={webComponentCodeSnippet}
+          specCode={specCodeSnippet}
+        />
+      </Section>
+
+      {/* 3. Spec Table */}
+      <Section>
+        <SectionTitle>{t.componentShowcase.sectionProps}</SectionTitle>
+        <SpecTable items={toastPropsList} />
+      </Section>
+    </Container>
+  );
+};
+
+export default ToastContents;

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Asharyu page recipes</title>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+  <aside class="sidebar">
+    <a class="brand" href="#docs"><span class="seal" aria-hidden="true">印</span> Asharyu <small>2.1</small></a>
+    <nav aria-label="Page examples">
+      <a href="#docs">Documentation</a><a href="#dashboard">Dashboard</a><a href="#form">Form</a><a href="#landing">Landing</a>
+    </nav>
+    <button id="theme" class="secondary" type="button" aria-pressed="false">Dark theme</button>
+  </aside>
+  <main id="main" tabindex="-1">
+    <section data-page="docs">
+      <header class="intro"><span class="eyebrow">DESIGN SYSTEM / GUIDE</span><h1>Quiet by design.</h1><p>Build interfaces with clear boundaries, measured space and restrained color.</p><a class="primary" href="#form">Try the form</a></header>
+      <h2>Design foundations</h2>
+      <div class="grid">
+        <article class="surface"><h3>Sharpness</h3><p>Separate information with fine ink strokes.</p></article>
+        <article class="surface"><h3>Void</h3><p>Leave space for deliberate reading.</p></article>
+        <article class="surface"><h3>Nong-dam</h3><p>Express depth without excessive ornament.</p></article>
+      </div>
+      <h2>Getting started</h2><pre class="surface"><code>import 'asharyu-design-token/index.css';</code></pre>
+    </section>
+    <section data-page="dashboard" hidden>
+      <header class="intro"><span class="eyebrow">EXAMPLE DATA / WEEKLY REVIEW</span><h1>Practice overview</h1><p>A sample dashboard with visible context and measured progress.</p><a class="primary" href="#form">Add a session</a></header>
+      <div class="grid">
+        <article class="surface"><p>Sessions</p><strong class="metric">12</strong><p>Sample weekly count</p></article>
+        <article class="surface"><p>Focus minutes</p><strong class="metric">240</strong><p>Sample weekly total</p></article>
+        <article class="surface"><p>Completion</p><strong class="metric">75%</strong><p>Sample goal progress</p></article>
+      </div><h2>Latest sample sessions</h2><div class="surface table-wrap"><table><caption>Illustrative data only</caption><thead><tr><th scope="col">Practice</th><th scope="col">Duration</th></tr></thead><tbody><tr><td>Reflection</td><td>20 min</td></tr><tr><td>Breathing</td><td>15 min</td></tr></tbody></table></div>
+    </section>
+    <section data-page="form" class="form-page" hidden>
+      <header class="intro"><span class="eyebrow">PRACTICE / ENTRY</span><h1>Record a session</h1><p>This example validates input and records a local demo confirmation.</p></header>
+      <form id="practice" class="surface form">
+        <label for="title">Practice name</label><input required id="title" name="title" autocomplete="off" placeholder="Reflection">
+        <label for="duration">Duration (minutes)</label><input required id="duration" name="duration" type="number" min="1" max="1440" value="20">
+        <button class="primary" type="submit">Record session</button><p id="status" role="status"></p>
+      </form>
+    </section>
+    <section data-page="landing" hidden>
+      <header class="intro hero"><span class="eyebrow">ASHARYU / A QUIET INTERFACE</span><h1>Space to think. Clarity to act.</h1><p>A visual language inspired by ink-wash painting, built for human-centered interfaces.</p><a class="primary" href="#docs">Explore foundations</a></header>
+      <div class="feature-art" role="img" aria-label="Two balanced circular fields, one dark and one light"><div></div><div></div></div>
+      <div class="grid"><article class="surface"><h3>Clarity</h3><p>Every boundary has purpose.</p></article><article class="surface"><h3>Rhythm</h3><p>Space establishes order and breathing room.</p></article><article class="surface"><h3>Balance</h3><p>Color reinforces each action's meaning.</p></article></div>
+    </section>
+  </main>
+</div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

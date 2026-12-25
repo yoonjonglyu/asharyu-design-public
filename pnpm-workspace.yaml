@@ -1,0 +1,10 @@
+packages:
+  - 'packages/*'
+
+# Compatible fixes constrained to advisory-matched versions.
+overrides:
+  cross-spawn@7.0.6: 7.1.1
+  proxy-addr@2.0.7: 2.0.8
+  shell-quote@1.8.4: 1.11.0
+  ws@7.5.11: 7.5.14
+  ws@8.21.0: 8.23.0

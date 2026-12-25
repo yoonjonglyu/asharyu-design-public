@@ -1,0 +1,37 @@
+.ash-layout {
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+/* 🌊 방향 (Direction) */
+.ash-direction-row    { flex-direction: row; }
+.ash-direction-column { flex-direction: column; }
+
+/* ⚖️ 주축 정렬 (Justify) */
+.ash-justify-start   { justify-content: flex-start; }
+.ash-justify-center  { justify-content: center; }
+.ash-justify-end     { justify-content: flex-end; }
+.ash-justify-between { justify-content: space-between; }
+.ash-justify-around  { justify-content: space-around; }
+
+/* 📐 교차축 정렬 (Align) */
+.ash-align-start   { align-items: flex-start; }
+.ash-align-center  { align-items: center; }
+.ash-align-end     { align-items: flex-end; }
+.ash-align-stretch { align-items: stretch; }
+
+/* ✵ 기운의 간격 (Gap) */
+.ash-gap-none   { gap: 0; }
+.ash-gap-small  { gap: var(--asharyu-font-raw-rem-8); }
+.ash-gap-medium { gap: var(--asharyu-font-raw-rem-16); }
+.ash-gap-large  { gap: var(--asharyu-font-raw-rem-32); }
+.ash-gap-huge   { gap: var(--asharyu-font-raw-rem-48); }
+
+/* 🔄 줄바꿈 (Wrap) */
+.ash-wrap { flex-wrap: wrap; }
+
+/* 애니메이션 연결: 상생의 흐름 */
+.ash-layout > * {
+  transition: var(--asharyu-interaction-flow-sang-saeng);
+}

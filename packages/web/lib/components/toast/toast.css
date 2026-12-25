@@ -1,0 +1,104 @@
+@import '../../../../design-token/dist/index.css';
+
+/* ==========================================================================
+   Asharyu Toast Component
+   0.5px 예리한 묵선, 한지 배경과 농담 그림자, 기운생동 부유 알림
+   ========================================================================== */
+
+.ash-toast-root {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--asharyu-spacing-compact, 12px);
+  padding: var(--asharyu-spacing-compact, 12px) var(--asharyu-spacing-base, 16px);
+  background-color: var(--asharyu-color-semantic-background, #FAFAF7);
+  border: var(--asharyu-stroke-weight-sharp, 0.5px) solid var(--asharyu-color-semantic-border-primary, #CCCCCC);
+  border-radius: var(--asharyu-radius-sharp, 4px);
+  box-shadow: var(--asharyu-elevation-jung-muk, 0 4px 16px rgba(0, 0, 0, 0.08));
+  box-sizing: border-box;
+  min-width: 280px;
+  max-width: 420px;
+  font-family: inherit;
+  color: var(--asharyu-color-semantic-text, #121212);
+  transition:
+    transform var(--asharyu-motion-duration-decisive, 200ms) ease,
+    opacity var(--asharyu-motion-duration-decisive, 200ms) ease;
+}
+
+/* 상태 변형 (오행) */
+.ash-toast-info {
+  border-left: 3px solid var(--asharyu-color-semantic-text, #121212);
+}
+
+.ash-toast-success {
+  border-left: 3px solid var(--asharyu-color-semantic-action-primary, #1B65A4);
+}
+
+.ash-toast-warning {
+  border-left: 3px solid #D97706;
+}
+
+.ash-toast-danger {
+  border-left: 3px solid var(--asharyu-color-semantic-danger-primary, #E53935);
+}
+
+/* 아이콘 슬롯 */
+.ash-toast-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.ash-toast-info .ash-toast-icon {
+  color: var(--asharyu-color-semantic-text, #121212);
+}
+.ash-toast-success .ash-toast-icon {
+  color: var(--asharyu-color-semantic-action-primary, #1B65A4);
+}
+.ash-toast-warning .ash-toast-icon {
+  color: #D97706;
+}
+.ash-toast-danger .ash-toast-icon {
+  color: var(--asharyu-color-semantic-danger-primary, #E53935);
+}
+
+/* 콘텐츠 영역 */
+.ash-toast-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ash-toast-title {
+  font-size: var(--asharyu-font-semantic-body2, 14px);
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--asharyu-color-semantic-text, #121212);
+}
+
+.ash-toast-message {
+  font-size: var(--asharyu-font-semantic-caption, 13px);
+  line-height: 1.5;
+  color: var(--asharyu-color-semantic-info-primary, #555555);
+}
+
+/* 닫기 버튼 */
+.ash-toast-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  padding: 2px;
+  cursor: pointer;
+  color: var(--asharyu-color-semantic-info-soft, #8E8E93);
+  border-radius: var(--asharyu-radius-sharp, 2px);
+  outline: none;
+  transition: color var(--asharyu-motion-duration-decisive, 150ms) ease;
+}
+
+.ash-toast-close:hover {
+  color: var(--asharyu-color-semantic-text, #121212);
+}

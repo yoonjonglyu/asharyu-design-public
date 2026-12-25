@@ -1,0 +1,76 @@
+{
+  "name": "asharyu-design-docs",
+  "version": "0.1.0",
+  "description": "Asharyu Design System - Official Documentation Site",
+  "main": "index.js",
+  "scripts": {
+    "dev": "webpack-dev-server --env env=dev",
+    "dev:bundleanalyzer": "npm run dev -- --env addons=bundleanalyzer",
+    "prebuild": "rimraf dist",
+    "build": "cross-env NODE_ENV=production node ./node_modules/webpack/bin/webpack.js --progress --env env=prod && node scripts/copy-public.js",
+    "build:bundleanalyzer": "npm run build -- --env addons=bundleanalyzer",
+    "test": "jest --runInBand"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yoonjonglyu/asharyu-design-public.git",
+    "directory": "packages/docs"
+  },
+  "keywords": [
+    "design-system",
+    "asharyu",
+    "documentation"
+  ],
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/yoonjonglyu/asharyu-design-public/issues"
+  },
+  "homepage": "https://github.com/yoonjonglyu/asharyu-design-public#readme",
+  "dependencies": {
+    "@emotion/react": "^11.10.0",
+    "@emotion/styled": "^11.10.0",
+    "asharyu-design-react": "workspace:*",
+    "asharyu-design-web": "workspace:*",
+    "asharyu-design-token": "workspace:*",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8"
+  },
+  "devDependencies": {
+    "@babel/cli": "^7.17.6",
+    "@babel/core": "^7.17.8",
+    "@babel/plugin-transform-runtime": "^7.18.10",
+    "@babel/preset-env": "^7.16.11",
+    "@babel/preset-react": "^7.18.6",
+    "@babel/preset-typescript": "^7.18.6",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "autoprefixer": "^10.4.4",
+    "babel-jest": "^27.5.1",
+    "babel-loader": "^8.2.4",
+    "chalk": "^4.1.2",
+    "core-js": "^3.21.1",
+    "cross-env": "^7.0.3",
+    "css-loader": "^7.1.5",
+    "eslint": "^8.12.0",
+    "eslint-config-google": "^0.14.0",
+    "eslint-config-prettier": "^8.5.0",
+    "eslint-plugin-prettier": "^4.0.0",
+    "file-loader": "^6.2.0",
+    "html-webpack-plugin": "^5.6.8",
+    "jest": "^27.5.1",
+    "mini-css-extract-plugin": "^2.10.2",
+    "postcss": "^8.5.35",
+    "postcss-loader": "^4.3.0",
+    "prettier": "^2.6.1",
+    "rimraf": "^3.0.2",
+    "style-loader": "^1.3.0",
+    "typescript": "^5.9.3",
+    "webpack": "^5.114.3",
+    "webpack-bundle-analyzer": "^4.5.0",
+    "webpack-cli": "^5.1.4",
+    "webpack-dev-server": "^5.2.7",
+    "webpack-merge": "^5.8.0"
+  },
+  "private": true
+}

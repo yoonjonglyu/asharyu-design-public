@@ -1,0 +1,131 @@
+@import '../../../../design-token/dist/index.css';
+
+/* ==========================================================================
+   Asharyu Switch Component
+   음양(陰陽) 전환의 미학, 0.5px 묵선 트랙, 부드러운 한지 썸 슬라이딩
+   ========================================================================== */
+
+.ash-switch-root {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--asharyu-spacing-compact, 8px);
+  cursor: pointer;
+  user-select: none;
+  font-family: inherit;
+  font-size: var(--asharyu-font-semantic-body2, 14px);
+  color: var(--asharyu-color-semantic-text, #121212);
+  vertical-align: middle;
+}
+
+.ash-switch-input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  margin: 0;
+  pointer-events: none;
+}
+
+/* 트랙 (Track) */
+.ash-switch-track {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  background-color: var(--asharyu-color-semantic-surface-subtle, #EAE8E3);
+  border: var(--asharyu-stroke-weight-sharp, 0.5px) solid var(--asharyu-color-semantic-border-primary, #CCCCCC);
+  border-radius: 9999px;
+  transition:
+    background-color var(--asharyu-motion-duration-decisive, 180ms) ease,
+    border-color var(--asharyu-motion-duration-decisive, 180ms) ease,
+    box-shadow var(--asharyu-motion-duration-decisive, 180ms) ease;
+}
+
+/* 썸 (Thumb) */
+.ash-switch-thumb {
+  position: absolute;
+  border-radius: 50%;
+  background-color: var(--asharyu-color-semantic-background, #FFFFFF);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  transition:
+    transform var(--asharyu-motion-duration-decisive, 180ms) cubic-bezier(0.4, 0, 0.2, 1),
+    background-color var(--asharyu-motion-duration-decisive, 180ms) ease;
+}
+
+/* 크기 규격 (Sizes) */
+/* sm */
+.ash-switch-root.ash-size-sm .ash-switch-track {
+  width: 32px;
+  height: 18px;
+}
+.ash-switch-root.ash-size-sm .ash-switch-thumb {
+  width: 14px;
+  height: 14px;
+  left: 1.5px;
+}
+.ash-switch-root.ash-size-sm.ash-switch-checked .ash-switch-thumb {
+  transform: translateX(14px);
+}
+.ash-switch-root.ash-size-sm {
+  font-size: var(--asharyu-font-semantic-caption, 12px);
+}
+
+/* md (기본) */
+.ash-switch-root.ash-size-md .ash-switch-track {
+  width: 44px;
+  height: 24px;
+}
+.ash-switch-root.ash-size-md .ash-switch-thumb {
+  width: 18px;
+  height: 18px;
+  left: 2px;
+}
+.ash-switch-root.ash-size-md.ash-switch-checked .ash-switch-thumb {
+  transform: translateX(20px);
+}
+.ash-switch-root.ash-size-md {
+  font-size: var(--asharyu-font-semantic-body2, 14px);
+}
+
+/* lg */
+.ash-switch-root.ash-size-lg .ash-switch-track {
+  width: 54px;
+  height: 30px;
+}
+.ash-switch-root.ash-size-lg .ash-switch-thumb {
+  width: 24px;
+  height: 24px;
+  left: 2.5px;
+}
+.ash-switch-root.ash-size-lg.ash-switch-checked .ash-switch-thumb {
+  transform: translateX(24px);
+}
+.ash-switch-root.ash-size-lg {
+  font-size: var(--asharyu-font-semantic-body1, 16px);
+}
+
+/* 켜짐 상태 (Checked / 陽) - 벽(碧) 목(木) */
+.ash-switch-root.ash-variant-byeok.ash-switch-checked .ash-switch-track {
+  background-color: var(--asharyu-color-semantic-action-primary, #1B65A4);
+  border-color: var(--asharyu-color-semantic-action-primary, #1B65A4);
+}
+
+/* 켜짐 상태 (Checked / 陽) - 묵(墨) */
+.ash-switch-root.ash-variant-muk.ash-switch-checked .ash-switch-track {
+  background-color: var(--asharyu-color-semantic-text, #121212);
+  border-color: var(--asharyu-color-semantic-text, #121212);
+}
+
+/* 포커스 시 잉크 번짐 (Bleed) */
+.ash-switch-root:focus-within .ash-switch-track {
+  box-shadow: 0 0 0 3px rgba(27, 101, 164, 0.2);
+}
+.ash-switch-root.ash-variant-muk:focus-within .ash-switch-track {
+  box-shadow: 0 0 0 3px rgba(18, 18, 18, 0.15);
+}
+
+/* 비활성화 상태 */
+.ash-switch-root.ash-switch-disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}

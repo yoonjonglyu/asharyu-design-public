@@ -1,0 +1,63 @@
+# Release candidate
+
+This source snapshot is intended for `yoonjonglyu/asharyu-design-public`. Stage privately, verify CI and confirm the approved public GitHub identity before making the source repository public. Local-only candidates can use a placeholder; the published root uses an approved GitHub noreply identity. Keep the original repository and its history private. npm package publication and site hosting require separate approval and checks.
+
+## Repeat the checks
+
+Use Node 22.17.1, pnpm 10.34.10 and Python 3.9 or later from the workspace root. Use pnpm.cmd on Windows. Set `STORYBOOK_DISABLE_TELEMETRY=1` and, for installed Edge, `ASHARYU_BROWSER_CHANNEL=msedge`. Otherwise provide the Playwright Chromium browser. Run builds in sequence. The local install used a populated store with the additional flags `--offline --package-import-method=copy`.
+
+```sh
+pnpm --version
+pnpm install --frozen-lockfile --ignore-scripts
+pnpm -r why lerna
+pnpm -r why tar
+pnpm run build:docs
+pnpm --filter asharyu-design-token test
+node packages/design-token/syncSkill.js --check
+pnpm run type-check:components
+pnpm --filter asharyu-design-docs exec tsc --noEmit
+pnpm --filter asharyu-design-docs test
+pnpm --filter asharyu-design-web test:browser
+pnpm run test:docs --screenshots
+pnpm --filter asharyu-design-web build-storybook --disable-telemetry
+pnpm --filter asharyu-design-web exec vitest run --maxWorkers=1 --no-file-parallelism
+pnpm run test:consumer --browser --react=18
+pnpm run test:consumer --browser --react=19
+python scripts/verify-archives.py <consumer-18-directory> <consumer-19-directory>
+python scripts/scan-history.py
+git diff --check
+git status --short --branch
+```
+
+Use the temporary directories printed by the two consumer commands as the archive checker arguments. Each run uses pnpm pack for Web and React, then npm with strict peers, no lifecycle scripts and no audit submission. React and React DOM remain peers at `^18.0.0 || ^19.0.0`. Compare generated token CSS, Figma JSON files, root declarations, JS export names and serializable data with the installed registry package. Function implementation equivalence is outside this comparison.
+
+## Dependency review
+
+The pnpm workspace no longer requires Lerna or its tar dependency. There is no tar override or advisory exclusion. To repeat the broad check, download the public [OSV npm database](https://storage.googleapis.com/osv-vulnerabilities/npm/all.zip) separately and run `python scripts/check-advisories.py <downloaded-zip>` locally after installing dependencies. It reads the root lockfile's package versions and compares listed versions and OSV ranges locally. It reports matches or unclassified ranges with a nonzero exit. No repository, dependency list or lockfile is submitted.
+
+The 2026-12-24 database (SHA-256 `c71baf8b7ec6be20922ab091747a6e6460feaba1023767bc69f88745a4a438cb`) originally matched 101 advisory/version pairs across 80 IDs and 26 package names. After the targeted changes below, the same database matched 81 advisory/version pairs (61 unique IDs, 19 names; 47 high, 29 moderate, 4 low and 1 critical pair) in 1,147 locked versions; zero unclassified ranges. The current frozen lockfile is the review boundary. This is a version screen, not proof of exploitability or absence of vulnerability.
+
+### Targeted remediation
+
+- Docs use declarative `BrowserRouter`, `useRoutes`, static navigation targets and client-side rendering. Router 6.30.6 was susceptible to path matching ReDoS even without SSR or data loaders. Router 7.18.8 supersedes the fixed 7.18.3 release, removing GHSA-337j-9hxr-rhxg, GHSA-7m2v-44vx-v55w, GHSA-wrjc-x8rr-h8h6 and GHSA-x8j4-g9rr-8j87 from the lockfile screen. React peer support is unchanged.
+- The docs CSS loader is now 7.1.5 (webpack 5, Node 18.12+). Preserve default CSS Module exports with `namedExport: false`. This removes PostCSS 7 and leaves 8.5.35, avoiding prior source-map file-read findings GHSA-6g55-p6wh-862q and GHSA-r28c-9q8g-f849. Docs production builds disable source maps. The build invokes the actual workspace webpack JS entry using Node instead of a nested Windows command shim, avoiding an observed pnpm `MODULE_NOT_FOUND` while preserving the production environment and webpack arguments.
+- Narrow, semver-compatible lock overrides in `pnpm-workspace.yaml` replace only vulnerable `cross-spawn@7.0.6`, `proxy-addr@2.0.7`, `shell-quote@1.8.4`, `ws@7.5.11` and `ws@8.21.0`, with fixes respectively 7.1.1, 2.0.8, 1.11.0, 7.5.14 and 8.23.0. These are temporary until upstream dependency resolutions select patched releases; they are not advisory exclusions. Review on future upgrades.
+
+### Residual risk boundaries
+
+- Follow the lockfile importers' `dependencies` and transitive `snapshots` (including optional dependencies, then workspace links separately). The token package has one external runtime dependency (`normalize.css`); Web and React have only workspace runtime links plus React peers. The docs app has 70 external resolved runtime nodes. No remaining matched package version occurs in these runtime graphs. The bundled isa-util helper is also outside the matched set. This does not certify generated sites or all dependency code.
+- `websocket-driver@0.7.5` is a critical and high severity dev-server dependency via `sockjs` and `faye-websocket`. The stock `sockjs` range is `^0.7.4`; forcing incompatible 0.8.x would bypass dependency compatibility. Keep dev servers on localhost (webpack config and Storybook script), never expose them to the Internet, and deploy static built files only. Upgrade the dev-server stack when upstream supports a compatible fixed driver; do not host its live endpoint.
+- Other server/network findings (body parser, compression, HTTP proxy, redirect handling, editor integration, URL/schema validation) are development/build tooling, not a request-handling service shipped by this project. The docs app has no proxy backend or SSR server. Keep development builds local, do not pass secrets or private network URLs into third-party tooling, and do not host Storybook dev or webpack dev server.
+- Build-time parser/DoS findings (brace expansion, glob/minimatch, YAML, Browserslist, HTML/CSS selectors, source maps, semver and similar helpers) are confined to tooling with repository-controlled inputs. Public pull requests can still intentionally consume runner resources or execute arbitrary project code. CI uses GitHub-hosted Ubuntu, no `pull_request_target`, no deployment or registry credentials, read-only repository contents, no persisted checkout credential, and install scripts disabled. Never run arbitrary forks on a trusted self-hosted runner or attach release secrets to this test workflow. Treat resource exhaustion as a residual availability risk; review dependency updates before changing CI exposure.
+
+No claim of a clean zero-advisory lockfile is made. Keep the final advisory results, re-run the local screen on dependency changes, and revisit the above dispositions before public hosting, credentialed builds or publishing. Do not publish while rights, ownership, artifacts or serious reachable risks are unresolved.
+
+## Package names and migration
+
+The npm candidates are the unscoped `asharyu-design-web@1.0.0` and `asharyu-design-react@1.0.0`; both target the public npm registry. This does not rename or remove the older scoped Web package in GitHub Packages. Consumers migrating to the new npm series must install the new package names and update JS/CSS imports. `asharyu-design-token@2.1.1` remains unchanged and docs remain private. The GitHub owner and source repository URL are not part of the npm name change.
+
+## Authorization gates
+
+- Review [source provenance and notices](THIRD_PARTY.md), final staged content, credentials, contributor and branding authority. Pattern scans can miss secrets. Verify the intended destination, access, visibility, identity, CI permissions and provenance separately. Local tests alone are not evidence of a remote CI run. Verify the exact source commit in CI before changing visibility; do not infer package publication or site hosting from source publication.
+- Review the exact archives and hashes in the release environment. Verify npm scope, registry, versions, access, dist-tags and provenance. Require separate approval for source publication, package publication and hosting.
+- Release `asharyu-design-web@1.0.0` first. Verify it with a clean registry install. Then release `asharyu-design-react@1.0.0` and repeat both React consumer checks with the registry artifacts. Leave `asharyu-design-token@2.1.1` untouched. Updated skill recipes require a future release.

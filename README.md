@@ -1,0 +1,113 @@
+# Asharyu Design System
+
+<div align="center">
+
+**음양오행(陰陽五行)과 수묵·담채화의 미학을 담은 모던 디자인 시스템**
+*A Modern Korean Aesthetics Design System Inspired by Yin-Yang, Wu Xing, and Ink Wash Painting.*
+
+[English](./packages/design-token/README.md) | [한국어](./packages/design-token/README.ko.md) | [繁體中文](./packages/design-token/README.zh-TW.md) | [日本語](./packages/design-token/README.ja.md)
+
+
+</div>
+
+---
+
+## 🏛️ 모노레포 패키지 구성 (Packages)
+
+본 저장소는 `pnpm` workspace 기반의 모노레포로 구성되어 있습니다:
+
+| 패키지 | 디렉토리 | 설명 | npm 배포명 |
+|---|---|---|---|
+| **Core Design Tokens** | [`packages/design-token`](./packages/design-token) | 오행/오간색, 여백(Void), 농담 그림자, 곡률, 타이포그래피, Figma DTCG 토큰 빌더 | [`asharyu-design-token`](https://www.npmjs.com/package/asharyu-design-token) |
+| **React Components** | [`packages/react-components`](./packages/react-components) | React 18/19, Vite 기반 컴포넌트 라이브러리 | `asharyu-design-react` (release candidate) |
+| **Lightweight Web Components** | [`packages/web`](./packages/web) | Vite 8, 자체 초경량 DOM JSX 런타임 기반 Web 컴포넌트 | `asharyu-design-web` (release candidate) |
+| **Documentation Site** | [`packages/docs`](./packages/docs) | 공식 문서화 사이트 | `asharyu-design-docs` |
+
+---
+
+## 🌸 핵심 미학 및 철학 (Core Philosophy)
+
+1. **예리함 (Sharpness / 묵선)**: 칼로 벤 듯 명확한 0.5px 묵선(`--asharyu-stroke-weight-sharp`)으로 정보의 경계를 짓습니다.
+2. **여백 (Void / 한지의 숨구멍)**: 빽빽한 화면 구성을 지양하고, 정보 사이의 숨구멍(`--asharyu-spacing-void`)을 확보합니다.
+3. **농담의 깊이 (Nong-dam Elevation)**: 강한 인공 그림자 대신 수묵화의 농담(담묵·중묵·농묵)으로 스며드는 자연스러운 깊이감을 만듭니다.
+4. **오행 (Wu Xing)**:
+   - **목 (木, Wood)**: Action (실행, 주 버튼, 시작)
+   - **화 (火, Fire)**: Danger (경고, 삭제, 긴장감)
+   - **토 (土, Earth)**: Surface (카드, 컨테이너, 머무르는 공간)
+   - **금 (金, Metal)**: Border (경계선, 보조 버튼, 단단한 결단)
+   - **수 (水, Water)**: Info (안내, 네비게이션, 흐름)
+
+---
+
+## 🎨 Figma 디자인 토큰 연동 (Tokens Studio)
+
+`packages/design-token`을 빌드하면 Figma와 완벽히 호환되는 토큰 파일이 자동 생성됩니다:
+
+- **Tokens Studio / W3C DTCG 규격**: `packages/design-token/dist/tokens.json`
+  - `global` (Raw colors, spacing, radius, typography, stroke, elevation, z-index)
+  - `light` / `dark` 시맨틱 세트 자동 분리
+- **Figma Variables REST API 포맷**: `packages/design-token/dist/figma-variables.json`
+
+---
+
+## 🤖 AI 에이전트 연동 (Antigravity & Skills)
+
+본 저장소는 **Antigravity AI Agent** 및 주요 LLM과 원활하게 페어 프로그래밍할 수 있도록 커스텀 스킬과 룰을 내장하고 있습니다:
+
+- **에이전트 룰**: [`.agents/rules/asharyu-design-system.md`](./.agents/rules/asharyu-design-system.md) (하드코딩 금지, 오행 원칙 강제)
+- **에이전트 스킬**: [`.agents/skills/asharyu-design-system/`](./.agents/skills/asharyu-design-system/)
+  - [`SKILL.md`](./.agents/skills/asharyu-design-system/SKILL.md): 온디맨드 컴포넌트 설계/구현 가이드
+  - [`references/tokens.md`](./.agents/skills/asharyu-design-system/references/tokens.md): 전체 CSS 변수 및 Figma 토큰 사전
+  - [`references/components.md`](./.agents/skills/asharyu-design-system/references/components.md): Web/React 컴포넌트 API 및 스타일 가이드
+  - [`references/page-recipes.md`](./.agents/skills/asharyu-design-system/references/page-recipes.md): Docs, Dashboard, Form, Landing 전체 화면 설계 및 실제 실행 예제
+- Skill 배포 복사본 검증: `node packages/design-token/syncSkill.js --check`
+- **포터블 배포 패키지**: [`asharyu-design-system.skill`](./asharyu-design-system.skill) (IDE 스킬 임포트용)
+
+---
+
+## Local source snapshot
+
+The proposed GitHub destination is `yoonjonglyu/asharyu-design-public`. Repository metadata describes the intended location. Availability and publishing access are unverified. No remote is required for development.
+
+Use Node 22 and pnpm 10.34.10. This workspace retired Lerna. Keep versions in package manifests, run filtered pnpm scripts and use pnpm pack for each component package. The root lockfile is authoritative.
+
+Read [local validation and release gates](RELEASE.md) and [source and dependency notices](THIRD_PARTY.md) before distribution.
+
+## 🚀 Component release candidate
+
+The existing `asharyu-design-token@2.1.1` contract remains compatible. Web and React packages are candidates for public npm publication; npm availability for these component packages is not asserted until release is verified.
+
+After publication, load the tokens and **one** component stylesheet at application entry:
+
+```ts
+import 'asharyu-design-token/index.css';
+import 'asharyu-design-web/styles.css'; // Vanilla DOM/custom elements
+// React instead: import 'asharyu-design-react/styles.css';
+```
+
+- Web: ESM/CJS runtime, browser UMD bundle and explicit CSS entry. Custom elements register only in the browser; the DOM-producing functions require a browser.
+- React: React 18/19 peer dependencies, server-safe module imports; interactive components should be used from client boundaries in frameworks such as Next.js.
+- Vue/Svelte: native custom-element consumption, not separately shipped adapters.
+- The updated AI skill includes complete-page recipes and visual review steps; the local skill is newer than the published token package until a separate release.
+
+## 🛠️ 개발 명령어 (Developer Commands)
+
+```bash
+# 전체 워크스페이스 의존성 설치
+pnpm install --frozen-lockfile --ignore-scripts
+
+# 디자인 토큰 빌드 (dist/index.css, dist/tokens.json, dist/figma-variables.json 동시 생성)
+pnpm --filter asharyu-design-token build
+
+# 토큰 무결성, WCAG AAA 명도 대비, 피그마 토큰 무결성 테스트 (100% Pass)
+pnpm --filter asharyu-design-token test
+
+# 전체 패키지 빌드
+pnpm run build:docs
+```
+
+---
+
+## 📄 라이선스 (License)
+
+The design-token, Web and React packages use [Apache 2.0](./LICENSE). The documentation application retains its original [MIT license](./packages/docs/LICENSE).

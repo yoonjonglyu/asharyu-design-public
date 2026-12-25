@@ -1,0 +1,114 @@
+.ash-typography {
+  /* 음(陰): 심연의 묵빛 텍스트 */
+  color: var(--asharyu-color-semantic-text);
+  font-family: inherit; /* 시스템 폰트 상속 */
+  line-height: 1.5; /* 예리한 획의 가독성 */
+  margin: 0; /* 기본 마진 제거 */
+  transition: var(--asharyu-interaction-flow-sang-saeng); /* 부드러운 기운 변화 */
+}
+
+/* ✵ 정보의 계층 (Hierarchy) - 묵선의 굵기와 크기 */
+
+/* 헤딩 (Heading) - 굵고 명확한 필치 */
+.ash-typography-variant-h1 {
+  font-size: var(--asharyu-font-semantic-h1);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.ash-typography-variant-h2 {
+  font-size: var(--asharyu-font-semantic-h2);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.ash-typography-variant-h3 {
+  font-size: var(--asharyu-font-semantic-h3);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.ash-typography-variant-h4 {
+  font-size: var(--asharyu-font-semantic-h4);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.ash-typography-variant-h5 {
+  font-size: var(--asharyu-font-semantic-h5);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.ash-typography-variant-h6 {
+  font-size: var(--asharyu-font-semantic-h6);
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+/* 서브타이틀 (Subtitle) - 부드러운 안내 */
+.ash-typography-variant-subtitle1 {
+  font-size: var(--asharyu-font-semantic-subtitle1);
+  font-weight: 500;
+  line-height: 1.5;
+  opacity: 0.9;
+}
+
+.ash-typography-variant-subtitle2 {
+  font-size: var(--asharyu-font-semantic-subtitle2);
+  font-weight: 500;
+  line-height: 1.5;
+  opacity: 0.85;
+}
+
+.ash-typography-variant-subtitle3 {
+  font-size: var(--asharyu-font-semantic-subtitle3);
+  font-weight: 500;
+  line-height: 1.5;
+  opacity: 0.8;
+}
+
+/* 본문 (Body) - 정보의 흐름 */
+.ash-typography-variant-body1 {
+  font-size: var(--asharyu-font-semantic-body1);
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.ash-typography-variant-body2 {
+  font-size: var(--asharyu-font-semantic-body2);
+  font-weight: 400;
+  line-height: 1.6;
+  opacity: 0.9;
+}
+
+.ash-typography-variant-body3 {
+  font-size: var(--asharyu-font-semantic-body3);
+  font-weight: 400;
+  line-height: 1.6;
+  opacity: 0.85;
+}
+
+/* 버튼 (Button) */
+.ash-typography-variant-button {
+  font-size: var(--asharyu-font-semantic-button);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* 캡션 (Caption) */
+.ash-typography-variant-caption {
+  font-size: var(--asharyu-font-semantic-caption);
+  font-weight: 400;
+  opacity: 0.7;
+}
+
+/* 오버라인 (Overline) */
+.ash-typography-variant-overline {
+  font-size: var(--asharyu-font-semantic-overline);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  opacity: 0.6;
+}

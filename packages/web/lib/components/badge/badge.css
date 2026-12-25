@@ -1,0 +1,103 @@
+/* ==========================================================================
+   Asharyu Badge - Zero Layout Shift & High Contrast Aesthetics
+   ========================================================================== */
+
+/* W3C Custom Element Host */
+ash-badge {
+  display: inline-flex;
+  vertical-align: middle;
+  box-sizing: border-box;
+}
+
+ash-badge .ash-badge {
+  width: 100%;
+}
+
+/* Base Badge */
+.ash-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  gap: var(--asharyu-spacing-compact, 6px);
+  border-radius: var(--asharyu-radius-delicate, 4px);
+  font-family: var(--asharyu-font-family-mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  box-sizing: border-box;
+  /* 테두리 두께 1px 영구 고정: 크기 변동(Layout Shift) 방지 */
+  border-width: 1px;
+  border-style: solid;
+  line-height: 1;
+  user-select: none;
+}
+
+/* ✵ 크기 (Strict Height: DOM 정렬 및 라인 높이 안정성 보장) */
+.ash-badge.ash-size-sm,
+.ash-badge.ash-size-small {
+  height: 22px;
+  padding: 0 8px;
+  font-size: 11px;
+}
+
+.ash-badge.ash-size-md,
+.ash-badge.ash-size-medium {
+  height: 26px;
+  padding: 0 10px;
+  font-size: 12px;
+}
+
+/* ✵ 변형 (Variants - 선명한 틴트 배경 & 초고대비 텍스트 / WCAG AAA 준수) */
+
+/* 1. 목(木) - Wood / Action (선명한 쪽빛 / 담청) */
+.ash-badge.ash-variant-wood,
+.ash-badge.ash-variant-primary {
+  background-color: #ecf3f8;
+  border-color: #4b7496;
+  color: #153249;
+}
+
+/* 2. 화(火) - Fire / Danger (선명한 홍색 / 연적) */
+.ash-badge.ash-variant-fire,
+.ash-badge.ash-variant-danger {
+  background-color: #fdf0f0;
+  border-color: #b84848;
+  color: #661515;
+}
+
+/* 3. 토(土) - Earth / Surface (정갈한 황토 / 담황) */
+.ash-badge.ash-variant-earth {
+  background-color: #fbf6ec;
+  border-color: #a89255;
+  color: #544010;
+}
+
+/* 4. 금(金) - Metal / Border (선명한 은백 묵선) */
+.ash-badge.ash-variant-metal,
+.ash-badge.ash-variant-secondary {
+  background-color: #f3f4f6;
+  border-color: #6b7280;
+  color: #111827;
+}
+
+/* 5. 수(水) - Water / Info (깊고 맑은 심묵) */
+.ash-badge.ash-variant-water,
+.ash-badge.ash-variant-info {
+  background-color: #eef2f6;
+  border-color: #475569;
+  color: #0f172a;
+}
+
+/* 6. 녹(綠) - Nok / Success (평온한 벽록 / 상생) */
+.ash-badge.ash-variant-nok,
+.ash-badge.ash-variant-success {
+  background-color: #eef7ee;
+  border-color: #4e8a4a;
+  color: #1b4317;
+}
+
+/* ✵ 둥근 알약형 (Rounded) */
+.ash-badge.ash-rounded {
+  border-radius: var(--asharyu-radius-full, 9999px);
+}

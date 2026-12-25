@@ -1,0 +1,69 @@
+@import '../../../../design-token/dist/index.css';
+
+/* ==========================================================================
+   Asharyu Divider Component
+   0.5px 예리한 묵선, 한지의 여백을 분할하는 농담(淡·中·濃) 구분선
+   ========================================================================== */
+
+.ash-divider-root {
+  display: flex;
+  align-items: center;
+  border: none;
+  margin: 0;
+  box-sizing: border-box;
+  color: var(--asharyu-color-semantic-border-primary, #CCCCCC);
+}
+
+/* 가로 구분선 (Horizontal) */
+.ash-divider-horizontal {
+  width: 100%;
+  height: 0;
+  border-top: var(--asharyu-stroke-weight-sharp, 0.5px) solid currentColor;
+  margin: var(--asharyu-spacing-base, 16px) 0;
+}
+
+/* 가로 구분선에 라벨이 있는 경우 */
+.ash-divider-with-label {
+  height: auto;
+  border-top: none;
+}
+
+.ash-divider-with-label::before,
+.ash-divider-with-label::after {
+  content: '';
+  flex: 1;
+  border-top: var(--asharyu-stroke-weight-sharp, 0.5px) solid currentColor;
+}
+
+.ash-divider-label {
+  padding: 0 var(--asharyu-spacing-compact, 12px);
+  font-size: var(--asharyu-font-semantic-caption, 12px);
+  color: var(--asharyu-color-semantic-info-soft, #8E8E93);
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+/* 세로 구분선 (Vertical) */
+.ash-divider-vertical {
+  display: inline-flex;
+  width: 0;
+  height: 1em;
+  min-height: 16px;
+  border-left: var(--asharyu-stroke-weight-sharp, 0.5px) solid currentColor;
+  margin: 0 var(--asharyu-spacing-compact, 8px);
+  vertical-align: middle;
+  align-self: center;
+}
+
+/* 농담(濃淡) 변형 */
+.ash-divider-nongdam-dam {
+  color: var(--asharyu-color-semantic-border-primary, #E0DFDB);
+}
+
+.ash-divider-nongdam-jung {
+  color: var(--asharyu-color-semantic-info-primary, #AAAAAA);
+}
+
+.ash-divider-nongdam-nong {
+  color: var(--asharyu-color-semantic-text, #121212);
+}

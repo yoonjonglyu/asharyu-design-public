@@ -1,0 +1,120 @@
+/* Asharyu Card - Philosophical Precision based on Docs */
+.ash-card {
+  background-color: var(--asharyu-surface-card, var(--asharyu-color-semantic-background));
+  border: var(--asharyu-stroke-weight-sharp) solid
+    var(--asharyu-surface-card-border, var(--asharyu-color-semantic-border-primary));
+  border-radius: var(--asharyu-radius-gentle);
+  padding: var(--asharyu-spacing-void);
+  box-sizing: border-box;
+  transition: var(--asharyu-interaction-flow-sang-saeng);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  text-decoration: none;
+}
+
+/* ✵ 농담(濃淡)의 깊이 (Elevation) */
+.ash-card.ash-elevation-dam-muk,
+.ash-card:not([class*='ash-elevation-']) {
+  box-shadow: var(--asharyu-elevation-dam-muk);
+}
+
+.ash-card.ash-elevation-dam-muk:hover,
+.ash-card.ash-clickable:hover {
+  box-shadow: var(--asharyu-elevation-jung-muk);
+  transform: translateY(-2px);
+}
+
+.ash-card.ash-elevation-jung-muk {
+  box-shadow: var(--asharyu-elevation-jung-muk);
+}
+
+.ash-card.ash-elevation-jung-muk:hover {
+  box-shadow: var(--asharyu-elevation-nong-muk);
+  transform: translateY(-3px);
+}
+
+.ash-card.ash-elevation-nong-muk {
+  box-shadow: var(--asharyu-elevation-nong-muk);
+}
+
+.ash-card.ash-elevation-nong-muk:hover {
+  border-color: var(--asharyu-color-semantic-action-primary);
+  transform: translateY(-4px);
+}
+
+/* ✵ 클릭 가능 상태 */
+.ash-card.ash-clickable {
+  cursor: pointer;
+}
+
+/* ✵ 상단 미디어 */
+.ash-card-media {
+  width: calc(100% + var(--asharyu-spacing-void) * 2);
+  margin: calc(var(--asharyu-spacing-void) * -1) calc(var(--asharyu-spacing-void) * -1) var(--asharyu-spacing-base);
+  overflow: hidden;
+  border-top-left-radius: var(--asharyu-radius-gentle);
+  border-top-right-radius: var(--asharyu-radius-gentle);
+  border-bottom: var(--asharyu-stroke-weight-sharp) solid
+    var(--asharyu-surface-card-border, var(--asharyu-color-semantic-border-primary));
+  aspect-ratio: 16 / 9;
+}
+
+.ash-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--asharyu-motion-duration-flow) var(--asharyu-motion-ki-un-gentle);
+}
+
+.ash-card.ash-clickable:hover .ash-card-media img {
+  transform: scale(1.04);
+}
+
+/* ✵ 서브타이틀 (CardTag 스타일) */
+.ash-card-subtitle {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.75rem;
+  font-family: var(--asharyu-font-family-mono);
+  color: var(--asharyu-color-semantic-action-primary);
+  background-color: var(--asharyu-color-semantic-background);
+  padding: 2px 8px;
+  border-radius: var(--asharyu-radius-delicate);
+  border: var(--asharyu-stroke-weight-sharp) solid
+    var(--asharyu-color-semantic-border-primary);
+  margin-bottom: var(--asharyu-spacing-moderate);
+  line-height: 1.4;
+}
+
+/* ✵ 타이틀 */
+.ash-card-title {
+  font-size: var(--asharyu-font-semantic-h4);
+  font-family: var(--asharyu-font-family-serif);
+  font-weight: 600;
+  color: var(--asharyu-color-semantic-text);
+  margin: 0 0 var(--asharyu-spacing-compact) 0;
+  line-height: 1.3;
+}
+
+/* ✵ 바디 */
+.ash-card-body {
+  font-size: var(--asharyu-font-semantic-body2);
+  color: var(--asharyu-color-semantic-info-primary);
+  line-height: var(--asharyu-font-line-height-normal);
+  margin: 0 0 var(--asharyu-spacing-base) 0;
+  flex: 1;
+}
+
+/* ✵ 푸터 */
+.ash-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: var(--asharyu-font-semantic-caption);
+  color: var(--asharyu-color-semantic-info-soft);
+  border-top: var(--asharyu-stroke-weight-sharp) solid
+    var(--asharyu-color-semantic-border-primary);
+  padding-top: var(--asharyu-spacing-moderate);
+  margin-top: auto;
+}

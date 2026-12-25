@@ -1,0 +1,235 @@
+/* ==========================================================================
+   Asharyu Tooltip - Precise Ink Annotation & Subtle Bleed
+   (0.5px 묵선, 4px delicate radius, 댐묵/담채의 깊이, 기운생동 전이)
+   ========================================================================== */
+
+/* W3C Custom Element Host */
+ash-tooltip {
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+/* ✵ 툴팁 컨테이너 */
+.ash-tooltip-container {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  outline: none;
+}
+
+/* ✵ 툴팁 본체 (Tooltip Window) */
+.ash-tooltip-content {
+  position: absolute;
+  z-index: var(--asharyu-z-index-tooltip, 900);
+  padding: var(--asharyu-spacing-fine, 0.375rem) var(--asharyu-spacing-moderate, 0.625rem);
+  background-color: var(--element-bg, var(--asharyu-color-semantic-background, #fdfaf4));
+  border: var(--asharyu-stroke-weight-sharp, 0.5px) solid
+    var(--element-border, var(--asharyu-color-semantic-border-primary, #999999));
+  border-radius: var(--asharyu-radius-delicate, 0.25rem);
+  color: var(--element-text, var(--asharyu-color-semantic-text, #111111));
+  font-family: var(--asharyu-font-family-sans, -apple-system, BlinkMacSystemFont, sans-serif);
+  font-size: var(--asharyu-font-semantic-caption, 0.75rem);
+  line-height: 1.4;
+  box-shadow: var(--asharyu-elevation-dam-muk);
+  white-space: nowrap;
+  max-width: 320px;
+  overflow-wrap: break-word;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--asharyu-motion-duration-flow, 0.2s) var(--asharyu-motion-ki-un-gentle, cubic-bezier(0.4, 0, 0.2, 1)),
+    transform var(--asharyu-motion-duration-flow, 0.2s) var(--asharyu-motion-ki-un-gentle, cubic-bezier(0.4, 0, 0.2, 1)),
+    visibility var(--asharyu-motion-duration-flow, 0.2s) ease;
+}
+
+.ash-tooltip-text {
+  display: inline-block;
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+/* ✵ 호버 및 키보드 포커스 시 등장 */
+.ash-tooltip-container:hover .ash-tooltip-content,
+.ash-tooltip-container:focus-within .ash-tooltip-content,
+.ash-tooltip-container:focus-visible .ash-tooltip-content {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ✵ 방향별 배치 (Position: top, bottom, left, right) */
+
+/* 1. 상단 (Top) */
+.ash-position-top .ash-tooltip-content {
+  bottom: 100%;
+  left: 50%;
+  transform: translate(-50%, 6px);
+  margin-bottom: var(--asharyu-spacing-fine, 8px);
+}
+.ash-position-top:hover .ash-tooltip-content,
+.ash-position-top:focus-within .ash-tooltip-content,
+.ash-position-top:focus-visible .ash-tooltip-content {
+  transform: translate(-50%, 0);
+}
+
+/* 2. 하단 (Bottom) */
+.ash-position-bottom .ash-tooltip-content {
+  top: 100%;
+  left: 50%;
+  transform: translate(-50%, -6px);
+  margin-top: var(--asharyu-spacing-fine, 8px);
+}
+.ash-position-bottom:hover .ash-tooltip-content,
+.ash-position-bottom:focus-within .ash-tooltip-content,
+.ash-position-bottom:focus-visible .ash-tooltip-content {
+  transform: translate(-50%, 0);
+}
+
+/* 3. 좌측 (Left) */
+.ash-position-left .ash-tooltip-content {
+  right: 100%;
+  top: 50%;
+  transform: translate(6px, -50%);
+  margin-right: var(--asharyu-spacing-fine, 8px);
+}
+.ash-position-left:hover .ash-tooltip-content,
+.ash-position-left:focus-within .ash-tooltip-content,
+.ash-position-left:focus-visible .ash-tooltip-content {
+  transform: translate(0, -50%);
+}
+
+/* 4. 우측 (Right) */
+.ash-position-right .ash-tooltip-content {
+  left: 100%;
+  top: 50%;
+  transform: translate(-6px, -50%);
+  margin-left: var(--asharyu-spacing-fine, 8px);
+}
+.ash-position-right:hover .ash-tooltip-content,
+.ash-position-right:focus-within .ash-tooltip-content,
+.ash-position-right:focus-visible .ash-tooltip-content {
+  transform: translate(0, -50%);
+}
+
+/* ✵ 툴팁 화살표 (Arrow: 0.5px 예리한 모서리) */
+.ash-tooltip-arrow {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background-color: var(--element-bg, var(--asharyu-color-semantic-background, #fdfaf4));
+  border: var(--asharyu-stroke-weight-sharp, 0.5px) solid
+    var(--element-border, var(--asharyu-color-semantic-border-primary, #999999));
+  box-sizing: border-box;
+}
+
+.ash-position-top .ash-tooltip-arrow {
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  border-top: none;
+  border-left: none;
+}
+
+.ash-position-bottom .ash-tooltip-arrow {
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  border-bottom: none;
+  border-right: none;
+}
+
+.ash-position-left .ash-tooltip-arrow {
+  right: -4px;
+  top: 50%;
+  transform: translateY(-50%) rotate(45deg);
+  border-bottom: none;
+  border-left: none;
+}
+
+.ash-position-right .ash-tooltip-arrow {
+  left: -4px;
+  top: 50%;
+  transform: translateY(-50%) rotate(45deg);
+  border-top: none;
+  border-right: none;
+}
+
+/* ✵ 오행 및 오간색 기운 변주 (Wu Xing & Intermediary Variants) */
+
+/* 1. 수(水 / Water): 흐르는 맑은 정보 (기본 한지 묵선) */
+.ash-tooltip-container.ash-variant-water,
+.ash-tooltip.ash-variant-water {
+  --element-border: var(--asharyu-color-semantic-action-sharp, #2c4d6f);
+  --element-bg: var(--asharyu-color-semantic-background, #fdfaf4);
+  --element-text: var(--asharyu-color-semantic-text, #111111);
+}
+
+/* 2. 목(木 / Wood): 성장과 가이드 팁 */
+.ash-tooltip-container.ash-variant-wood,
+.ash-tooltip.ash-variant-wood {
+  --element-border: var(--asharyu-color-semantic-action-primary, #7ba2be);
+  --element-bg: var(--asharyu-color-semantic-action-subtle, #ecf2f6);
+  --element-text: var(--asharyu-color-semantic-action-sharp, #2c4d6f);
+}
+
+/* 3. 화(火 / Fire): 주의 및 상극의 경고 */
+.ash-tooltip-container.ash-variant-fire,
+.ash-tooltip.ash-variant-fire {
+  --element-border: var(--asharyu-color-semantic-danger-sharp, #852a2a);
+  --element-bg: var(--asharyu-color-semantic-danger-subtle, #f4e7e7);
+  --element-text: var(--asharyu-color-semantic-danger-sharp, #852a2a);
+}
+
+/* 4. 자(紫 / Ja): 심화 계층의 신비로운 지표 */
+.ash-tooltip-container.ash-variant-ja,
+.ash-tooltip.ash-variant-ja {
+  --element-border: #7e4f53;
+  --element-bg: #f5eff0;
+  --element-text: #4c2628;
+}
+
+/* 5. 흑(黑 / Dark): 높은 가시성의 짙은 묵빛 툴팁 */
+.ash-tooltip-container.ash-variant-dark,
+.ash-tooltip.ash-variant-dark {
+  --element-border: #333333;
+  --element-bg: #111111;
+  --element-text: #fdfaf4;
+}
+
+/* ✵ 음(陰 / Dark) 모드 조화 */
+[data-theme='dark'] .ash-tooltip-container.ash-variant-water,
+[data-theme='yin'] .ash-tooltip-container.ash-variant-water {
+  --element-border: var(--asharyu-color-semantic-stroke, #444444);
+  --element-bg: var(--asharyu-color-semantic-background, #1a1a1a);
+  --element-text: var(--asharyu-color-semantic-text, #fdfaf4);
+}
+
+[data-theme='dark'] .ash-tooltip-container.ash-variant-wood,
+[data-theme='yin'] .ash-tooltip-container.ash-variant-wood {
+  --element-border: #5c83a2;
+  --element-bg: #1a2a38;
+  --element-text: #aec6d7;
+}
+
+[data-theme='dark'] .ash-tooltip-container.ash-variant-fire,
+[data-theme='yin'] .ash-tooltip-container.ash-variant-fire {
+  --element-border: #a74e4e;
+  --element-bg: #381a1a;
+  --element-text: #dda8a8;
+}
+
+[data-theme='dark'] .ash-tooltip-container.ash-variant-ja,
+[data-theme='yin'] .ash-tooltip-container.ash-variant-ja {
+  --element-border: #a9898b;
+  --element-bg: #2d1e20;
+  --element-text: #d1bfc0;
+}
+
+[data-theme='dark'] .ash-tooltip-container.ash-variant-dark,
+[data-theme='yin'] .ash-tooltip-container.ash-variant-dark {
+  --element-border: #555555;
+  --element-bg: #000000;
+  --element-text: #ffffff;
+}

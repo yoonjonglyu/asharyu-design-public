@@ -1,0 +1,215 @@
+/* ==========================================================================
+   Asharyu Button - Zero Layout Shift & High Contrast Aesthetics
+   ========================================================================== */
+
+/* W3C Custom Element Host */
+ash-button {
+  display: inline-flex;
+  vertical-align: middle;
+  box-sizing: border-box;
+}
+
+ash-button .ash-btn {
+  width: 100%;
+}
+
+/* Base Button */
+.ash-btn {
+  font-family: var(--asharyu-font-family-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  gap: var(--asharyu-spacing-compact, 8px);
+  border-radius: var(--asharyu-radius-gentle, 6px);
+  box-sizing: border-box;
+  text-decoration: none;
+  font-weight: 600;
+  outline: none;
+  position: relative;
+  border-style: solid;
+  /* 테두리 두께를 1px로 영구 고정하여 호버/액티브 시 DOM 크기 변동(Layout Shift) 방지 */
+  border-width: 1px;
+  line-height: 1.2;
+  white-space: nowrap;
+  user-select: none;
+  /* 색상 및 그림자만 부드럽게 전이 (크기 변형 없음) */
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ash-btn:focus-visible {
+  outline: var(--asharyu-stroke-weight-fine) solid var(--asharyu-color-semantic-text);
+  outline-offset: var(--asharyu-spacing-compact);
+}
+
+.ash-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none !important;
+}
+
+/* ✵ 크기 (Strict Height & Padding: DOM 레이아웃 안정성 보장) */
+.ash-btn.ash-size-sm,
+.ash-btn.ash-size-small {
+  height: 32px;
+  padding: 0 var(--asharyu-spacing-moderate, 12px);
+  font-size: var(--asharyu-font-semantic-caption, 12px);
+}
+
+.ash-btn.ash-size-md,
+.ash-btn.ash-size-medium {
+  height: 40px;
+  padding: 0 var(--asharyu-spacing-void, 20px);
+  font-size: var(--asharyu-font-semantic-button, 14px);
+}
+
+.ash-btn.ash-size-lg,
+.ash-btn.ash-size-large {
+  height: 48px;
+  padding: 0 var(--asharyu-spacing-spacious, 28px);
+  font-size: var(--asharyu-font-semantic-h4, 16px);
+}
+
+/* ✵ 변형 (Variants - 고대비 High Contrast & 가시성 확보) */
+
+/* 1. Primary / Wood (담청색 木 - 고대비 딥 인디고 블루 & 백색 텍스트) */
+.ash-btn.ash-variant-primary,
+.ash-btn.ash-variant-wood {
+  background-color: var(--asharyu-color-semantic-action-sharp, #2c4d6f);
+  color: var(--asharyu-color-semantic-background);
+  border-color: var(--asharyu-color-semantic-action-sharp, #2c4d6f);
+}
+
+.ash-btn.ash-variant-primary:hover:not(:disabled),
+.ash-btn.ash-variant-wood:hover:not(:disabled) {
+  color: var(--asharyu-color-raw-yang-0);
+  background-color: #203953;
+  border-color: #203953;
+  /* 크기를 바꾸지 않는 잉크 번짐 글로우 */
+  box-shadow: 0 0 10px rgba(44, 77, 111, 0.45);
+}
+
+.ash-btn.ash-variant-primary:active:not(:disabled),
+.ash-btn.ash-variant-wood:active:not(:disabled) {
+  color: var(--asharyu-color-raw-yang-0);
+  background-color: #172a3e;
+  border-color: #172a3e;
+  box-shadow: var(--asharyu-elevation-dam-muk);
+}
+
+/* 2. Secondary / Metal (한지 묵선 金 - 짙은 묵빛 텍스트 & 정갈한 경계선) */
+.ash-btn.ash-variant-secondary,
+.ash-btn.ash-variant-metal {
+  background-color: var(--asharyu-surface-card, var(--asharyu-color-semantic-background));
+  color: var(--asharyu-color-semantic-text, #111111);
+  border-color: var(--asharyu-color-semantic-border-sharp, #999999);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.ash-btn.ash-variant-secondary:hover:not(:disabled),
+.ash-btn.ash-variant-metal:hover:not(:disabled) {
+  background-color: var(--asharyu-color-semantic-scale-deep, #f7f2e1);
+  border-color: var(--asharyu-color-semantic-stroke, #111111);
+  color: var(--asharyu-color-semantic-text);
+  box-shadow: var(--asharyu-elevation-dam-muk);
+}
+
+.ash-btn.ash-variant-secondary:active:not(:disabled),
+.ash-btn.ash-variant-metal:active:not(:disabled) {
+  background-color: var(--asharyu-color-semantic-scale-sharp, #eee7d0);
+  box-shadow: none;
+}
+
+/* 3. Danger / Fire (연적색 火 - 고대비 딥 크림슨 레드 & 백색 텍스트) */
+.ash-btn.ash-variant-danger,
+.ash-btn.ash-variant-fire {
+  background-color: var(--asharyu-color-semantic-danger-sharp, #852a2a);
+  color: var(--asharyu-color-semantic-background);
+  border-color: var(--asharyu-color-semantic-danger-sharp, #852a2a);
+}
+
+.ash-btn.ash-variant-danger:hover:not(:disabled),
+.ash-btn.ash-variant-fire:hover:not(:disabled) {
+  color: var(--asharyu-color-raw-yang-0);
+  background-color: #6a1f1f;
+  border-color: #6a1f1f;
+  box-shadow: 0 0 10px rgba(133, 42, 42, 0.45);
+}
+
+.ash-btn.ash-variant-danger:active:not(:disabled),
+.ash-btn.ash-variant-fire:active:not(:disabled) {
+  color: var(--asharyu-color-raw-yang-0);
+  background-color: #501616;
+  border-color: #501616;
+  box-shadow: var(--asharyu-elevation-dam-muk);
+}
+
+/* 4. Earth (담황색 土 - 깊고 따뜻한 황토색 & 백색 텍스트) */
+.ash-btn.ash-variant-earth {
+  background-color: #7d6328;
+  color: #ffffff;
+  border-color: #7d6328;
+}
+
+.ash-btn.ash-variant-earth:hover:not(:disabled) {
+  background-color: #644e1e;
+  border-color: #644e1e;
+  box-shadow: 0 0 10px rgba(125, 99, 40, 0.45);
+}
+
+.ash-btn.ash-variant-earth:active:not(:disabled) {
+  background-color: #4d3c16;
+  border-color: #4d3c16;
+  box-shadow: var(--asharyu-elevation-dam-muk);
+}
+
+/* 5. Water / Info (심묵색 水 - 깊고 고요한 심묵 네이비 & 백색 텍스트) */
+.ash-btn.ash-variant-water {
+  background-color: #1e293b;
+  color: #ffffff;
+  border-color: #1e293b;
+}
+
+.ash-btn.ash-variant-water:hover:not(:disabled) {
+  background-color: #0f172a;
+  border-color: #0f172a;
+  box-shadow: 0 0 10px rgba(30, 41, 59, 0.45);
+}
+
+.ash-btn.ash-variant-water:active:not(:disabled) {
+  background-color: #020617;
+  border-color: #020617;
+  box-shadow: var(--asharyu-elevation-dam-muk);
+}
+
+/* 6. Ghost (여백과 투명 - 묵빛 텍스트 & 은은한 한지 반응) */
+.ash-btn.ash-variant-ghost {
+  background: transparent;
+  color: var(--asharyu-color-semantic-text, #111111);
+  border-color: transparent;
+}
+
+.ash-btn.ash-variant-ghost:hover:not(:disabled) {
+  background-color: var(--asharyu-color-semantic-scale-deep, #f7f2e1);
+  border-color: var(--asharyu-color-semantic-border-primary, #e2e2e2);
+  color: var(--asharyu-color-semantic-text);
+}
+
+.ash-btn.ash-variant-ghost:active:not(:disabled) {
+  background-color: var(--asharyu-color-semantic-scale-sharp, #eee7d0);
+}
+
+/* ✵ 필압 (Pressure: 테두리 두께 대신 내부 잉크 인셋 섀도우를 사용하여 크기 고정) */
+.ash-btn.ash-pressure-heavy {
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+
+.ash-btn.ash-pressure-dynamic:hover:not(:disabled) {
+  box-shadow: inset 0 0 0 1px currentColor, 0 0 8px rgba(0, 0, 0, 0.15);
+}
+
+/* ✵ 둥근 알약형 (Rounded) */
+.ash-btn.ash-rounded {
+  border-radius: var(--asharyu-radius-full, 9999px);
+}

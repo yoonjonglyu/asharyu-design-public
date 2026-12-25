@@ -1,0 +1,48 @@
+.ash-surface {
+  display: block;
+  box-sizing: border-box;
+  transition: var(--asharyu-interaction-flow-sang-saeng);
+  position: relative;
+  width: 100%;
+}
+
+/* ✵ 토(土)의 기운 변주: 담황색의 계층 */
+.ash-surface.ash-variant-subtle { background-color: var(--asharyu-color-semantic-surface-subtle); }
+.ash-surface.ash-variant-soft   { background-color: var(--asharyu-color-semantic-surface-soft); }
+.ash-surface.ash-variant-primary { background-color: var(--asharyu-color-semantic-surface-primary); }
+.ash-surface.ash-variant-deep   { background-color: var(--asharyu-color-semantic-surface-deep); }
+.ash-surface.ash-variant-sharp  { background-color: var(--asharyu-color-semantic-surface-sharp); }
+
+/* ✵ 여백(Void): 정보가 머무르는 깊이 */
+.ash-surface.ash-void-none   { padding: 0; }
+.ash-surface.ash-void-small  { padding: var(--asharyu-font-raw-rem-12); }
+.ash-surface.ash-void-medium { padding: var(--asharyu-font-raw-rem-24); }
+.ash-surface.ash-void-large  { padding: var(--asharyu-font-raw-rem-48); }
+
+/* 🖌️ 필압(Pressure): 예리한 경계 */
+.ash-surface.ash-pressure-none { border: none; }
+.ash-surface.ash-pressure-fine {
+  border: var(--asharyu-stroke-weight-sharp) solid var(--asharyu-color-semantic-border-primary);
+}
+.ash-surface.ash-pressure-medium {
+  border: var(--asharyu-stroke-weight-fine) solid var(--asharyu-color-semantic-border-deep);
+}
+
+/* 🖌️ 번짐(Bleed): 대지 너머로 퍼지는 안정감 */
+.ash-surface.ash-bleed {
+  box-shadow: 0 2px 8px var(--asharyu-color-semantic-bleed-soft);
+}
+
+/* 음(陰) 모드에서의 조화 */
+[data-theme='dark'] .ash-surface,
+[data-theme='yin'] .ash-surface {
+  /* 다크 모드에서는 토의 기운이 더욱 깊어집니다. */
+  border-color: var(--asharyu-color-semantic-stroke);
+}
+
+/* Surface 내부 텍스트 가독성 확보 */
+.ash-surface.ash-variant-primary,
+.ash-surface.ash-variant-deep,
+.ash-surface.ash-variant-sharp {
+  color: var(--asharyu-color-semantic-text);
+}

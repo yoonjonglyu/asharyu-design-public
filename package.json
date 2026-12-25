@@ -1,0 +1,21 @@
+{
+  "name": "asharyu-design",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "pnpm -r build",
+    "build:docs": "pnpm --filter asharyu-design-token build && pnpm run build:components && pnpm --filter asharyu-design-docs build",
+    "build:components": "pnpm --filter asharyu-design-web build && pnpm --filter asharyu-design-react build",
+    "type-check:components": "pnpm --filter asharyu-design-web type-check && pnpm --filter asharyu-design-react type-check",
+    "test:docs": "node scripts/verify-docs.mjs",
+    "test:consumer": "node scripts/verify-package-consumer.mjs"
+  },
+  "packageManager": "pnpm@10.34.10",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yoonjonglyu/asharyu-design-public.git"
+  },
+  "homepage": "https://github.com/yoonjonglyu/asharyu-design-public#readme"
+}

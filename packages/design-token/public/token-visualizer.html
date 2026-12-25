@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asharyu Design System - Token Visualizer (Web Component)</title>
+    <!-- 디자인 토큰 패키지에서 생성된 CSS 변수 파일 링크 -->
+    <!-- 이 경로는 HTML 파일이 제공되는 위치에 따라 정확하게 설정되어야 합니다. -->
+    <link rel="stylesheet" href="../dist/index.css">
+    <style>
+        body {
+            margin: 0;
+            font-family: var(--asharyu-font-family-sans);
+            background-color: var(--asharyu-color-semantic-background);
+            color: var(--asharyu-color-semantic-text);
+        }
+        /* 커스텀 엘리먼트 자체에 대한 기본 스타일링 */
+        asharyu-token-visualizer {
+            display: block; /* 커스텀 엘리먼트는 기본적으로 inline이므로 블록 요소로 변경 */
+            width: 100%;
+            min-height: 100vh;
+        }
+    </style>
+</head>
+<body>
+    <!-- 정의된 커스텀 엘리먼트를 사용하여 토큰 시각화 도구를 렌더링합니다. -->
+    <asharyu-token-visualizer></asharyu-token-visualizer>
+
+    <!-- 커스텀 엘리먼트 스크립트 로드. 이 파일은 TokenVisualizer와 그 의존성을 포함하는 번들 파일이어야 합니다. -->
+    <script src="./AsharyuTokenVisualizerElement.js"></script>
+    <script src="./AsharyuSangsaengDiagramElement.js"></script>
+    <script src="./AsharyuCyclePaletteElement.js"></script>
+    <script src="./AsharyuSampleCardElement.js"></script>
+</body>
+</html>

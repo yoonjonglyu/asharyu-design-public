@@ -1,0 +1,93 @@
+.ash-popover-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.ash-popover-trigger {
+  display: inline-flex;
+}
+
+.ash-popover-content {
+  position: absolute;
+  z-index: 900;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity var(--asharyu-motion-duration-flow) var(--asharyu-motion-ki-un-gentle),
+    transform var(--asharyu-motion-duration-flow) var(--asharyu-motion-ki-un-gentle),
+    visibility var(--asharyu-motion-duration-flow);
+}
+
+/* 팝오버가 활성화되었을 때의 기운 (Open State) */
+.ash-popover-wrapper.ash-open .ash-popover-content,
+.ash-popover-wrapper:focus-within .ash-popover-content {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate(0, 0);
+}
+
+/* ✵ 기운의 방향 (Positioning) */
+.ash-position-top .ash-popover-content {
+  bottom: 100%;
+  left: 50%;
+  transform: translate(-50%, var(--asharyu-font-raw-rem-8));
+  margin-bottom: var(--asharyu-font-raw-rem-12);
+}
+
+.ash-position-bottom .ash-popover-content {
+  top: 100%;
+  left: 50%;
+  transform: translate(-50%, calc(var(--asharyu-font-raw-rem-8) * -1));
+  margin-top: var(--asharyu-font-raw-rem-12);
+}
+
+.ash-position-left .ash-popover-content {
+  right: 100%;
+  top: 50%;
+  transform: translate(var(--asharyu-font-raw-rem-8), -50%);
+  margin-right: var(--asharyu-font-raw-rem-12);
+}
+
+.ash-position-right .ash-popover-content {
+  left: 100%;
+  top: 50%;
+  transform: translate(calc(var(--asharyu-font-raw-rem-8) * -1), -50%);
+  margin-left: var(--asharyu-font-raw-rem-12);
+}
+
+/* ✵ 오행의 변주 */
+
+/* 토(土): 안정적인 머무름 */
+.ash-variant-earth .ash-popover-inner {
+  background-color: var(--asharyu-color-semantic-surface-subtle);
+  border-color: var(--asharyu-color-semantic-surface-primary);
+}
+
+/* 수(水): 고요한 정보의 흐름 */
+.ash-variant-water .ash-popover-inner {
+  background-color: var(--asharyu-color-semantic-background);
+  border-color: var(--asharyu-color-semantic-info-subtle);
+}
+
+/* 🖌️ 담채의 번짐(Bleed) 효과 극대화 */
+.ash-popover-inner {
+  min-width: 12.5rem;
+  max-width: 20rem;
+  box-shadow: 0 10px 30px var(--asharyu-color-semantic-bleed-primary);
+}
+
+/* 애니메이션: 붓 끝이 닿아 번지는 듯한 느낌 */
+.ash-popover-wrapper.ash-open .ash-popover-inner {
+  animation: ash-popover-bleed-in var(--asharyu-motion-duration-bleed) var(--asharyu-motion-ki-un-spread);
+}
+
+@keyframes ash-popover-bleed-in {
+  0% {
+    filter: blur(2px);
+  }
+  100% {
+    filter: blur(0);
+  }
+}

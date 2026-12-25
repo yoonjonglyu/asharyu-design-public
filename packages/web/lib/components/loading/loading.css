@@ -1,0 +1,420 @@
+/* ==========================================================================
+   Asharyu Loading - Polymorphic Oriental Ink & Wu Xing Indicators
+   (Enso, Cycle, Ripple, YinYang, Pulse)
+   ========================================================================== */
+
+/* W3C Custom Element Host */
+ash-loading {
+  display: inline-flex;
+  vertical-align: middle;
+  box-sizing: border-box;
+}
+
+ash-loading .ash-loading {
+  width: 100%;
+}
+
+/* Base Loading Container */
+.ash-loading {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  box-sizing: border-box;
+  gap: var(--asharyu-spacing-compact, 8px);
+  user-select: none;
+  background: transparent;
+  border: none;
+}
+
+/* Base Indicator Container */
+.ash-loading-indicator {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+/* ✵ 크기 규격 (Sizes: sm, md, lg 엄격한 고정 치수) */
+.ash-size-sm .ash-loading-indicator,
+.ash-size-small .ash-loading-indicator {
+  width: 24px;
+  height: 24px;
+}
+.ash-size-sm .ash-loading-label,
+.ash-size-small .ash-loading-label {
+  font-size: 11px;
+}
+
+.ash-size-md .ash-loading-indicator,
+.ash-size-medium .ash-loading-indicator {
+  width: 40px;
+  height: 40px;
+}
+.ash-size-md .ash-loading-label,
+.ash-size-medium .ash-loading-label {
+  font-size: 13px;
+}
+
+.ash-size-lg .ash-loading-indicator,
+.ash-size-large .ash-loading-indicator {
+  width: 56px;
+  height: 56px;
+}
+.ash-size-lg .ash-loading-label,
+.ash-size-large .ash-loading-label {
+  font-size: 15px;
+}
+
+/* ✵ 속도 조절 (Speed Modifiers) */
+.ash-speed-gentle .ash-loading-indicator * {
+  animation-duration: 2.2s !important;
+}
+.ash-speed-fast .ash-loading-indicator * {
+  animation-duration: 0.75s !important;
+}
+
+/* ==========================================================================
+   1. 수묵 원환 (圓環 / Enso) Indicator
+   ========================================================================== */
+.ash-indicator-enso {
+  animation: ash-enso-rotate 1.1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.ash-enso-stroke {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border-style: solid;
+  border-color: var(--element-track, rgba(0, 0, 0, 0.08));
+  border-top-color: var(--element-primary, #1e293b);
+  border-right-color: var(--element-primary, #1e293b);
+  filter: drop-shadow(0 0 3px var(--element-glow, rgba(30, 41, 59, 0.35)));
+}
+
+.ash-size-sm .ash-enso-stroke,
+.ash-size-small .ash-enso-stroke {
+  border-width: 2px;
+}
+.ash-size-md .ash-enso-stroke,
+.ash-size-medium .ash-enso-stroke {
+  border-width: 3px;
+}
+.ash-size-lg .ash-enso-stroke,
+.ash-size-large .ash-enso-stroke {
+  border-width: 4px;
+}
+
+@keyframes ash-enso-rotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ==========================================================================
+   2. 오행 상생 5구 순환 (五行 相生 循環 / Wu Xing Cycle) Indicator
+   ========================================================================== */
+.ash-indicator-cycle {
+  position: relative;
+}
+
+.ash-cycle-ring {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  animation: ash-cycle-spin 1.8s linear infinite;
+}
+
+.ash-cycle-bead {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  background-color: var(--element-primary, #1e293b);
+  filter: drop-shadow(0 0 2px var(--element-glow, rgba(30, 41, 59, 0.35)));
+  transform-origin: 0 0;
+  box-sizing: border-box;
+}
+
+/* 5개 구슬의 궤도 배치 (72deg 간격) */
+.ash-size-sm .ash-cycle-bead,
+.ash-size-small .ash-cycle-bead {
+  width: 5px;
+  height: 5px;
+  margin-top: -2.5px;
+  margin-left: -2.5px;
+}
+.ash-size-sm .ash-bead-1, .ash-size-small .ash-bead-1 { transform: rotate(0deg) translate(9px); }
+.ash-size-sm .ash-bead-2, .ash-size-small .ash-bead-2 { transform: rotate(72deg) translate(9px); opacity: 0.85; }
+.ash-size-sm .ash-bead-3, .ash-size-small .ash-bead-3 { transform: rotate(144deg) translate(9px); opacity: 0.65; }
+.ash-size-sm .ash-bead-4, .ash-size-small .ash-bead-4 { transform: rotate(216deg) translate(9px); opacity: 0.45; }
+.ash-size-sm .ash-bead-5, .ash-size-small .ash-bead-5 { transform: rotate(288deg) translate(9px); opacity: 0.25; }
+
+.ash-size-md .ash-cycle-bead,
+.ash-size-medium .ash-cycle-bead {
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  margin-left: -4px;
+}
+.ash-size-md .ash-bead-1, .ash-size-medium .ash-bead-1 { transform: rotate(0deg) translate(15px); }
+.ash-size-md .ash-bead-2, .ash-size-medium .ash-bead-2 { transform: rotate(72deg) translate(15px); opacity: 0.85; }
+.ash-size-md .ash-bead-3, .ash-size-medium .ash-bead-3 { transform: rotate(144deg) translate(15px); opacity: 0.65; }
+.ash-size-md .ash-bead-4, .ash-size-medium .ash-bead-4 { transform: rotate(216deg) translate(15px); opacity: 0.45; }
+.ash-size-md .ash-bead-5, .ash-size-medium .ash-bead-5 { transform: rotate(288deg) translate(15px); opacity: 0.25; }
+
+.ash-size-lg .ash-cycle-bead,
+.ash-size-large .ash-cycle-bead {
+  width: 11px;
+  height: 11px;
+  margin-top: -5.5px;
+  margin-left: -5.5px;
+}
+.ash-size-lg .ash-bead-1, .ash-size-large .ash-bead-1 { transform: rotate(0deg) translate(22px); }
+.ash-size-lg .ash-bead-2, .ash-size-large .ash-bead-2 { transform: rotate(72deg) translate(22px); opacity: 0.85; }
+.ash-size-lg .ash-bead-3, .ash-size-large .ash-bead-3 { transform: rotate(144deg) translate(22px); opacity: 0.65; }
+.ash-size-lg .ash-bead-4, .ash-size-large .ash-bead-4 { transform: rotate(216deg) translate(22px); opacity: 0.45; }
+.ash-size-lg .ash-bead-5, .ash-size-large .ash-bead-5 { transform: rotate(288deg) translate(22px); opacity: 0.25; }
+
+/* 오색 오행(木·火·土·金·水) 멀티컬러 모드 */
+.ash-indicator-cycle.ash-multicolor .ash-bead-1 { background-color: #3E6586 !important; opacity: 1 !important; } /* 木 담청 */
+.ash-indicator-cycle.ash-multicolor .ash-bead-2 { background-color: #853131 !important; opacity: 1 !important; } /* 火 연적 */
+.ash-indicator-cycle.ash-multicolor .ash-bead-3 { background-color: #917D47 !important; opacity: 1 !important; } /* 土 담황 */
+.ash-indicator-cycle.ash-multicolor .ash-bead-4 { background-color: #718096 !important; opacity: 1 !important; } /* 金 은백 */
+.ash-indicator-cycle.ash-multicolor .ash-bead-5 { background-color: #111111 !important; opacity: 1 !important; } /* 水 심묵 */
+
+@keyframes ash-cycle-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ==========================================================================
+   3. 수묵 동심원 파장 (墨波 / Ink Ripple) Indicator
+   ========================================================================== */
+.ash-indicator-ripple {
+  position: relative;
+}
+
+.ash-ripple-core {
+  width: 25%;
+  height: 25%;
+  border-radius: 50%;
+  background-color: var(--element-primary, #1e293b);
+  filter: drop-shadow(0 0 2px var(--element-glow, rgba(30, 41, 59, 0.35)));
+  animation: ash-ripple-pulse 1.6s ease-in-out infinite;
+}
+
+.ash-ripple-wave {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border-style: solid;
+  border-width: 1.5px;
+  border-color: var(--element-primary, #1e293b);
+  box-sizing: border-box;
+  opacity: 0;
+  animation: ash-ripple-spread 2.2s cubic-bezier(0.1, 0.45, 0.3, 1) infinite;
+}
+
+.ash-wave-1 { animation-delay: 0s; }
+.ash-wave-2 { animation-delay: 0.65s; }
+.ash-wave-3 { animation-delay: 1.3s; }
+
+@keyframes ash-ripple-spread {
+  0% {
+    transform: scale(0.25);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.0);
+    opacity: 0;
+  }
+}
+
+@keyframes ash-ripple-pulse {
+  0%, 100% { transform: scale(0.85); opacity: 0.7; }
+  50% { transform: scale(1.15); opacity: 1; }
+}
+
+/* ==========================================================================
+   4. 음양 태극 유영 (陰陽 太極 / Yin-Yang Taiji) Indicator
+   ========================================================================== */
+.ash-indicator-yinyang {
+  position: relative;
+}
+
+.ash-yinyang-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.ash-yinyang-group {
+  transform-origin: 50px 50px;
+  animation: ash-yinyang-rotate 2.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.ash-yinyang-bg {
+  fill: #ffffff;
+}
+
+.ash-yinyang-yin {
+  fill: var(--element-primary, #1e293b);
+}
+
+.ash-yinyang-eye-yin {
+  fill: var(--element-primary, #1e293b);
+}
+
+.ash-yinyang-eye-yang {
+  fill: #ffffff;
+}
+
+.ash-yinyang-border {
+  stroke: var(--element-primary, #1e293b);
+  stroke-width: 1.5;
+  fill: none;
+}
+
+@keyframes ash-yinyang-rotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ==========================================================================
+   5. 수평 묵점 호흡 (墨息 / Ink Pulse) Indicator
+   ========================================================================== */
+.ash-indicator-pulse {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: auto !important; /* 수평 확장을 위해 너비 자동 */
+}
+
+.ash-pulse-dot {
+  display: inline-block;
+  border-radius: 50%;
+  background-color: var(--element-primary, #1e293b);
+  animation: ash-pulse-wave 1.4s ease-in-out infinite;
+}
+
+.ash-size-sm .ash-pulse-dot,
+.ash-size-small .ash-pulse-dot {
+  width: 5px;
+  height: 5px;
+}
+.ash-size-md .ash-pulse-dot,
+.ash-size-medium .ash-pulse-dot {
+  width: 8px;
+  height: 8px;
+}
+.ash-size-lg .ash-pulse-dot,
+.ash-size-large .ash-pulse-dot {
+  width: 12px;
+  height: 12px;
+}
+
+.ash-dot-1 { animation-delay: 0s; }
+.ash-dot-2 { animation-delay: 0.2s; }
+.ash-dot-3 { animation-delay: 0.4s; }
+
+@keyframes ash-pulse-wave {
+  0%, 80%, 100% {
+    transform: scale(0.65);
+    opacity: 0.35;
+    box-shadow: none;
+  }
+  40% {
+    transform: scale(1.15);
+    opacity: 1;
+    box-shadow: 0 0 6px var(--element-glow, rgba(30, 41, 59, 0.4));
+  }
+}
+
+/* ==========================================================================
+   오행(五行) 색상 토큰
+   ========================================================================== */
+.ash-loading.ash-variant-wood {
+  --element-primary: var(--asharyu-color-semantic-action-sharp, #2c4d6f);
+  --element-track: rgba(44, 77, 111, 0.12);
+  --element-glow: rgba(44, 77, 111, 0.4);
+}
+
+.ash-loading.ash-variant-fire {
+  --element-primary: var(--asharyu-color-semantic-danger-sharp, #852a2a);
+  --element-track: rgba(133, 42, 42, 0.12);
+  --element-glow: rgba(133, 42, 42, 0.4);
+}
+
+.ash-loading.ash-variant-earth {
+  --element-primary: #7d6328;
+  --element-track: rgba(125, 99, 40, 0.12);
+  --element-glow: rgba(125, 99, 40, 0.4);
+}
+
+.ash-loading.ash-variant-metal {
+  --element-primary: #4b5563;
+  --element-track: rgba(75, 85, 99, 0.12);
+  --element-glow: rgba(75, 85, 99, 0.4);
+}
+
+.ash-loading.ash-variant-water {
+  --element-primary: #1e293b;
+  --element-track: rgba(30, 41, 59, 0.12);
+  --element-glow: rgba(30, 41, 59, 0.4);
+}
+
+.ash-loading.ash-variant-nok {
+  --element-primary: #2e6930;
+  --element-track: rgba(46, 105, 48, 0.12);
+  --element-glow: rgba(46, 105, 48, 0.4);
+}
+
+/* ✵ 텍스트 레이블 (Label) */
+.ash-loading-label {
+  font-family: var(--asharyu-font-family-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+  font-weight: 600;
+  color: var(--asharyu-color-semantic-text, #111111);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* 접근성: 모션 감소 설정 */
+@media (prefers-reduced-motion: reduce) {
+  .ash-loading-indicator *,
+  .ash-loading-indicator {
+    animation-duration: 3s !important;
+  }
+}
+
+/* 음(陰) 모드 보정 */
+[data-theme='dark'] .ash-yinyang-bg,
+[data-theme='yin'] .ash-yinyang-bg {
+  fill: #111111;
+}
+[data-theme='dark'] .ash-yinyang-yin,
+[data-theme='yin'] .ash-yinyang-yin {
+  fill: #fdfaf4;
+}
+[data-theme='dark'] .ash-yinyang-eye-yin,
+[data-theme='yin'] .ash-yinyang-eye-yin {
+  fill: #fdfaf4;
+}
+[data-theme='dark'] .ash-yinyang-eye-yang,
+[data-theme='yin'] .ash-yinyang-eye-yang {
+  fill: #111111;
+}
+[data-theme='dark'] .ash-yinyang-border,
+[data-theme='yin'] .ash-yinyang-border {
+  stroke: #fdfaf4;
+}

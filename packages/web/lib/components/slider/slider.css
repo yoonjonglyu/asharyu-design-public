@@ -1,0 +1,101 @@
+@import '../../../../design-token/dist/index.css';
+
+/* ==========================================================================
+   Asharyu Slider Component
+   담묵(淡)에서 농묵(濃)으로 번져가는 수묵 그라디언트 트랙과 0.5px 묵선 썸
+   ========================================================================== */
+
+.ash-slider-root {
+  display: inline-flex;
+  position: relative;
+  align-items: center;
+  width: 100%;
+  min-height: 32px;
+  cursor: pointer;
+  user-select: none;
+  box-sizing: border-box;
+}
+
+.ash-slider-input {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+  z-index: 2;
+}
+
+/* 트랙 */
+.ash-slider-track {
+  position: relative;
+  width: 100%;
+  height: 4px;
+  border-radius: 9999px;
+  background-color: var(--asharyu-color-semantic-surface-subtle, #EAE8E3);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* 채워진 트랙 (Progress / 농담) */
+.ash-slider-progress {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 9999px;
+  transition: width var(--asharyu-motion-duration-decisive, 80ms) linear;
+}
+
+/* 벽(碧) - 목(木) 담청 그라디언트 */
+.ash-slider-root.ash-variant-byeok .ash-slider-progress {
+  background: linear-gradient(90deg, rgba(27, 101, 164, 0.4) 0%, var(--asharyu-color-semantic-action-primary, #1B65A4) 100%);
+}
+
+/* 묵(墨) - 수묵 농담 그라디언트 (담묵 -> 농묵) */
+.ash-slider-root.ash-variant-muk .ash-slider-progress {
+  background: linear-gradient(90deg, #A8A7A3 0%, var(--asharyu-color-semantic-text, #121212) 100%);
+}
+
+/* 슬라이더 썸 (Thumb) */
+.ash-slider-thumb {
+  position: absolute;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: var(--asharyu-color-semantic-background, #FAFAF7);
+  border: var(--asharyu-stroke-weight-sharp, 0.5px) solid var(--asharyu-color-semantic-border-primary, #CCCCCC);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 1;
+  transition:
+    box-shadow var(--asharyu-motion-duration-decisive, 150ms) ease,
+    transform var(--asharyu-motion-duration-decisive, 150ms) ease,
+    border-color var(--asharyu-motion-duration-decisive, 150ms) ease;
+}
+
+/* 포커스 및 호버 시 번짐 (Bleed) */
+.ash-slider-root:hover .ash-slider-thumb,
+.ash-slider-root:focus-within .ash-slider-thumb {
+  border-color: var(--asharyu-color-semantic-action-primary, #1B65A4);
+  box-shadow: 0 0 0 3px rgba(27, 101, 164, 0.2);
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+.ash-slider-root.ash-variant-muk:hover .ash-slider-thumb,
+.ash-slider-root.ash-variant-muk:focus-within .ash-slider-thumb {
+  border-color: var(--asharyu-color-semantic-text, #121212);
+  box-shadow: 0 0 0 3px rgba(18, 18, 18, 0.15);
+}
+
+/* 비활성화 상태 */
+.ash-slider-root.ash-slider-disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.ash-slider-root.ash-slider-disabled .ash-slider-input {
+  cursor: not-allowed;
+}

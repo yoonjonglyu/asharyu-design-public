@@ -1,0 +1,28 @@
+const fs = require('fs');
+const path = require('path');
+
+const publicDir = path.resolve(__dirname, '../public');
+const distDir = path.resolve(__dirname, '../dist');
+
+if (!fs.existsSync(distDir)) {
+  fs.mkdirSync(distDir, { recursive: true });
+}
+
+const files = ['ink.svg', 'ridge.svg', 'reeds.svg', 'robots.txt', 'sitemap.xml'];
+files.forEach(file => {
+  const srcPath = path.join(publicDir, file);
+  const destPath = path.join(distDir, file);
+
+  if (fs.statSync(srcPath).isFile()) {
+    fs.copyFileSync(srcPath, destPath);
+    console.log(`[copy-public] Copied: ${file} -> dist/${file}`);
+  }
+});
+
+const vercelJsonPath = path.resolve(__dirname, '../vercel.json');
+if (fs.existsSync(vercelJsonPath)) {
+  fs.copyFileSync(vercelJsonPath, path.join(distDir, 'vercel.json'));
+  console.log('[copy-public] Copied: vercel.json -> dist/vercel.json');
+}
+
+console.log('[copy-public] All public assets successfully copied to dist.');

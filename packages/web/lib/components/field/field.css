@@ -1,0 +1,115 @@
+/* ==========================================================================
+   Asharyu Field - Form Layout Container (라벨, 필수점, 피드백, 카운터)
+   ========================================================================== */
+
+/* W3C Custom Element Host */
+ash-field {
+  display: block;
+  width: 100%;
+}
+
+.ash-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--asharyu-spacing-compact, 0.25rem);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* ✵ 상단 라벨 및 카운터 행 */
+.ash-field-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  line-height: 1.4;
+  margin-bottom: 2px;
+}
+
+.ash-field-label-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ash-field-label {
+  font-family: var(--asharyu-font-family-sans, -apple-system, sans-serif);
+  font-size: var(--asharyu-font-semantic-caption, 0.75rem);
+  font-weight: 600;
+  color: var(--asharyu-color-semantic-text, #111111);
+  letter-spacing: -0.01em;
+  user-select: none;
+}
+
+/* 화(火)의 붉은 묵점: 필수 입력 인디케이터 */
+.ash-field-required-dot {
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: var(--asharyu-color-semantic-danger-sharp, #853131);
+  vertical-align: super;
+}
+
+/* ✵ 글자 수 카운터 */
+.ash-field-counter {
+  font-family: var(--asharyu-font-family-mono, monospace);
+  font-size: 0.7rem;
+  color: var(--asharyu-color-semantic-info-soft, #777777);
+  letter-spacing: 0.02em;
+}
+
+.ash-field-counter.ash-counter-overflow {
+  color: var(--asharyu-color-semantic-danger-sharp, #853131);
+  font-weight: 700;
+}
+
+/* ✵ 컨트롤 본체 영역 (Input, Textarea, Select 등이 배치되는 슬롯) */
+.ash-field-control {
+  width: 100%;
+  position: relative;
+}
+
+/* ✵ 하단 피드백 메시지 행 (Helper Text / Error / Success) */
+.ash-field-footer {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 1.1rem;
+  line-height: 1.35;
+  font-family: var(--asharyu-font-family-sans, -apple-system, sans-serif);
+  font-size: var(--asharyu-font-semantic-caption, 0.75rem);
+}
+
+.ash-field-helper {
+  color: var(--asharyu-color-semantic-info-soft, #777777);
+}
+
+.ash-field-error {
+  color: var(--asharyu-color-semantic-danger-sharp, #853131);
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ash-field-success {
+  color: var(--asharyu-color-semantic-action-sharp, #2c4d6f);
+  font-weight: 500;
+}
+
+/* ✵ 음(陰 / Dark) 모드 조화 */
+[data-theme='dark'] .ash-field-label,
+[data-theme='yin'] .ash-field-label {
+  color: var(--asharyu-color-semantic-text, #fdfaf4);
+}
+
+[data-theme='dark'] .ash-field-helper,
+[data-theme='yin'] .ash-field-helper {
+  color: var(--asharyu-color-semantic-info-primary, #999999);
+}
+
+[data-theme='dark'] .ash-field-counter,
+[data-theme='yin'] .ash-field-counter {
+  color: var(--asharyu-color-semantic-info-primary, #888888);
+}

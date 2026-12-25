@@ -1,0 +1,41 @@
+name: Component package checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  packages:
+    strategy:
+      fail-fast: false
+      matrix:
+        react: [18, 19]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm --filter asharyu-design-token build
+      - run: pnpm --filter asharyu-design-token test
+      - run: pnpm run build:components
+      - run: pnpm run type-check:components
+      - run: pnpm --filter asharyu-design-web exec playwright install --with-deps chromium
+      - run: pnpm --filter asharyu-design-web test:browser
+      - if: matrix.react == 19
+        env:
+          STORYBOOK_DISABLE_TELEMETRY: '1'
+        run: |
+          node packages/design-token/syncSkill.js --check
+          pnpm --filter asharyu-design-docs build
+          pnpm --filter asharyu-design-docs exec tsc --noEmit
+          pnpm --filter asharyu-design-docs exec jest --runInBand
+          pnpm run test:docs
+          pnpm --filter asharyu-design-web build-storybook --disable-telemetry
+          pnpm --filter asharyu-design-web exec vitest run --maxWorkers=1 --no-file-parallelism
+      - run: pnpm run test:consumer --browser --react=${{ matrix.react }}
