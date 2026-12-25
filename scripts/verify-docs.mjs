@@ -73,7 +73,8 @@ try {
         checked++;
       }
       const opener = page.locator('main button.ash-btn').first();
-      const contrast = await page.locator('main button.ash-btn').evaluateAll(buttons => {
+      const buttons = page.locator('main button.ash-btn');
+      const measureContrast = () => buttons.evaluateAll(buttons => {
         const luminance = rgb => {
           const [r, g, b] = rgb.match(/\d+/g).map(n => Number(n) / 255)
             .map(v => v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
@@ -86,8 +87,18 @@ try {
           return (Math.max(fg, bg) + 0.05) / (Math.min(fg, bg) + 0.05);
         });
       });
-      assert.equal(contrast.length, 2);
-      assert.ok(Math.min(...contrast) >= 4.5, `Modal button contrast ${contrast}`);
+      await page.mouse.move(0, 0);
+      const assertContrast = async state => {
+        const contrast = await measureContrast();
+        assert.equal(contrast.length, 2);
+        assert.ok(Math.min(...contrast) >= 4.5, `Modal button contrast ${theme} ${width} ${state}: ${contrast}`);
+      };
+      await assertContrast('resting');
+      for (const button of await buttons.all()) {
+        await button.hover();
+        await assertContrast('hover');
+      }
+      await page.mouse.move(0, 0);
       await opener.focus();
       await page.keyboard.press('Enter');
       const dialog = page.getByRole('dialog');

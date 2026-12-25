@@ -29,7 +29,7 @@ git diff --check
 git status --short --branch
 ```
 
-Use the temporary directories printed by the two consumer commands as the archive checker arguments. Each run uses pnpm pack for Web and React, then npm with strict peers, no lifecycle scripts and no audit submission. React and React DOM remain peers at `^18.0.0 || ^19.0.0`. Compare generated token CSS, Figma JSON files, root declarations, JS export names and serializable data with the installed registry package. Function implementation equivalence is outside this comparison.
+Use the temporary directories printed by the two consumer commands as the archive checker arguments. Each run uses pnpm pack for Web and React, then npm with strict peers, no lifecycle scripts and no audit submission. React and React DOM remain peers at `^18.0.0 || ^19.0.0`. Compare generated token CSS, Figma JSON files, root declarations, JS export names and serializable data with the installed registry package. Root declarations are compared with only platform-native CRLF/LF normalized; CSS and JSON remain byte-exact. Browser checks cover both resting and hover button contrast in light and dark themes. Function implementation equivalence is outside this comparison.
 
 ## Dependency review
 

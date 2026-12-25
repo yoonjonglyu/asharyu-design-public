@@ -72,7 +72,16 @@ if (!offline) {
   const published = path.join(installed(token), 'dist');
   const local = path.join(dirs[0], 'dist');
   for (const file of ['index.css', 'tokens.json', 'figma-variables.json', 'index.d.ts']) {
-    assert.ok(readFileSync(path.join(local, file)).equals(readFileSync(path.join(published, file))), file);
+    const current = readFileSync(path.join(local, file));
+    const baseline = readFileSync(path.join(published, file));
+    // TypeScript emits platform-native line endings; the public declaration must
+    // otherwise match exactly. CSS and JSON remain raw byte comparisons.
+    if (file === 'index.d.ts') {
+      const normalize = bytes => bytes.toString('utf8').replaceAll('\r\n', '\n');
+      assert.equal(normalize(current), normalize(baseline), file);
+    } else {
+      assert.ok(current.equals(baseline), file);
+    }
   }
   const { pathToFileURL } = await import('node:url');
   const [current, baseline] = await Promise.all([local, published].map(dir => import(pathToFileURL(path.join(dir, 'index.js')))));

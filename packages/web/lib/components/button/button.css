@@ -145,6 +145,36 @@ ash-button .ash-btn {
   box-shadow: var(--asharyu-elevation-dam-muk);
 }
 
+/* Preserve text contrast through dark-theme hover and active transitions.
+ * Dark semantic foregrounds stay dark; only the light token surface changes. */
+:is([data-theme='dark'], [data-theme='yin']) .ash-btn:is(.ash-variant-primary, .ash-variant-wood):hover:not(:disabled) {
+  color: var(--asharyu-color-semantic-background);
+  background-color: var(--asharyu-color-semantic-action-primary);
+  border-color: var(--asharyu-color-semantic-action-primary);
+}
+
+:is([data-theme='dark'], [data-theme='yin']) .ash-btn:is(.ash-variant-primary, .ash-variant-wood):active:not(:disabled) {
+  color: var(--asharyu-color-semantic-background);
+  background-color: var(--asharyu-color-semantic-action-deep);
+  border-color: var(--asharyu-color-semantic-action-deep);
+}
+
+:is([data-theme='dark'], [data-theme='yin']) .ash-btn:is(.ash-variant-danger, .ash-variant-fire):hover:not(:disabled) {
+  color: var(--asharyu-color-semantic-background);
+  background-color: var(--asharyu-color-semantic-danger-primary);
+  border-color: var(--asharyu-color-semantic-danger-primary);
+}
+
+:is([data-theme='dark'], [data-theme='yin']) .ash-btn:is(.ash-variant-danger, .ash-variant-fire):active:not(:disabled) {
+  color: var(--asharyu-color-semantic-background);
+  background-color: var(--asharyu-color-semantic-danger-deep);
+  border-color: var(--asharyu-color-semantic-danger-deep);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ash-btn { transition: none; }
+}
+
 /* 4. Earth (담황색 土 - 깊고 따뜻한 황토색 & 백색 텍스트) */
 .ash-btn.ash-variant-earth {
   background-color: #7d6328;
