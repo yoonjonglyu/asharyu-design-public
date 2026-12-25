@@ -75,7 +75,7 @@ Read [local validation and release gates](RELEASE.md) and [source and dependency
 
 ## 🚀 Component release candidate
 
-The existing `asharyu-design-token@2.1.1` contract remains compatible. Web and React packages are candidates for public npm publication; npm availability for these component packages is not asserted until release is verified.
+The `asharyu-design-token@2.1.2` patch updates repository metadata and skill recipes while remaining compatible with the 2.1.1 token contract. Web and React packages are candidates for public npm publication; npm availability for these component packages is not asserted until release is verified.
 
 After publication, load the tokens and **one** component stylesheet at application entry:
 

@@ -1,6 +1,6 @@
 {
   "name": "asharyu-design-token",
-  "version": "2.1.1",
+  "version": "2.1.2",
   "description": "asharyu-design-system token (Yin-Yang, Wu Xing, Spacing, Elevation, Figma DTCG, AI Agent Skill)",
   "keywords": [
     "asharyu",
@@ -67,5 +67,9 @@
   "devDependencies": {
     "esbuild": "^0.28.2",
     "typescript": "^4.7.4"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   }
 }

@@ -9,6 +9,11 @@ import path from 'node:path';
 const root = process.cwd();
 const work = mkdtempSync(path.join(os.tmpdir(), 'asharyu-consumer-'));
 const offline = process.argv.includes('--offline');
+const localToken = offline || process.argv.includes('--local-token');
+const registryPackages = process.argv.includes('--registry-packages');
+const baselineVersion = process.argv.find(x => x.startsWith('--baseline-token='))?.slice(17);
+assert.ok(!registryPackages || (!localToken && !offline));
+assert.ok(!baselineVersion || (localToken && !offline && /^\d+\.\d+\.\d+$/.test(baselineVersion)));
 const major = process.argv.find(x => x.startsWith('--react='))?.slice(8) || '19';
 assert.match(major, /^(18|19)$/);
 const run = (command, args, cwd=work) => {
@@ -29,11 +34,16 @@ const pack = (directory, manager) => {
   return archive;
 };
 const dirs = ['packages/design-token', 'packages/web', 'packages/react-components'].map(dir => path.join(root,dir));
-const packages = [pack(dirs[1], 'pnpm'), pack(dirs[2], 'pnpm')];
-// The online gate must exercise the public token, including its real export map.
-const token = 'asharyu-design-token';
-const expectedToken = '2.1.1';
-packages.push(offline ? pack(dirs[0], 'npm') : `${token}@${expectedToken}`);
+const workspaceManifest = dir => JSON.parse(readFileSync(path.join(dir, 'package.json'), 'utf8'));
+const manifests = dirs.map(workspaceManifest);
+const packages = registryPackages
+  ? manifests.slice(1).map(pkg => `${pkg.name}@${pkg.version}`)
+  : [pack(dirs[1], 'pnpm'), pack(dirs[2], 'pnpm')];
+const tokenName = manifests[0].name;
+const expectedVersion = manifests[0].version;
+packages.push(localToken ? pack(dirs[0], 'npm') : `${tokenName}@${expectedVersion}`);
+const baselineAlias = 'asharyu-design-token-baseline';
+if (baselineVersion) packages.push(`${baselineAlias}@npm:${tokenName}@${baselineVersion}`);
 const manifest = { private:true, type:'module', name:'asharyu-package-smoke', version:'0.0.0' };
 writeFileSync(path.join(work,'package.json'), JSON.stringify(manifest));
 const requirements = [];
@@ -67,15 +77,14 @@ run('npm',['install','--ignore-scripts','--no-audit','--no-fund','--strict-peer-
 
 const installed = name => path.join(work, 'node_modules', name);
 const readManifest = name => JSON.parse(readFileSync(path.join(installed(name), 'package.json'), 'utf8'));
-assert.equal(readManifest(token).version, expectedToken);
-if (!offline) {
-  const published = path.join(installed(token), 'dist');
+assert.equal(readManifest(tokenName).version, expectedVersion);
+const compareToken = async (name, expectedVersion) => {
+  assert.equal(readManifest(name).version, expectedVersion);
+  const published = path.join(installed(name), 'dist');
   const local = path.join(dirs[0], 'dist');
   for (const file of ['index.css', 'tokens.json', 'figma-variables.json', 'index.d.ts']) {
     const current = readFileSync(path.join(local, file));
     const baseline = readFileSync(path.join(published, file));
-    // TypeScript emits platform-native line endings; the public declaration must
-    // otherwise match exactly. CSS and JSON remain raw byte comparisons.
     if (file === 'index.d.ts') {
       const normalize = bytes => bytes.toString('utf8').replaceAll('\r\n', '\n');
       assert.equal(normalize(current), normalize(baseline), file);
@@ -87,8 +96,10 @@ if (!offline) {
   const [current, baseline] = await Promise.all([local, published].map(dir => import(pathToFileURL(path.join(dir, 'index.js')))));
   assert.deepEqual(Object.keys(current), Object.keys(baseline));
   assert.deepEqual(JSON.parse(JSON.stringify(current)), JSON.parse(JSON.stringify(baseline)));
-  console.log('Public token matches CSS, JSON, root types, exports and serializable data', Object.keys(current).length);
-}
+  console.log(name, expectedVersion, 'matches CSS, JSON, root types, exports and serializable data', Object.keys(current).length);
+};
+await compareToken(tokenName, expectedVersion);
+if (baselineVersion) await compareToken(baselineAlias, baselineVersion);
 assert.equal(readManifest('react-dom').version, readManifest('react').version);
 for (const name of ['react', 'react-dom', '@types/react', '@types/react-dom']) {
   const { version } = readManifest(name);
@@ -103,8 +114,9 @@ for (const name of [web, react]) {
   const dir = installed(name);
   const pkg = readManifest(name);
   assert.equal(pkg.name, name);
-  assert.deepEqual(Object.keys(pkg.dependencies).sort(), name === web ? [token] : [token, web].sort());
-  assert.equal(pkg.dependencies[token], expectedToken);
+  assert.equal(pkg.version, manifests.find(candidate => candidate.name === name).version);
+  assert.deepEqual(Object.keys(pkg.dependencies).sort(), name === web ? [tokenName] : [tokenName, web].sort());
+  assert.equal(pkg.dependencies[tokenName], expectedVersion);
   assert.equal(pkg.license, 'Apache-2.0');
   assert.deepEqual(pkg.peerDependencies, name === web ? undefined : {
     react: '^18.0.0 || ^19.0.0', 'react-dom': '^18.0.0 || ^19.0.0'
@@ -130,7 +142,7 @@ for (const name of [web, react]) {
 }
 const css = name => readFileSync(path.join(installed(name), 'dist/asharyu-design-web.css'));
 assert.ok(css(web).equals(css(react)));
-console.log(token, expectedToken, offline ? 'local' : 'registry');
+console.log(tokenName, expectedVersion, localToken ? 'local' : 'registry');
 
 const esm = `import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';

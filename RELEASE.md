@@ -21,15 +21,15 @@ pnpm --filter asharyu-design-web test:browser
 pnpm run test:docs --screenshots
 pnpm --filter asharyu-design-web build-storybook --disable-telemetry
 pnpm --filter asharyu-design-web exec vitest run --maxWorkers=1 --no-file-parallelism
-pnpm run test:consumer --browser --react=18
-pnpm run test:consumer --browser --react=19
+pnpm run test:consumer --browser --react=18 --local-token --baseline-token=2.1.1
+pnpm run test:consumer --browser --react=19 --local-token --baseline-token=2.1.1
 python scripts/verify-archives.py <consumer-18-directory> <consumer-19-directory>
 python scripts/scan-history.py
 git diff --check
 git status --short --branch
 ```
 
-Use the temporary directories printed by the two consumer commands as the archive checker arguments. Each run uses pnpm pack for Web and React, then npm with strict peers, no lifecycle scripts and no audit submission. React and React DOM remain peers at `^18.0.0 || ^19.0.0`. Compare generated token CSS, Figma JSON files, root declarations, JS export names and serializable data with the installed registry package. Root declarations are compared with only platform-native CRLF/LF normalized; CSS and JSON remain byte-exact. Browser checks cover both resting and hover button contrast in light and dark themes. Function implementation equivalence is outside this comparison.
+Use the temporary directories printed by the two consumer commands as the archive checker arguments. Each run uses pnpm pack for Web and React, then npm with strict peers, no lifecycle scripts and no audit submission. Before token publication, `--local-token` packs the exact token candidate and `--baseline-token=2.1.1` installs the previous public token under an isolated alias for API comparison. After publication, `--registry-packages` installs all three exact registry versions instead of local packs. React and React DOM remain peers at `^18.0.0 || ^19.0.0`. Compare generated token CSS, Figma JSON files, root declarations, JS export names and serializable data with the installed registry package. Root declarations are compared with only platform-native CRLF/LF normalized; CSS and JSON remain byte-exact. Browser checks cover both resting and hover button contrast in light and dark themes. Function implementation equivalence is outside this comparison.
 
 ## Dependency review
 
@@ -54,10 +54,10 @@ No claim of a clean zero-advisory lockfile is made. Keep the final advisory resu
 
 ## Package names and migration
 
-The npm candidates are the unscoped `asharyu-design-web@1.0.0` and `asharyu-design-react@1.0.0`; both target the public npm registry. This does not rename or remove the older scoped Web package in GitHub Packages. Consumers migrating to the new npm series must install the new package names and update JS/CSS imports. `asharyu-design-token@2.1.1` remains unchanged and docs remain private. The GitHub owner and source repository URL are not part of the npm name change.
+The npm candidates are the unscoped `asharyu-design-web@1.0.0` and `asharyu-design-react@1.0.0`; both target the public npm registry. This does not rename or remove the older scoped Web package in GitHub Packages. Consumers migrating to the new npm series must install the new package names and update JS/CSS imports. `asharyu-design-token@2.1.2` updates public repository metadata and skill recipes without changing the token API; docs remain private. The GitHub owner and source repository URL are not part of the npm name change.
 
 ## Authorization gates
 
 - Review [source provenance and notices](THIRD_PARTY.md), final staged content, credentials, contributor and branding authority. Pattern scans can miss secrets. Verify the intended destination, access, visibility, identity, CI permissions and provenance separately. Local tests alone are not evidence of a remote CI run. Verify the exact source commit in CI before changing visibility; do not infer package publication or site hosting from source publication.
 - Review the exact archives and hashes in the release environment. Verify npm scope, registry, versions, access, dist-tags and provenance. Require separate approval for source publication, package publication and hosting.
-- Release `asharyu-design-web@1.0.0` first. Verify it with a clean registry install. Then release `asharyu-design-react@1.0.0` and repeat both React consumer checks with the registry artifacts. Leave `asharyu-design-token@2.1.1` untouched. Updated skill recipes require a future release.
+- Release `asharyu-design-token@2.1.2` first; verify exact registry metadata and compatibility with 2.1.1. Release `asharyu-design-web@1.0.0` next, verify a clean registry install, then release `asharyu-design-react@1.0.0` and repeat both React consumers using `--registry-packages`.
