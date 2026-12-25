@@ -1,6 +1,6 @@
 import { cx } from 'isa-util';
 import { ComponentSpec } from '../../core/spec';
-import './modal.css';
+import './Modal.css';
 import { activateDialog } from '../../core/dialog';
 
 export interface ModalProps {
