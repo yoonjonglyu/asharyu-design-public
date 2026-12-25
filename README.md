@@ -67,7 +67,7 @@
 
 ## Local source snapshot
 
-The proposed GitHub destination is `yoonjonglyu/asharyu-design-public`. Repository metadata describes the intended location. Availability and publishing access are unverified. No remote is required for development.
+The public source is [yoonjonglyu/asharyu-design-public](https://github.com/yoonjonglyu/asharyu-design-public). Browse the [documentation](https://docs.ryuislabs.com/) and [Storybook](https://docs.ryuislabs.com/storybook/). No remote is required for local development.
 
 Use Node 22 and pnpm 10.34.10. This workspace retired Lerna. Keep versions in package manifests, run filtered pnpm scripts and use pnpm pack for each component package. The root lockfile is authoritative.
 

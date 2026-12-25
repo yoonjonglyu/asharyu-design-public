@@ -1,6 +1,6 @@
 # Asharyu Design Documentation
 
-Source of the official [Asharyu documentation](https://asharyu.design/), including the design philosophy, token catalogue, live component playgrounds and AI agent integration.
+Source of the official [Asharyu documentation](https://docs.ryuislabs.com/), including the design philosophy, token catalogue, live component playgrounds and AI agent integration.
 
 This is an application, not an npm library. From the repository root:
 
@@ -30,8 +30,7 @@ The browser check verifies the rendered code tabs; the sample check installs the
 
 ## Existing hosted documentation
 
-The existing Vercel project is `asharyu-design-docs` ([legacy public endpoint](https://asharyu-design-docs.vercel.app/)); its production SPA needs a rewrite to `index.html` and immutable cache headers only for hashed assets. The Storybook [existing Chromatic build](https://6ab8fb6e60439097bb30e754-yzlzxhzexx.chromatic.com/) is a separate, build-specific URL. Building source does not automatically update either site.
+The existing Vercel project is `asharyu-design-docs`. Public documentation uses the canonical [docs.ryuislabs.com](https://docs.ryuislabs.com/) domain and its [Storybook](https://docs.ryuislabs.com/storybook/) subpath. The [previous Chromatic build](https://6ab8fb6e60439097bb30e754-yzlzxhzexx.chromatic.com/) is retained as a historical snapshot, not the canonical link.
 
-To refresh hosting, authenticate to the existing provider account, verify the project and plan, and deploy only the sanitized static `packages/docs/dist` output to the existing project; do not link or push the original private repository. Vercel authentication is required; verify the existing project before any production deployment. Chromatic needs an authorized project token/connection and returns a new build URL. Keep the prior public Storybook until the new build is verified. Review third-party notices before hosting; no domain, hosting plan or repository changes are required for the source update.
-
+For deployment, build only this public repository and prepare sanitized static documentation plus the Web Storybook directory under `storybook/`. Preserve third-party notices; use the verified existing Vercel project, filesystem-first asset resolution, SPA fallback for documentation routes, and revalidation for unversioned Storybook assets. Stage with `vercel deploy --prebuilt --prod --skip-domain`, verify the documentation deep links and nested Storybook manager/iframe, then promote. Never upload the private Asharyu source, Pro block preview, source maps, secrets or environment files. No npm version bump is required for a documentation-only deployment.
 The site retains its original MIT license.

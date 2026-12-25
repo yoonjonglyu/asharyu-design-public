@@ -28,6 +28,6 @@ The CSS bundle matches the Web package. Do not import both component stylesheets
 
 The package does not bundle React or ReactDOM. React and ReactDOM 18/19 must be provided by the application. The Web package is a shared dependency and is installed automatically. Token 2.1.2 remains the shared styling contract.
 
-See the [Asharyu docs](https://asharyu.design/docs) and source component definitions for props and usage.
+See the [Asharyu docs](https://docs.ryuislabs.com/docs) and source component definitions for props and usage.
 
 Apache-2.0.

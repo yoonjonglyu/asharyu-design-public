@@ -45,7 +45,7 @@ Custom elements register on browser import. Because registration is a side effec
 - Forms: Field, Input, Textarea, Select, Checkbox, Radio, Switch, Slider, TextField
 - Overlays & navigation: Modal, Popover, Tooltip, Navigation, NavigationItem
 
-See the [Asharyu docs](https://asharyu.design/docs) and repository for examples and component prop definitions. All components share the existing Asharyu design-token 2.1.2 contract. For Vue and other frameworks, use the native custom elements; there is not a separate Vue package.
+See the [Asharyu docs](https://docs.ryuislabs.com/docs) and repository for examples and component prop definitions. All components share the existing Asharyu design-token 2.1.2 contract. For Vue and other frameworks, use the native custom elements; there is not a separate Vue package.
 
 ## Development
 

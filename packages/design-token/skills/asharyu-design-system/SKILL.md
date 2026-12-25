@@ -40,7 +40,7 @@ Produce coherent, finished UI, not generic cards with Asharyu colors pasted on. 
 - [Token mapping](references/tokens.md)
 - [Runnable complete-page example](references/examples/README.md)
 
-The recipes are based on `packages/docs/src/components/layout/Layout.tsx`, `packages/docs/src/features/docs/OverviewContents.tsx`, and `packages/docs/src/features/home/HeaderContents.tsx` in the Asharyu monorepo. The package-distributed recipes contain the relevant layout and styling details, so a consuming agent does not need that checkout. When online, compare against https://asharyu.design/ and /docs; when offline use the shipped source and checks instead.
+The recipes are based on `packages/docs/src/components/layout/Layout.tsx`, `packages/docs/src/features/docs/OverviewContents.tsx`, and `packages/docs/src/features/home/HeaderContents.tsx` in the Asharyu monorepo. The package-distributed recipes contain the relevant layout and styling details, so a consuming agent does not need that checkout. When online, compare against https://docs.ryuislabs.com/ and /docs; when offline use the shipped source and checks instead.
 
 ## Installation and discovery
 
