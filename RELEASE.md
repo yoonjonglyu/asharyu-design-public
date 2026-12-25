@@ -1,6 +1,18 @@
-# Release candidate
+# Release procedure and evidence
 
 This source snapshot is intended for `yoonjonglyu/asharyu-design-public`. Stage privately, verify CI and confirm the approved public GitHub identity before making the source repository public. Local-only candidates can use a placeholder; the published root uses an approved GitHub noreply identity. Keep the original repository and its history private. npm package publication and site hosting require separate approval and checks.
+
+## Published release: 2026-12-25
+
+The source repository is public. The exact package release source is [597bb4b](https://github.com/yoonjonglyu/asharyu-design-public/tree/597bb4b41caaf681dffb676b4a756798f3b4f095); both matrix jobs passed [GitHub Actions](https://github.com/yoonjonglyu/asharyu-design-public/actions/runs/51733813834). Registry dist-tags and integrity values were verified against the approved archives:
+
+| Package | Public version | Dependency |
+| --- | --- | --- |
+| [asharyu-design-token](https://www.npmjs.com/package/asharyu-design-token/v/2.1.2) | 2.1.2 | normalize.css |
+| [asharyu-design-web](https://www.npmjs.com/package/asharyu-design-web/v/1.0.0) | 1.0.0 | asharyu-design-token 2.1.2 |
+| [asharyu-design-react](https://www.npmjs.com/package/asharyu-design-react/v/1.0.0) | 1.0.0 | Web 1.0.0, token 2.1.2; React/DOM 18 or 19 peers |
+
+Fresh `--registry-packages` consumers using React 18.3.1 and 19.3.1 installed the exact released versions from npm and passed ESM, CommonJS, SSR, TypeScript NodeNext/Bundler and browser input/CSS checks. The token's CSS, JSON, declarations and exported data also matched 2.1.1 (line endings normalized only for declarations). No package contents, prior package versions, or hosting settings are changed by this documentation update.
 
 ## Repeat the checks
 

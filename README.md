@@ -18,9 +18,9 @@
 
 | 패키지 | 디렉토리 | 설명 | npm 배포명 |
 |---|---|---|---|
-| **Core Design Tokens** | [`packages/design-token`](./packages/design-token) | 오행/오간색, 여백(Void), 농담 그림자, 곡률, 타이포그래피, Figma DTCG 토큰 빌더 | [`asharyu-design-token`](https://www.npmjs.com/package/asharyu-design-token) |
-| **React Components** | [`packages/react-components`](./packages/react-components) | React 18/19, Vite 기반 컴포넌트 라이브러리 | `asharyu-design-react` (release candidate) |
-| **Lightweight Web Components** | [`packages/web`](./packages/web) | Vite 8, 자체 초경량 DOM JSX 런타임 기반 Web 컴포넌트 | `asharyu-design-web` (release candidate) |
+| **Core Design Tokens** | [`packages/design-token`](./packages/design-token) | 오행/오간색, 여백(Void), 농담 그림자, 곡률, 타이포그래피, Figma DTCG 토큰 빌더 | [`asharyu-design-token@2.1.2`](https://www.npmjs.com/package/asharyu-design-token) |
+| **React Components** | [`packages/react-components`](./packages/react-components) | React 18/19, Vite 기반 컴포넌트 라이브러리 | [`asharyu-design-react@1.0.0`](https://www.npmjs.com/package/asharyu-design-react) |
+| **Lightweight Web Components** | [`packages/web`](./packages/web) | Vite 8, 자체 초경량 DOM JSX 런타임 기반 Web 컴포넌트 | [`asharyu-design-web@1.0.0`](https://www.npmjs.com/package/asharyu-design-web) |
 | **Documentation Site** | [`packages/docs`](./packages/docs) | 공식 문서화 사이트 | `asharyu-design-docs` |
 
 ---
@@ -73,11 +73,11 @@ Use Node 22 and pnpm 10.34.10. This workspace retired Lerna. Keep versions in pa
 
 Read [local validation and release gates](RELEASE.md) and [source and dependency notices](THIRD_PARTY.md) before distribution.
 
-## 🚀 Component release candidate
+## 🚀 Published component packages
 
-The `asharyu-design-token@2.1.2` patch updates repository metadata and skill recipes while remaining compatible with the 2.1.1 token contract. Web and React packages are candidates for public npm publication; npm availability for these component packages is not asserted until release is verified.
+The `asharyu-design-token@2.1.2` patch updates repository metadata and skill recipes while remaining compatible with the 2.1.1 token contract. Web and React 1.0.0 are available on the public npm registry. The [release source](https://github.com/yoonjonglyu/asharyu-design-public/tree/597bb4b41caaf681dffb676b4a756798f3b4f095) passed [both React CI jobs](https://github.com/yoonjonglyu/asharyu-design-public/actions/runs/51733813834), and fresh installs of all three published packages were verified with React 18 and 19.
 
-After publication, load the tokens and **one** component stylesheet at application entry:
+Load the tokens and **one** component stylesheet at application entry:
 
 ```ts
 import 'asharyu-design-token/index.css';
