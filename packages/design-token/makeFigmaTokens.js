@@ -1,7 +1,12 @@
 import * as fs from 'fs/promises';
 import * as path from 'path';
 
-import Token, { colorValue, semanticValue } from './dist/index.js';
+import { readManifest, asToken } from './tokenManifest.js';
+
+const manifest = await readManifest();
+const Token = asToken(manifest);
+const colorValue = Token.color.raw;
+const semanticValue = Token.color.semantic;
 
 /**
  * Asharyu Design System -> Figma Tokens (W3C DTCG / Tokens Studio Specification)
@@ -14,7 +19,7 @@ const remToPx = (remStr) => {
   const match = remStr.match(/^([\d.]+)rem$/);
   if (match) {
     const num = parseFloat(match[1]);
-    return `${num * 16}px`;
+    return `${num * manifest.remBasePx}px`;
   }
   return remStr;
 };
@@ -193,41 +198,26 @@ const generateStroke = () => {
 };
 
 // Elevation DTCG 변환 (Tokens Studio DropShadow 포맷)
-const generateElevation = () => {
-  return {
-    damMuk: {
-      $value: [
-        { x: 0, y: 1, blur: 3, spread: 0, color: 'rgba(12, 12, 12, 0.04)', type: 'dropShadow' },
-        { x: 0, y: 2, blur: 8, spread: 0, color: 'rgba(12, 12, 12, 0.08)', type: 'dropShadow' },
-      ],
-      $type: 'boxShadow',
-      $description: '담묵(淡墨): 카드, 드롭다운',
-    },
-    jungMuk: {
-      $value: [
-        { x: 0, y: 2, blur: 4, spread: 0, color: 'rgba(12, 12, 12, 0.04)', type: 'dropShadow' },
-        { x: 0, y: 4, blur: 16, spread: 0, color: 'rgba(12, 12, 12, 0.08)', type: 'dropShadow' },
-      ],
-      $type: 'boxShadow',
-      $description: '중묵(中墨): 팝오버, 보드',
-    },
-    nongMuk: {
-      $value: [
-        { x: 0, y: 4, blur: 12, spread: 0, color: 'rgba(12, 12, 12, 0.04)', type: 'dropShadow' },
-        { x: 0, y: 12, blur: 32, spread: 0, color: 'rgba(12, 12, 12, 0.08)', type: 'dropShadow' },
-      ],
-      $type: 'boxShadow',
-      $description: '농묵(濃墨): 모달 다이얼로그',
-    },
-    gukMuk: {
-      $value: [
-        { x: 0, y: 8, blur: 16, spread: 0, color: 'rgba(12, 12, 12, 0.04)', type: 'dropShadow' },
-        { x: 0, y: 20, blur: 48, spread: 0, color: 'rgba(12, 12, 12, 0.08)', type: 'dropShadow' },
-      ],
-      $type: 'boxShadow',
-      $description: '극묵(極墨): 플로팅 토스트',
-    },
+const generateElevation = theme => {
+  const descriptions = {
+    damMuk: '담묵(淡墨): 카드, 드롭다운',
+    jungMuk: '중묵(中墨): 팝오버, 보드',
+    nongMuk: '농묵(濃墨): 모달 다이얼로그',
+    gukMuk: '극묵(極墨): 플로팅 토스트',
   };
+  const colors = new Map(manifest.entries.filter(e => e.role).map(e => [e.css, e[theme]]));
+  const dimension = v => /^-?(?:\d+\.?\d*|\.\d+)px$/.test(v) || v === '0' ? Number.parseFloat(v) : NaN;
+  return Object.fromEntries(Object.entries(Token.elevation).filter(([,value]) => value !== 'none').map(([key, value]) => {
+    const layers = value.split(/,\s*(?![^()]*\))/).map(layer => {
+      const parts = layer.trim().match(/^([^ ]+) ([^ ]+) ([^ ]+)(?: ([^ ]+))? var\((--asharyu-[\w-]+)\)$/);
+      if (!parts) throw new Error('Unsupported elevation layer: ' + layer);
+      const [x,y,blur,spread] = [parts[1],parts[2],parts[3],parts[4] ?? '0'].map(dimension);
+      const color = colors.get(parts[5]);
+      if (![x,y,blur,spread].every(Number.isFinite) || !color) throw new Error('Invalid elevation layer: ' + layer);
+      return { x, y, blur, spread, color, type: 'dropShadow' };
+    });
+    return [key, { $value: layers, $type: 'boxShadow', $description: descriptions[key] || key }];
+  }));
 };
 
 // 메인 토큰 생성기 실행
@@ -240,7 +230,7 @@ const createFigmaTokens = async () => {
     radius: generateRadius(),
     typography: generateTypography(),
     stroke: generateStroke(),
-    elevation: generateElevation(),
+    elevation: generateElevation('light'),
     zIndex: Object.fromEntries(
       Object.entries(Token.zIndex).map(([k, v]) => [k, { $value: v, $type: 'other' }]),
     ),
@@ -250,12 +240,14 @@ const createFigmaTokens = async () => {
     color: {
       semantic: generateSemanticColors(semanticValue.light, '라이트(Yang)'),
     },
+    elevation: generateElevation('light'),
   };
 
   const darkTokens = {
     color: {
       semantic: generateSemanticColors(semanticValue.dark, '다크(Yin)'),
     },
+    elevation: generateElevation('dark'),
   };
 
   // 1. Tokens Studio / W3C DTCG 다중 세트 파일
@@ -296,42 +288,11 @@ const createFigmaTokens = async () => {
       {
         name: 'Color (Semantic)',
         modes: ['Light', 'Dark'],
-        variables: [
-          {
-            name: 'color/semantic/background',
-            type: 'COLOR',
-            valuesByMode: {
-              Light: semanticValue.light.background,
-              Dark: semanticValue.dark.background,
-            },
-          },
-          {
-            name: 'color/semantic/text',
-            type: 'COLOR',
-            valuesByMode: {
-              Light: semanticValue.light.text,
-              Dark: semanticValue.dark.text,
-            },
-          },
-          {
-            name: 'color/semantic/stroke',
-            type: 'COLOR',
-            valuesByMode: {
-              Light: semanticValue.light.stroke,
-              Dark: semanticValue.dark.stroke,
-            },
-          },
-          ...['action', 'danger', 'surface', 'border', 'info'].flatMap((key) =>
-            ['subtle', 'soft', 'primary', 'deep', 'sharp'].map((step) => ({
-              name: `color/semantic/${key}/${step}`,
-              type: 'COLOR',
-              valuesByMode: {
-                Light: semanticValue.light[key][step],
-                Dark: semanticValue.dark[key][step],
-              },
-            })),
-          ),
-        ],
+        variables: manifest.entries.filter(e => e.role).map(e => ({
+          name: e.path.join('/'),
+          type: 'COLOR',
+          valuesByMode: { Light: e.light, Dark: e.dark },
+        })),
       },
       {
         name: 'Spacing & Radius',

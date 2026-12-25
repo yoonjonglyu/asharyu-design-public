@@ -1,6 +1,8 @@
 import * as fs from 'node:fs/promises';
 import * as path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createManifest, readManifest, renderAgentReference } from './tokenManifest.js';
+import assert from 'node:assert/strict';
 
 const tokenDir = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(tokenDir, '../..');
@@ -115,6 +117,9 @@ function makeArchive(files) {
 }
 
 async function main() {
+  const manifest = await readManifest();
+  assert.deepEqual(manifest, createManifest(), 'Stale token manifest');
+  await writeOrCheck(path.join(sourceDir, 'references/semantic-contract.md'), Buffer.from(renderAgentReference(manifest)));
   const files = await readTree(sourceDir);
   for (const required of ['SKILL.md', 'references/tokens.md', 'references/components.md', 'references/page-recipes.md', 'references/examples/README.md', 'references/examples/index.html', 'references/examples/main.js', 'references/examples/style.css']) {
     if (!files.has(required)) throw new Error('Missing skill source: ' + required);

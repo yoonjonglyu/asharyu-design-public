@@ -24,6 +24,7 @@
       "import": "./dist/index.js"
     },
     "./index.css": "./dist/index.css",
+    "./token-manifest.json": "./dist/token-manifest.json",
     "./tokens.json": "./dist/tokens.json",
     "./figma-variables.json": "./dist/figma-variables.json",
     "./SKILL.md": "./SKILL.md",
@@ -54,7 +55,7 @@
   },
   "scripts": {
     "build": "tsc && esbuild src/index.ts --bundle --format=esm --outdir=dist",
-    "postbuild": "node makeCSS.js && node makeFigmaTokens.js && node syncSkill.js",
+    "postbuild": "node makeTokenManifest.js && node makeCSS.js && node makeFigmaTokens.js && node syncSkill.js",
     "prepack": "node syncSkill.js",
     "test": "node --test __tests__/*.test.mjs"
   },

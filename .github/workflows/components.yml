@@ -23,6 +23,8 @@ jobs:
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm --filter asharyu-design-token build
       - run: pnpm --filter asharyu-design-token test
+      # Generation must not silently repair stale checked-in reference files.
+      - run: test -z "$(git status --porcelain -- .agents/skills/asharyu-design-system asharyu-design-system.skill packages/design-token)"
       - run: pnpm run build:components
       - run: pnpm run type-check:components
       - run: pnpm --filter asharyu-design-web exec playwright install --with-deps chromium

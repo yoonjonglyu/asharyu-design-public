@@ -218,3 +218,11 @@ const AsharyuCard = styled.div`
 ## 8. 라이선스 (License)
 
 This project is licensed under the [Apache 2.0 License](./LICENSE).
+
+### 토큰 원본 및 드리프트 검증
+
+`packages/design-token/src`의 TypeScript 정의가 값의 원본입니다. 빌드하면 `asharyu-design-token/token-manifest.json`에 원본 경로, CSS 변수명, 테마별 값, 시맨틱 사용 목적·금지 용도가 정규화됩니다. CSS, Tokens Studio/Figma Variables JSON 및 에이전트의 [시맨틱 계약](references/semantic-contract.md)은 이 매니페스트에서 생성합니다. 토큰 값을 바꾸려면 생성물이 아니라 원본을 수정하세요.
+
+CI는 활성 CSS 전체 키/값, 라이트·다크 테마, Figma 지원 범위의 키/값과 rem→px(16px), 테마별 그림자 레이어, 에이전트 계약을 검증합니다. Web/React 공통 CSS 및 이전 토큰의 CSS·JS·타입 API 호환성도 비교합니다. Figma Variables는 원천/시맨틱 색상과 간격·모서리를 표현하며 모션, 인터랙션, 일부 타이포그래피처럼 CSS 고유의 값은 직접 대응하지 않습니다. Tokens Studio 그림자는 라이트/다크를 명시하고 기존 global 그림자는 라이트 기준입니다.
+
+실시간 Figma 파일과의 자동 동기화는 아닙니다. 독립적으로 내보낸 파일을 `figma-variables.json` 형식으로 정규화한 후 토큰 빌드 뒤 `node packages/design-token/checkFigma.js ./snapshot.json`을 실행하면 누락·추가·값/타입/모드 변경을 검사합니다. 실제 Figma API 응답은 별도 어댑터를 통해 ID 및 색상·단위·별칭을 정규화해야 하며, 이 구현은 원본을 역으로 수정하거나 Figma 계정에 접속하지 않습니다.

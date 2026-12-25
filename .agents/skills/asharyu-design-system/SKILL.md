@@ -9,7 +9,7 @@ Produce coherent, finished UI, not generic cards with Asharyu colors pasted on. 
 
 ## Select the task mode
 
-- **A — token / Figma guidance:** consult [tokens.md](references/tokens.md).
+- **A — token / Figma guidance:** consult [the generated semantic contract](references/semantic-contract.md) and [tokens.md](references/tokens.md).
 - **B — isolated component:** consult [components.md](references/components.md); first reuse a compatible implementation from the installed package. Do not invent prop names.
 - **C — complete page or multi-screen UI:** follow the workflow below and [page recipes](references/page-recipes.md). This is the default whenever the user asks for a screen, website, dashboard, app or landing page. A single card example is not an acceptable result.
 
@@ -38,6 +38,7 @@ Produce coherent, finished UI, not generic cards with Asharyu colors pasted on. 
 - [Page recipes and screenshot gates](references/page-recipes.md)
 - [Component API and usage](references/components.md)
 - [Token mapping](references/tokens.md)
+- [Generated semantic token contract](references/semantic-contract.md)
 - [Runnable complete-page example](references/examples/README.md)
 
 The recipes are based on `packages/docs/src/components/layout/Layout.tsx`, `packages/docs/src/features/docs/OverviewContents.tsx`, and `packages/docs/src/features/home/HeaderContents.tsx` in the Asharyu monorepo. The package-distributed recipes contain the relevant layout and styling details, so a consuming agent does not need that checkout. When online, compare against https://docs.ryuislabs.com/ and /docs; when offline use the shipped source and checks instead.

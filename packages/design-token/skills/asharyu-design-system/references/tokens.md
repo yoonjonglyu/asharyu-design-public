@@ -1,5 +1,7 @@
 # asharyu Design Token Reference
 
+See the generated [Semantic Token Contract](semantic-contract.md) for every semantic role, its exact theme values, and use/avoid guidance.
+
 > 모든 CSS 변수는 `--asharyu-{category}-{path}` 형식을 따르며, JavaScript/TypeScript에서는 `tokens.{category}.{path}`로 접근할 수 있습니다.
 > Figma 연동 시 `dist/tokens.json` (Tokens Studio) 및 `dist/figma-variables.json`을 사용합니다.
 

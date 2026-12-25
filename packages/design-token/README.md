@@ -220,3 +220,11 @@ You can copy the included agent skill and rule files to your project's `.agents/
 ## 8. License
 
 This project is licensed under the [Apache 2.0 License](./LICENSE).
+
+### Token source of truth and drift checks
+
+The TypeScript definitions in `packages/design-token/src` are the source of token values. The build produces a versioned, machine-readable `asharyu-design-token/token-manifest.json` with source paths, CSS names, values, theme values, and semantic use/avoid guidance. CSS, Tokens Studio JSON, Figma Variables JSON and the agent's generated [semantic contract](references/semantic-contract.md) are derived from that manifest. Do not edit generated outputs to change token values.
+
+CI verifies complete active CSS keys and values, both semantic themes, the supported Figma values and rem-to-px conversion (16px), derived elevation layers and colors, and the packaged agent contract. It also compares published Web and React shared CSS, and preserves the previous token CSS, JavaScript exports and type declarations. Tokens Studio receives themed elevation styles; its existing global elevation is the light fallback. The Variables export contains raw and semantic colors and spacing/radius; some browser-only values (including motion, interaction, raw typography sizes and CSS elevation `none`) do not have a Figma representation in this export.
+
+This is **not automatic synchronization with a live Figma file**. To compare an independently exported snapshot normalized to the same shape as `figma-variables.json`, run `node packages/design-token/checkFigma.js ./snapshot.json` after building tokens. Missing, extra or changed variables and modes fail the check. Raw Figma API responses require an adapter to normalize colors, units, mode IDs and aliases; this version neither connects to a live Figma account nor accepts edits back into the TypeScript source.

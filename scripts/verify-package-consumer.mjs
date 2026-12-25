@@ -82,7 +82,9 @@ const compareToken = async (name, expectedVersion) => {
   assert.equal(readManifest(name).version, expectedVersion);
   const published = path.join(installed(name), 'dist');
   const local = path.join(dirs[0], 'dist');
-  for (const file of ['index.css', 'tokens.json', 'figma-variables.json', 'index.d.ts']) {
+  const legacy = name === baselineAlias;
+  const files = legacy ? ['index.css', 'index.d.ts'] : ['index.css', 'tokens.json', 'figma-variables.json', 'token-manifest.json', 'index.d.ts'];
+  for (const file of files) {
     const current = readFileSync(path.join(local, file));
     const baseline = readFileSync(path.join(published, file));
     if (file === 'index.d.ts') {
@@ -92,11 +94,33 @@ const compareToken = async (name, expectedVersion) => {
       assert.ok(current.equals(baseline), file);
     }
   }
+  if (legacy) {
+    // Existing values remain compatible: Figma shadows are intentionally corrected,
+    // and semantic variables formerly omitted from the export are additive.
+    const load = (dir, file) => JSON.parse(readFileSync(path.join(dir,file),'utf8'));
+    const oldStudio = load(published,'tokens.json');
+    const newStudio = load(local,'tokens.json');
+    const oldElevation = oldStudio.global.elevation;
+    const newElevation = newStudio.global.elevation;
+    assert.deepEqual(Object.keys(newElevation), Object.keys(oldElevation));
+    for (const key of Object.keys(oldElevation)) assert.equal(newElevation[key].$type, oldElevation[key].$type);
+    delete oldStudio.global.elevation; delete newStudio.global.elevation;
+    delete newStudio.light.elevation; delete newStudio.dark.elevation;
+    assert.deepEqual(newStudio, oldStudio, 'Unplanned change to legacy Figma values');
+    const oldVariables = load(published,'figma-variables.json');
+    const newVariables = load(local,'figma-variables.json');
+    assert.equal(oldVariables.version, newVariables.version);
+    for (const collection of oldVariables.collections) {
+      const current = newVariables.collections.find(c => c.name === collection.name);
+      assert.deepEqual(current.modes, collection.modes);
+      for (const variable of collection.variables) assert.deepEqual(current.variables.find(v=>v.name === variable.name), variable);
+    }
+  }
   const { pathToFileURL } = await import('node:url');
   const [current, baseline] = await Promise.all([local, published].map(dir => import(pathToFileURL(path.join(dir, 'index.js')))));
   assert.deepEqual(Object.keys(current), Object.keys(baseline));
   assert.deepEqual(JSON.parse(JSON.stringify(current)), JSON.parse(JSON.stringify(baseline)));
-  console.log(name, expectedVersion, 'matches CSS, JSON, root types, exports and serializable data', Object.keys(current).length);
+  console.log(name, expectedVersion, 'matches CSS, compatible Figma JSON, root types, exports and serializable data', Object.keys(current).length);
 };
 await compareToken(tokenName, expectedVersion);
 if (baselineVersion) await compareToken(baselineAlias, baselineVersion);
