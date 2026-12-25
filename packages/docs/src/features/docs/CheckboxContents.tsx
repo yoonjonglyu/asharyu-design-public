@@ -155,6 +155,8 @@ const checkboxPropsList: PropItem[] = [
 
 const reactCodeSnippet = `import React, { useState } from 'react';
 import { Checkbox } from 'asharyu-design-react';
+import 'asharyu-design-token/index.css';
+import 'asharyu-design-react/styles.css';
 
 export const CheckboxDemo = () => {
   const [agreed, setAgreed] = useState(true);
@@ -179,23 +181,20 @@ export const CheckboxDemo = () => {
   );
 };`;
 
-const webComponentCodeSnippet = `<!-- W3C Custom Element 선언적 사용 -->
+const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.0 -->
 <ash-checkbox checked="true" variant="byeok" label="담청 체크박스"></ash-checkbox>
-<ash-checkbox indeterminate="true" label="부분 선택 상태"></ash-checkbox>`;
+<ash-checkbox indeterminate="true" label="부분 선택 상태"></ash-checkbox>
 
-const specCodeSnippet = `import { ComponentSpec } from 'asharyu-design-web';
+<script type="module">
+  import 'asharyu-design-token/index.css';
+  import 'asharyu-design-web/styles.css';
+  import 'asharyu-design-web';
+</script>`;
 
-export const CheckboxSpec: ComponentSpec<CheckboxProps, CheckboxState> = {
-  name: 'ash-checkbox',
-  defaultProps: { size: 'md', variant: 'byeok', disabled: false },
-  render: (props, state) => (
-    <label className={cx('ash-checkbox-root', ...)}>
-      <input type="checkbox" ... />
-      <span className="ash-checkbox-box">...</span>
-      {props.label && <span className="ash-checkbox-label">{props.label}</span>}
-    </label>
-  ),
-};`;
+const specCodeSnippet = `import { CheckboxSpec } from 'asharyu-design-web';
+
+// Inspect the actual published component contract.
+console.log(CheckboxSpec.name, CheckboxSpec.defaultProps);`;
 
 const CheckboxContents: React.FC = () => {
   const { t } = useI18n();

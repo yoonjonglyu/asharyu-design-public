@@ -354,17 +354,34 @@ const OverviewContents: React.FC = () => {
     setTimeout(() => setCopiedId(null), 2000);
   };
 
-  const installCode = `pnpm add asharyu-design-token`;
+  const installCode = `npm install asharyu-design-token@2.1.2`;
+  const webInstall = `npm install asharyu-design-web@1.0.0`;
+  const webEntry = `import 'asharyu-design-token/index.css';
+import 'asharyu-design-web/styles.css';
+import 'asharyu-design-web';
+
+// In your Vite HTML entry:
+// <ash-button variant="primary">Save</ash-button>`;
+  const reactInstall = `npm install asharyu-design-react@1.0.0 react@19 react-dom@19
+# Or use matching React 18 versions: react@18 react-dom@18`;
+  const reactEntry = `import 'asharyu-design-token/index.css';
+import 'asharyu-design-react/styles.css';
+import { Button } from 'asharyu-design-react';
+
+export function App() {
+  return <Button variant="primary">Save</Button>;
+}`;
   const importCode = `// 1. Global CSS import (Injects standard CSS custom properties)
-import 'asharyu-design-token/dist/index.css';
+import 'asharyu-design-token/index.css';
 
 // 2. TypeScript / JavaScript token dictionary
 import {
-  asharyuColors,
-  asharyuSpacing,
-  asharyuRadius,
-  asharyuElevation,
-  asharyuFont
+  colorValue,
+  semanticValue,
+  spacing,
+  radius,
+  elevation,
+  fontFamily
 } from 'asharyu-design-token';`;
 
   const usageCode = `/* CSS Variable Usage */
@@ -526,6 +543,23 @@ import {
           </CodeHeader>
           <CodePre>{usageCode}</CodePre>
         </CodeBlock>
+      </Section>
+
+      <Section>
+        <SectionTitle>Web &amp; React components</SectionTitle>
+        <SectionDesc>Choose one component layer. Both install tokens 2.1.2 automatically; React supports matching React and ReactDOM 18 or 19.</SectionDesc>
+        <Grid columns={2}>
+          {[
+            { id: 'web', title: 'Web 1.0.0', install: webInstall, entry: webEntry },
+            { id: 'react', title: 'React 1.0.0', install: reactInstall, entry: reactEntry },
+          ].map(({ id, title, install, entry }) => (
+            <Card key={id}>
+              <CardTitle>{title}</CardTitle>
+              <CodeBlock><CodeHeader><span>BASH</span><CopyButton onClick={() => copyCode(install, id + '-install')}>{copiedId === id + '-install' ? t.docsOverview.copied : t.docsOverview.copy}</CopyButton></CodeHeader><CodePre>{install}</CodePre></CodeBlock>
+              <CodeBlock><CodeHeader><span>JS / TSX</span><CopyButton onClick={() => copyCode(entry, id + '-entry')}>{copiedId === id + '-entry' ? t.docsOverview.copied : t.docsOverview.copy}</CopyButton></CodeHeader><CodePre>{entry}</CodePre></CodeBlock>
+            </Card>
+          ))}
+        </Grid>
       </Section>
 
       {/* Monorepo Packages Ecosystem */}

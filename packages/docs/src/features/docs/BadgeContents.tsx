@@ -125,6 +125,8 @@ const badgePropsList: PropItem[] = [
 
 const reactCodeSnippet = `import React from 'react';
 import { Badge } from 'asharyu-design-react';
+import 'asharyu-design-token/index.css';
+import 'asharyu-design-react/styles.css';
 
 export const BadgeDemo = () => {
   return (
@@ -139,18 +141,21 @@ export const BadgeDemo = () => {
   );
 };`;
 
-const webComponentCodeSnippet = `<!-- W3C Custom Element 선언적 사용 -->
+const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.0 -->
 <ash-badge variant="wood">木 담청</ash-badge>
 <ash-badge variant="fire">火 연적</ash-badge>
-<ash-badge variant="water" rounded="true">水 둥근형</ash-badge>`;
+<ash-badge variant="water" rounded="true">水 둥근형</ash-badge>
 
-const specCodeSnippet = `import { ComponentSpec } from 'asharyu-design-web';
+<script type="module">
+  import 'asharyu-design-token/index.css';
+  import 'asharyu-design-web/styles.css';
+  import 'asharyu-design-web';
+</script>`;
 
-export const BadgeSpec: ComponentSpec<BadgeProps> = {
-  name: 'ash-badge',
-  defaultProps: { variant: 'wood', size: 'medium', rounded: false },
-  render: (props) => <span className={...}>{props.children}</span>,
-};`;
+const specCodeSnippet = `import { BadgeSpec } from 'asharyu-design-web';
+
+// Inspect the actual published component contract.
+console.log(BadgeSpec.name, BadgeSpec.defaultProps);`;
 
 const BadgeContents: React.FC = () => {
   const { t } = useI18n();

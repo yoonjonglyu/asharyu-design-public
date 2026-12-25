@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtempSync } from 'node:fs';
+import { mkdtempSync, readFileSync, readdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -112,6 +112,34 @@ try {
       console.log(theme, width, 'modal keyboard passed');
     }
   }
+  // The published docs must display the verified source samples, not obsolete
+  // package URLs or a divergent copy in the code viewer.
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(origin + '/docs');
+  const overview = await page.locator('main').innerText();
+  for (const value of ['asharyu-design-token@2.1.2', 'asharyu-design-token/index.css', 'asharyu-design-web@1.0.0', 'asharyu-design-react@1.0.0']) assert.ok(overview.includes(value), value);
+  assert.ok(!overview.includes('asharyu-design-token/dist/index.css'));
+  assert.ok(!overview.includes('asharyuColors'));
+  const sourceDir = fileURLToPath(new URL('../packages/docs/src/features/docs/', import.meta.url));
+  let sampleTabs = 0;
+  for (const file of readdirSync(sourceDir).filter(name => name.endsWith('Contents.tsx')).sort()) {
+    const source = readFileSync(join(sourceDir, file), 'utf8').replaceAll('\r\n', '\n');
+    const expected = ['reactCodeSnippet', 'webComponentCodeSnippet', 'specCodeSnippet'].map(key => source.match(new RegExp('const ' + key + '\\s*=\\s*`([\\s\\S]*?)`;'))?.[1]);
+    if (!expected[0]) continue;
+    const route = file.replace('Contents.tsx', '').toLowerCase();
+    await page.goto(origin + '/docs/' + route);
+    const tabs = page.locator('main [role="tablist"][aria-label$="Spec Code Format"] [role="tab"]');
+    await tabs.first().waitFor();
+    assert.equal(await tabs.count(), 3, route);
+    for (let index = 0; index < 3; index++) {
+      await tabs.nth(index).click();
+      const actual = await page.locator('main pre').last().textContent();
+      assert.equal(actual, expected[index], route + ' sample tab ' + index);
+      sampleTabs++;
+    }
+  }
+  assert.equal(sampleTabs, 81);
+  console.log('Rendered docs source sample tabs passed', sampleTabs);
   assert.equal(external, 0, 'Unexpected remote requests');
   assert.equal(checked, 36);
   assert.equal(errors, 0, 'Uncaught browser errors');

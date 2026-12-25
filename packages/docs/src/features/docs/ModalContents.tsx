@@ -140,6 +140,8 @@ const modalPropsList: PropItem[] = [
 
 const reactCodeSnippet = `import React, { useState } from 'react';
 import { Modal, Button } from 'asharyu-design-react';
+import 'asharyu-design-token/index.css';
+import 'asharyu-design-react/styles.css';
 
 export const MyModalExample = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -188,10 +190,8 @@ export const MyModalExample = () => {
   );
 };`;
 
-const webComponentCodeSnippet = `<!-- 1. 스크립트 및 스타일 로드 -->
-<script type="module" src="asharyu-design-web/dist/index.es.js"></script>
-<link rel="stylesheet" href="asharyu-design-web/dist/asharyu-design-web.css" />
-
+const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.0 -->
+<button id="open-modal">모달 열기</button>
 <!-- 2. W3C Custom Element 선언적 사용 -->
 <ash-modal
   id="myModal"
@@ -201,44 +201,21 @@ const webComponentCodeSnippet = `<!-- 1. 스크립트 및 스타일 로드 -->
   <p>극묵(guk-muk)의 깊은 그림자와 backdrop-filter blur(8px)를 제공합니다.</p>
 </ash-modal>
 
-<script>
+<script type="module">
+  import 'asharyu-design-token/index.css';
+  import 'asharyu-design-web/styles.css';
+  import 'asharyu-design-web';
   const modal = document.querySelector('#myModal');
-  // 열기 / 닫기
-  modal.setAttribute('is-open', 'true');
-  modal.addEventListener('close', (e) => {
-    console.log('Modal closed reason:', e.detail.reason);
-    modal.removeAttribute('is-open');
+  document.querySelector('#open-modal').addEventListener('click', () => {
+    modal.setAttribute('is-open', 'true');
   });
+  modal.addEventListener('close', () => modal.removeAttribute('is-open'));
 </script>`;
 
-const specCodeSnippet = `import { ComponentSpec } from 'asharyu-design-web';
+const specCodeSnippet = `import { ModalSpec } from 'asharyu-design-web';
 
-export const ModalSpec: ComponentSpec<ModalProps, ModalState> = {
-  name: 'ash-modal',
-  defaultProps: {
-    isOpen: false,
-    isDanger: false,
-    closeOnEsc: true,
-    closeOnOverlayClick: true,
-  },
-  lifecycle: {
-    onMount: (ctx) => {
-      // ESC 키 감지 및 body 스크롤 방지 잠금
-    },
-    onDestroy: () => {
-      // body 스크롤 복원
-    },
-  },
-  render: (props, _state, ctx) => {
-    if (!props.isOpen) return null;
-    return (
-      <div className="ash-modal-root" role="dialog" aria-modal="true">
-        <div className="ash-modal-backdrop" onClick={...} />
-        <div className="ash-modal-container">...</div>
-      </div>
-    );
-  },
-};`;
+// Inspect the actual published component contract.
+console.log(ModalSpec.name, ModalSpec.defaultProps);`;
 
 const ModalContents: React.FC = () => {
   const { t } = useI18n();

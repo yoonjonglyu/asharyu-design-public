@@ -10,6 +10,7 @@
     "build:components": "pnpm --filter asharyu-design-web build && pnpm --filter asharyu-design-react build",
     "type-check:components": "pnpm --filter asharyu-design-web type-check && pnpm --filter asharyu-design-react type-check",
     "test:docs": "node scripts/verify-docs.mjs",
+    "test:docs-samples": "node scripts/verify-docs-samples.mjs",
     "test:consumer": "node scripts/verify-package-consumer.mjs"
   },
   "packageManager": "pnpm@10.34.10",

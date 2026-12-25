@@ -273,10 +273,10 @@ const IntegrationContents: React.FC = () => {
     setTimeout(() => setCopiedId(null), 2000);
   };
 
-  const figmaJsonPath = `packages/design-token/dist/tokens.json`;
-  const figmaVarPath = `packages/design-token/dist/figma-variables.json`;
+  const figmaJsonPath = `node_modules/asharyu-design-token/dist/tokens.json`;
+  const figmaVarPath = `node_modules/asharyu-design-token/dist/figma-variables.json`;
   const agentInstallCmd = `# 1. asharyu-design-token (v2.1.2+) 설치
-pnpm add asharyu-design-token
+pnpm add asharyu-design-token@2.1.2
 
 # 2. 에이전트 스킬 및 룰 추출 (선택 사항)
 mkdir -p .agents/skills .agents/rules

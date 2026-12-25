@@ -126,6 +126,8 @@ const alertPropsList: PropItem[] = [
 
 const reactCodeSnippet = `import React from 'react';
 import { Alert } from 'asharyu-design-react';
+import 'asharyu-design-token/index.css';
+import 'asharyu-design-react/styles.css';
 
 export const AlertDemo = () => {
   return (
@@ -150,7 +152,7 @@ export const AlertDemo = () => {
   );
 };`;
 
-const webComponentCodeSnippet = `<!-- W3C Custom Element 선언적 사용 -->
+const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.0 -->
 <ash-alert
   variant="wood"
   title="담청색 실행 알림"
@@ -161,23 +163,18 @@ const webComponentCodeSnippet = `<!-- W3C Custom Element 선언적 사용 -->
   variant="fire"
   closable="true"
   title="위험 감지"
-></ash-alert>`;
+></ash-alert>
 
-const specCodeSnippet = `import { ComponentSpec } from 'asharyu-design-web';
+<script type="module">
+  import 'asharyu-design-token/index.css';
+  import 'asharyu-design-web/styles.css';
+  import 'asharyu-design-web';
+</script>`;
 
-export const AlertSpec: ComponentSpec<AlertProps> = {
-  name: 'ash-alert',
-  defaultProps: { variant: 'wood', closable: false },
-  render: (props) => (
-    <div className={...}>
-      <div className="ash-alert-ink-line" />
-      <div className="ash-alert-content">
-        <h4 className="ash-alert-title">{props.title}</h4>
-        <p className="ash-alert-description">{props.description}</p>
-      </div>
-    </div>
-  ),
-};`;
+const specCodeSnippet = `import { AlertSpec } from 'asharyu-design-web';
+
+// Inspect the actual published component contract.
+console.log(AlertSpec.name, AlertSpec.defaultProps);`;
 
 const AlertContents: React.FC = () => {
   const { t } = useI18n();

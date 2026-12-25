@@ -123,6 +123,8 @@ const popoverPropsList: PropItem[] = [
 
 const reactCodeSnippet = `import React from 'react';
 import { Popover, Button } from 'asharyu-design-react';
+import 'asharyu-design-token/index.css';
+import 'asharyu-design-react/styles.css';
 
 export const PopoverDemo = () => {
   return (
@@ -138,24 +140,30 @@ export const PopoverDemo = () => {
   );
 };`;
 
-const webComponentCodeSnippet = `<!-- W3C Custom Element 선언적 사용 -->
-<ash-popover position="bottom">
-  <button slot="trigger">열기</button>
-  <div>팝오버 내용</div>
-</ash-popover>`;
+const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.0 -->
+<ash-popover id="settings" position="bottom">
+  <p>팝오버 내용</p>
+</ash-popover>
 
-const specCodeSnippet = `import { ComponentSpec } from 'asharyu-design-web';
+<script type="module">
+  import 'asharyu-design-token/index.css';
+  import 'asharyu-design-web/styles.css';
+  import 'asharyu-design-web';
+  const popover = document.querySelector('#settings');
+  const trigger = document.createElement('button');
+  trigger.textContent = '열기';
+  let open = false;
+  trigger.addEventListener('click', () => {
+    open = !open;
+    popover.setProps({ isOpen: open });
+  });
+  popover.setProps({ trigger });
+</script>`;
 
-export const PopoverSpec: ComponentSpec<PopoverProps, PopoverState> = {
-  name: 'ash-popover',
-  defaultProps: { position: 'bottom', variant: 'earth' },
-  render: (props, state) => (
-    <div className={cx('ash-popover-wrapper', ...)}>
-      <div className="ash-popover-trigger">{props.trigger}</div>
-      <div className="ash-popover-content">{props.children}</div>
-    </div>
-  ),
-};`;
+const specCodeSnippet = `import { PopoverSpec } from 'asharyu-design-web';
+
+// Inspect the actual published component contract.
+console.log(PopoverSpec.name, PopoverSpec.defaultProps);`;
 
 const PopoverContents: React.FC = () => {
   const { t } = useI18n();

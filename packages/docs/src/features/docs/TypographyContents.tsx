@@ -142,6 +142,8 @@ const typographyPropsList: PropItem[] = [
 
 const reactCodeSnippet = `import React from 'react';
 import { Typography } from 'asharyu-design-react';
+import 'asharyu-design-token/index.css';
+import 'asharyu-design-react/styles.css';
 
 export const TypographyDemo = () => {
   return (
@@ -153,21 +155,20 @@ export const TypographyDemo = () => {
   );
 };`;
 
-const webComponentCodeSnippet = `<!-- W3C Custom Element 선언적 사용 -->
+const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.0 -->
 <ash-typography variant="h1">대제목</ash-typography>
-<ash-typography variant="body1">본문 설명</ash-typography>`;
+<ash-typography variant="body1">본문 설명</ash-typography>
 
-const specCodeSnippet = `import { ComponentSpec } from 'asharyu-design-web';
+<script type="module">
+  import 'asharyu-design-token/index.css';
+  import 'asharyu-design-web/styles.css';
+  import 'asharyu-design-web';
+</script>`;
 
-export const TypographySpec: ComponentSpec<TypographyProps> = {
-  name: 'ash-typography',
-  defaultProps: { variant: 'body1' },
-  render: (props) => (
-    <Component className={cx('ash-typography', \`ash-typography-variant-\${props.variant}\`)}>
-      {props.children}
-    </Component>
-  ),
-};`;
+const specCodeSnippet = `import { TypographySpec } from 'asharyu-design-web';
+
+// Inspect the actual published component contract.
+console.log(TypographySpec.name, TypographySpec.defaultProps);`;
 
 const TypographyContents: React.FC = () => {
   const { t } = useI18n();

@@ -136,38 +136,39 @@ const fieldPropsList: PropItem[] = [
 
 const reactCodeSnippet = `import React from 'react';
 import { Field, Input } from 'asharyu-design-react';
+import 'asharyu-design-token/index.css';
+import 'asharyu-design-react/styles.css';
 
 export const FieldDemo = () => {
   return (
     <Field
+      id="archive-number"
       label="작품 보관 번호"
       required
       helperText="도서관 고문서 번호를 입력하세요"
       count={{ current: 5, max: 12 }}
     >
-      <Input placeholder="예: ASH-2026" />
+      <Input id="archive-number" placeholder="예: ASH-2026" />
     </Field>
   );
 };`;
 
-const webComponentCodeSnippet = `<!-- W3C Custom Element 선언적 사용 -->
-<ash-field label="사용자 이메일" required="true" helper-text="알림을 수신할 주소">
-  <input class="ash-input" placeholder="demo@example.org" />
-</ash-field>`;
+const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.0 -->
+<ash-field id="email-field" label="사용자 이메일" required="true" helper-text="알림을 수신할 주소">
+  <input id="email-input" type="email" placeholder="demo@example.org" required />
+</ash-field>
 
-const specCodeSnippet = `import { ComponentSpec } from 'asharyu-design-web';
+<script type="module">
+  import 'asharyu-design-token/index.css';
+  import 'asharyu-design-web/styles.css';
+  import 'asharyu-design-web';
+  document.querySelector('#email-field').setProps({ id: 'email-input' });
+</script>`;
 
-export const FieldSpec: ComponentSpec<FieldProps> = {
-  name: 'ash-field',
-  defaultProps: { label: '', required: false },
-  render: (props) => (
-    <div className={cx('ash-field', ...)}>
-      <div className="ash-field-header">...</div>
-      <div className="ash-field-control">{props.children}</div>
-      <div className="ash-field-footer">...</div>
-    </div>
-  ),
-};`;
+const specCodeSnippet = `import { FieldSpec } from 'asharyu-design-web';
+
+// Inspect the actual published component contract.
+console.log(FieldSpec.name, FieldSpec.defaultProps);`;
 
 const FieldContents: React.FC = () => {
   const { t } = useI18n();

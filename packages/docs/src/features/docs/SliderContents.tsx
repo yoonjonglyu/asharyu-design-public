@@ -154,6 +154,8 @@ const sliderPropsList: PropItem[] = [
 
 const reactCodeSnippet = `import React, { useState } from 'react';
 import { Slider } from 'asharyu-design-react';
+import 'asharyu-design-token/index.css';
+import 'asharyu-design-react/styles.css';
 
 export const SliderDemo = () => {
   const [val, setVal] = useState(65);
@@ -166,24 +168,19 @@ export const SliderDemo = () => {
   );
 };`;
 
-const webComponentCodeSnippet = `<!-- W3C Custom Element 선언적 사용 -->
-<ash-slider min="0" max="100" value="70" variant="byeok"></ash-slider>`;
+const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.0 -->
+<ash-slider min="0" max="100" value="70" variant="byeok"></ash-slider>
 
-const specCodeSnippet = `import { ComponentSpec } from 'asharyu-design-web';
+<script type="module">
+  import 'asharyu-design-token/index.css';
+  import 'asharyu-design-web/styles.css';
+  import 'asharyu-design-web';
+</script>`;
 
-export const SliderSpec: ComponentSpec<SliderProps, SliderState> = {
-  name: 'ash-slider',
-  defaultProps: { min: 0, max: 100, step: 1, variant: 'byeok' },
-  render: (props, state) => (
-    <div className={cx('ash-slider-root', ...)}>
-      <input type="range" ... />
-      <div className="ash-slider-track">
-        <div className="ash-slider-progress" style={{ width: \`\${pct}%\` }} />
-      </div>
-      <div className="ash-slider-thumb" style={{ left: \`\${pct}%\` }} />
-    </div>
-  ),
-};`;
+const specCodeSnippet = `import { SliderSpec } from 'asharyu-design-web';
+
+// Inspect the actual published component contract.
+console.log(SliderSpec.name, SliderSpec.defaultProps);`;
 
 const SliderContents: React.FC = () => {
   const { t } = useI18n();

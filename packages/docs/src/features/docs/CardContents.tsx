@@ -130,6 +130,8 @@ const cardPropsList: PropItem[] = [
 
 const reactCodeSnippet = `import React from 'react';
 import { Card, Button } from 'asharyu-design-react';
+import 'asharyu-design-token/index.css';
+import 'asharyu-design-react/styles.css';
 
 export const MyCardList = () => {
   return (
@@ -168,10 +170,7 @@ export const MyCardList = () => {
   );
 };`;
 
-const webComponentCodeSnippet = `<!-- 1. 스타일 및 스크립트 로드 -->
-<script type="module" src="asharyu-design-web/dist/index.es.js"></script>
-<link rel="stylesheet" href="asharyu-design-web/dist/asharyu-design-web.css" />
-
+const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.0 -->
 <!-- 2. W3C Custom Element 선언적 렌더링 -->
 <ash-card
   elevation="dam-muk"
@@ -185,44 +184,22 @@ const webComponentCodeSnippet = `<!-- 1. 스타일 및 스크립트 로드 -->
   elevation="jung-muk"
   title="상생 인터랙션"
 >
-  클릭 시 elevation-change 이벤트를 방출합니다.
+  프로그램에서 elevation을 바꾸면 elevation-change 이벤트가 발생합니다.
 </ash-card>
 
-<script>
+<script type="module">
+  import 'asharyu-design-token/index.css';
+  import 'asharyu-design-web/styles.css';
+  import 'asharyu-design-web';
   const card = document.querySelector('ash-card');
-  card.addEventListener('card-mounted', (e) => console.log('Mounted:', e.detail));
-  card.addEventListener('click', () => alert('Card clicked!'));
+  card.addEventListener('elevation-change', (event) => console.log(event.detail));
+  card.setProps({ onClick: () => card.setAttribute('elevation', 'jung-muk') });
 </script>`;
 
-const specCodeSnippet = `import { ComponentSpec } from 'asharyu-design-web';
+const specCodeSnippet = `import { CardSpec } from 'asharyu-design-web';
 
-export const CardSpec: ComponentSpec<CardProps, CardState> = {
-  name: 'ash-card',
-  defaultProps: {
-    elevation: 'dam-muk',
-    className: '',
-  },
-  lifecycle: {
-    onMount: (ctx) => {
-      ctx.emit('card-mounted', { elevation: ctx.props.elevation });
-    },
-    onUpdate: (prev, next, ctx) => {
-      if (prev.elevation !== next.elevation) {
-        ctx.emit('elevation-change', { from: prev.elevation, to: next.elevation });
-      }
-    },
-  },
-  render: (props, _state, ctx) => {
-    return (
-      <div className={...}>
-        {props.subtitle && <span className="ash-card-subtitle">{props.subtitle}</span>}
-        {props.title && <h3 className="ash-card-title">{props.title}</h3>}
-        {props.children && <div className="ash-card-body">{props.children}</div>}
-        {props.footer && <div className="ash-card-footer">{props.footer}</div>}
-      </div>
-    );
-  },
-};`;
+// Inspect the actual published component contract.
+console.log(CardSpec.name, CardSpec.defaultProps);`;
 
 const CardContents: React.FC = () => {
   const { t } = useI18n();

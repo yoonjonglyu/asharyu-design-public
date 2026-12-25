@@ -137,34 +137,35 @@ const avatarPropsList: PropItem[] = [
 
 const reactCodeSnippet = `import React from 'react';
 import { Avatar } from 'asharyu-design-react';
+import 'asharyu-design-token/index.css';
+import 'asharyu-design-react/styles.css';
 
 export const AvatarDemo = () => {
   return (
     <div style={{ display: 'flex', gap: 'var(--asharyu-spacing-base)', alignItems: 'center' }}>
       <Avatar name="추사" variant="seal" size="lg" />
       <Avatar name="김정희" variant="circle" size="md" />
-      <Avatar src="/ridge.svg" size="md" />
+      <Avatar name="서화" size="md" />
       <Avatar name="雅使" variant="square" size="sm" />
     </div>
   );
 };`;
 
-const webComponentCodeSnippet = `<!-- W3C Custom Element 선언적 사용 -->
+const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.0 -->
 <ash-avatar name="秋史" variant="seal" size="lg"></ash-avatar>
 <ash-avatar name="김정희" variant="circle" size="md"></ash-avatar>
-<ash-avatar src="/reeds.svg" size="md"></ash-avatar>`;
+<ash-avatar name="서화" size="md"></ash-avatar>
 
-const specCodeSnippet = `import { ComponentSpec } from 'asharyu-design-web';
+<script type="module">
+  import 'asharyu-design-token/index.css';
+  import 'asharyu-design-web/styles.css';
+  import 'asharyu-design-web';
+</script>`;
 
-export const AvatarSpec: ComponentSpec<AvatarProps, AvatarState> = {
-  name: 'ash-avatar',
-  defaultProps: { size: 'md', variant: 'circle' },
-  render: (props, state) => (
-    <div className={cx('ash-avatar-root', \`ash-avatar-\${props.variant}\`)}>
-      {showImage ? <img ... /> : <span>{props.name}</span>}
-    </div>
-  ),
-};`;
+const specCodeSnippet = `import { AvatarSpec } from 'asharyu-design-web';
+
+// Inspect the actual published component contract.
+console.log(AvatarSpec.name, AvatarSpec.defaultProps);`;
 
 const AvatarContents: React.FC = () => {
   const { t } = useI18n();

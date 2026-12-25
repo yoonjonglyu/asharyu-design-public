@@ -136,6 +136,8 @@ const toastPropsList: PropItem[] = [
 
 const reactCodeSnippet = `import React from 'react';
 import { Toast, showToast } from 'asharyu-design-react';
+import 'asharyu-design-token/index.css';
+import 'asharyu-design-react/styles.css';
 
 export const ToastDemo = () => {
   return (
@@ -145,31 +147,30 @@ export const ToastDemo = () => {
         title="동기화 성공"
         message="디자인 토큰이 안전하게 보관되었습니다."
       />
-      <button onClick={() => showToast({ title: '동적 알림', variant: 'info' })}>
+      <button onClick={() => showToast({ title: '동적 알림', message: '저장되었습니다.', variant: 'info' })}>
         토스트 띄우기
       </button>
     </div>
   );
 };`;
 
-const webComponentCodeSnippet = `<!-- W3C Custom Element 선언적 사용 -->
+const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.0 -->
 <ash-toast
   variant="success"
   title="작업 완료"
   message="수묵 캔버스가 저장되었습니다."
-></ash-toast>`;
+></ash-toast>
 
-const specCodeSnippet = `import { ComponentSpec } from 'asharyu-design-web';
+<script type="module">
+  import 'asharyu-design-token/index.css';
+  import 'asharyu-design-web/styles.css';
+  import 'asharyu-design-web';
+</script>`;
 
-export const ToastSpec: ComponentSpec<ToastProps, ToastState> = {
-  name: 'ash-toast',
-  defaultProps: { variant: 'info', closable: true },
-  render: (props, state, ctx) => (
-    <div role="alert" className={cx('ash-toast-root', \`ash-toast-\${props.variant}\`)}>
-      ...
-    </div>
-  ),
-};`;
+const specCodeSnippet = `import { ToastSpec } from 'asharyu-design-web';
+
+// Inspect the actual published component contract.
+console.log(ToastSpec.name, ToastSpec.defaultProps);`;
 
 const ToastContents: React.FC = () => {
   const { t } = useI18n();

@@ -176,6 +176,8 @@ const inputPropsList: PropItem[] = [
 
 const reactCodeSnippet = `import React, { useState } from 'react';
 import { Input } from 'asharyu-design-react';
+import 'asharyu-design-token/index.css';
+import 'asharyu-design-react/styles.css';
 
 export const MyForm = () => {
   const [val, setVal] = useState('');
@@ -184,6 +186,7 @@ export const MyForm = () => {
     <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', maxWidth: '400px' }}>
       {/* 1. 기본 인풋 & Clearable */}
       <Input
+        ariaLabel="이름"
         placeholder="이름을 입력하세요 (한지 묵선)"
         value={val}
         clearable
@@ -194,6 +197,7 @@ export const MyForm = () => {
       <Input
         prefix={<span>🔍</span>}
         suffix={<span>KRW</span>}
+        ariaLabel="금액 검색"
         placeholder="금액 검색..."
       />
 
@@ -212,12 +216,10 @@ export const MyForm = () => {
   );
 };`;
 
-const webComponentCodeSnippet = `<!-- 1. 스크립트 및 스타일 로드 -->
-<script type="module" src="asharyu-design-web/dist/index.es.js"></script>
-<link rel="stylesheet" href="asharyu-design-web/dist/asharyu-design-web.css" />
-
+const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.0 -->
 <!-- 2. W3C Custom Element 선언적 사용 -->
 <ash-input
+  aria-label="검색어"
   placeholder="검색어를 입력하십시오..."
   clearable="true"
   size="md"
@@ -225,41 +227,24 @@ const webComponentCodeSnippet = `<!-- 1. 스크립트 및 스타일 로드 -->
 
 <ash-input
   has-error="true"
+  aria-label="오류 상태 입력"
   placeholder="오류 상태의 입력창"
 ></ash-input>
 
-<script>
-  const inputEl = document.querySelector('ash-input');
-  inputEl.addEventListener('input', (e) => console.log('Input value:', e.detail));
-  inputEl.addEventListener('change', (e) => console.log('Changed:', e.detail));
+<script type="module">
+  import 'asharyu-design-token/index.css';
+  import 'asharyu-design-web/styles.css';
+  import 'asharyu-design-web';
+  const input = document.querySelector('ash-input');
+  input.addEventListener('input', (event) => {
+    if (event instanceof CustomEvent) console.log(event.detail);
+  });
 </script>`;
 
-const specCodeSnippet = `import { ComponentSpec } from 'asharyu-design-web';
+const specCodeSnippet = `import { InputSpec } from 'asharyu-design-web';
 
-export const InputSpec: ComponentSpec<InputProps, InputState> = {
-  name: 'ash-input',
-  defaultProps: {
-    value: '',
-    placeholder: '',
-    size: 'md',
-    hasError: false,
-    isSuccess: false,
-    clearable: false,
-    disabled: false,
-  },
-  initialState: (props) => ({
-    currentValue: props.value || '',
-  }),
-  render: (props, state, ctx) => {
-    return (
-      <div className={classNames}>
-        {props.prefix && <span className="ash-input-prefix">{props.prefix}</span>}
-        <input className="ash-input-field" value={state.currentValue} ... />
-        {props.clearable && <button className="ash-input-clear-btn">✕</button>}
-      </div>
-    );
-  },
-};`;
+// Inspect the actual published component contract.
+console.log(InputSpec.name, InputSpec.defaultProps);`;
 
 const InputContents: React.FC = () => {
   const { t } = useI18n();

@@ -147,6 +147,8 @@ const dividerPropsList: PropItem[] = [
 
 const reactCodeSnippet = `import React from 'react';
 import { Divider } from 'asharyu-design-react';
+import 'asharyu-design-token/index.css';
+import 'asharyu-design-react/styles.css';
 
 export const DividerDemo = () => {
   return (
@@ -158,21 +160,20 @@ export const DividerDemo = () => {
   );
 };`;
 
-const webComponentCodeSnippet = `<!-- W3C Custom Element 선언적 사용 -->
+const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.0 -->
 <ash-divider nongdam="dam"></ash-divider>
-<ash-divider nongdam="jung">가운데 텍스트</ash-divider>`;
+<ash-divider nongdam="jung">가운데 텍스트</ash-divider>
 
-const specCodeSnippet = `import { ComponentSpec } from 'asharyu-design-web';
+<script type="module">
+  import 'asharyu-design-token/index.css';
+  import 'asharyu-design-web/styles.css';
+  import 'asharyu-design-web';
+</script>`;
 
-export const DividerSpec: ComponentSpec<DividerProps> = {
-  name: 'ash-divider',
-  defaultProps: { orientation: 'horizontal', nongdam: 'dam' },
-  render: (props) => (
-    <div role="separator" className={cx('ash-divider-root', \`ash-divider-\${props.orientation}\`)}>
-      {props.children && <span className="ash-divider-label">{props.children}</span>}
-    </div>
-  ),
-};`;
+const specCodeSnippet = `import { DividerSpec } from 'asharyu-design-web';
+
+// Inspect the actual published component contract.
+console.log(DividerSpec.name, DividerSpec.defaultProps);`;
 
 const DividerContents: React.FC = () => {
   const { t } = useI18n();

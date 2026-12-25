@@ -39,3 +39,4 @@ jobs:
           pnpm --filter asharyu-design-web build-storybook --disable-telemetry
           pnpm --filter asharyu-design-web exec vitest run --maxWorkers=1 --no-file-parallelism
       - run: pnpm run test:consumer --browser --react=${{ matrix.react }} --local-token --baseline-token=2.1.1
+      - run: pnpm run test:docs-samples --react=${{ matrix.react }}

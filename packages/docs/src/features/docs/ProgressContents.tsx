@@ -142,6 +142,8 @@ const progressPropsList: PropItem[] = [
 
 const reactCodeSnippet = `import React from 'react';
 import { Progress } from 'asharyu-design-react';
+import 'asharyu-design-token/index.css';
+import 'asharyu-design-react/styles.css';
 
 export const ProgressDemo = () => {
   return (
@@ -154,22 +156,19 @@ export const ProgressDemo = () => {
   );
 };`;
 
-const webComponentCodeSnippet = `<!-- W3C Custom Element 선언적 사용 -->
-<ash-progress value="75" max="100" variant="wood"></ash-progress>`;
+const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.0 -->
+<ash-progress value="75" max="100" variant="wood"></ash-progress>
 
-const specCodeSnippet = `import { ComponentSpec } from 'asharyu-design-web';
+<script type="module">
+  import 'asharyu-design-token/index.css';
+  import 'asharyu-design-web/styles.css';
+  import 'asharyu-design-web';
+</script>`;
 
-export const ProgressSpec: ComponentSpec<ProgressProps> = {
-  name: 'ash-progress',
-  defaultProps: { value: 0, max: 100, variant: 'wood' },
-  render: (props) => (
-    <div className={cx('ash-progress', ...)} role="progressbar">
-      <div className="ash-progress-track">
-        <div className="ash-progress-fill" style={{ width: \`\${pct}%\` }} />
-      </div>
-    </div>
-  ),
-};`;
+const specCodeSnippet = `import { ProgressSpec } from 'asharyu-design-web';
+
+// Inspect the actual published component contract.
+console.log(ProgressSpec.name, ProgressSpec.defaultProps);`;
 
 const ProgressContents: React.FC = () => {
   const { t } = useI18n();

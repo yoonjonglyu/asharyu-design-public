@@ -158,6 +158,8 @@ const loadingPropsList: PropItem[] = [
 
 const reactCodeSnippet = `import React from 'react';
 import { Loading } from 'asharyu-design-react';
+import 'asharyu-design-token/index.css';
+import 'asharyu-design-react/styles.css';
 
 export const LoadingDemo = () => {
   return (
@@ -180,18 +182,21 @@ export const LoadingDemo = () => {
   );
 };`;
 
-const webComponentCodeSnippet = `<!-- W3C Custom Element 선언적 사용 -->
+const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.0 -->
 <ash-loading type="enso" size="md" label="여백을 정돈하는 중..."></ash-loading>
 <ash-loading type="cycle" multicolor="true" label="오행 상생"></ash-loading>
-<ash-loading type="yinyang" size="lg"></ash-loading>`;
+<ash-loading type="yinyang" size="lg"></ash-loading>
 
-const specCodeSnippet = `import { ComponentSpec } from 'asharyu-design-web';
+<script type="module">
+  import 'asharyu-design-token/index.css';
+  import 'asharyu-design-web/styles.css';
+  import 'asharyu-design-web';
+</script>`;
 
-export const LoadingSpec: ComponentSpec<LoadingProps> = {
-  name: 'ash-loading',
-  defaultProps: { type: 'enso', size: 'md', speed: 'standard' },
-  render: (props) => <div className={...}>{renderIndicator(props)}</div>,
-};`;
+const specCodeSnippet = `import { LoadingSpec } from 'asharyu-design-web';
+
+// Inspect the actual published component contract.
+console.log(LoadingSpec.name, LoadingSpec.defaultProps);`;
 
 const LoadingContents: React.FC = () => {
   const { t } = useI18n();

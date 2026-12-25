@@ -153,6 +153,8 @@ const surfacePropsList: PropItem[] = [
 
 const reactCodeSnippet = `import React from 'react';
 import { Surface } from 'asharyu-design-react';
+import 'asharyu-design-token/index.css';
+import 'asharyu-design-react/styles.css';
 
 export const SurfaceDemo = () => {
   return (
@@ -163,16 +165,19 @@ export const SurfaceDemo = () => {
   );
 };`;
 
-const webComponentCodeSnippet = `<!-- W3C Custom Element 선언적 사용 -->
-<ash-surface variant="soft" void="medium" pressure="fine"></ash-surface>`;
+const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.0 -->
+<ash-surface variant="soft" void="medium" pressure="fine">안정적인 한지 질감</ash-surface>
 
-const specCodeSnippet = `import { ComponentSpec } from 'asharyu-design-web';
+<script type="module">
+  import 'asharyu-design-token/index.css';
+  import 'asharyu-design-web/styles.css';
+  import 'asharyu-design-web';
+</script>`;
 
-export const SurfaceSpec: ComponentSpec<SurfaceProps> = {
-  name: 'ash-surface',
-  defaultProps: { variant: 'subtle', void: 'medium', pressure: 'fine' },
-  render: (props) => <div className={cx('ash-surface', ...)}>{props.children}</div>,
-};`;
+const specCodeSnippet = `import { SurfaceSpec } from 'asharyu-design-web';
+
+// Inspect the actual published component contract.
+console.log(SurfaceSpec.name, SurfaceSpec.defaultProps);`;
 
 const SurfaceContents: React.FC = () => {
   const { t } = useI18n();

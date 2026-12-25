@@ -148,6 +148,8 @@ const textFieldPropsList: PropItem[] = [
 
 const reactCodeSnippet = `import React, { useState } from 'react';
 import { TextField } from 'asharyu-design-react';
+import 'asharyu-design-token/index.css';
+import 'asharyu-design-react/styles.css';
 
 export const TextFieldDemo = () => {
   const [val, setVal] = useState('');
@@ -166,25 +168,24 @@ export const TextFieldDemo = () => {
   );
 };`;
 
-const webComponentCodeSnippet = `<!-- W3C Custom Element 선언적 사용 -->
+const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.0 -->
 <ash-textfield
   label="성명"
   required="true"
   placeholder="이름 입력"
   helper-text="공백 없이 입력하세요"
-></ash-textfield>`;
+></ash-textfield>
 
-const specCodeSnippet = `import { ComponentSpec } from 'asharyu-design-web';
+<script type="module">
+  import 'asharyu-design-token/index.css';
+  import 'asharyu-design-web/styles.css';
+  import 'asharyu-design-web';
+</script>`;
 
-export const TextFieldSpec: ComponentSpec<TextFieldProps, TextFieldState> = {
-  name: 'ash-textfield',
-  defaultProps: { multiline: false, size: 'md' },
-  render: (props) => (
-    <Field label={props.label} required={props.required}>
-      {props.multiline ? <Textarea ... /> : <Input ... />}
-    </Field>
-  ),
-};`;
+const specCodeSnippet = `import { TextFieldSpec } from 'asharyu-design-web';
+
+// Inspect the actual published component contract.
+console.log(TextFieldSpec.name, TextFieldSpec.defaultProps);`;
 
 const TextFieldContents: React.FC = () => {
   const { t } = useI18n();

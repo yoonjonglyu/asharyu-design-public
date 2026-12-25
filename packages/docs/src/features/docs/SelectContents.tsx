@@ -162,6 +162,8 @@ const seasonOptions = [
 
 const reactCodeSnippet = `import React, { useState } from 'react';
 import { Select } from 'asharyu-design-react';
+import 'asharyu-design-token/index.css';
+import 'asharyu-design-react/styles.css';
 
 export const SelectDemo = () => {
   const [selected, setSelected] = useState('spring');
@@ -179,24 +181,22 @@ export const SelectDemo = () => {
   );
 };`;
 
-const webComponentCodeSnippet = `<!-- W3C Custom Element 선언적 사용 -->
+const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.0 -->
 <ash-select placeholder="계절 선택" size="md">
   <option value="spring">봄 (木)</option>
   <option value="summer">여름 (火)</option>
-</ash-select>`;
+</ash-select>
 
-const specCodeSnippet = `import { ComponentSpec } from 'asharyu-design-web';
+<script type="module">
+  import 'asharyu-design-token/index.css';
+  import 'asharyu-design-web/styles.css';
+  import 'asharyu-design-web';
+</script>`;
 
-export const SelectSpec: ComponentSpec<SelectProps, SelectState> = {
-  name: 'ash-select',
-  defaultProps: { size: 'md', variant: 'byeok' },
-  render: (props, state) => (
-    <div className={cx('ash-select-root', ...)}>
-      <select className="ash-select">...</select>
-      <div className="ash-select-arrow" />
-    </div>
-  ),
-};`;
+const specCodeSnippet = `import { SelectSpec } from 'asharyu-design-web';
+
+// Inspect the actual published component contract.
+console.log(SelectSpec.name, SelectSpec.defaultProps);`;
 
 const SelectContents: React.FC = () => {
   const { t } = useI18n();

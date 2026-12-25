@@ -142,9 +142,9 @@ const UsageContents: React.FC = () => {
   const { t } = useI18n();
 
   const commands = {
-    pnpm: 'pnpm add asharyu-design-token',
-    npm: 'npm install asharyu-design-token',
-    yarn: 'yarn add asharyu-design-token',
+    pnpm: 'pnpm add asharyu-design-token@2.1.2',
+    npm: 'npm install asharyu-design-token@2.1.2',
+    yarn: 'yarn add asharyu-design-token@2.1.2',
   };
 
   const handleCopy = () => {
@@ -209,7 +209,7 @@ const UsageContents: React.FC = () => {
           <br />
           <span className="comment">{t.usage.step2Comment}</span>
           <br />
-          <span className="cmd">import</span> <span className="pkg">'asharyu-design-token/dist/index.css'</span>;
+          <span className="cmd">import</span> <span className="pkg">'asharyu-design-token/index.css'</span>;
         </CodeArea>
       </TabContainer>
     </Container>

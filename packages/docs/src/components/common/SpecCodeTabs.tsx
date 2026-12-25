@@ -134,9 +134,9 @@ export const SpecCodeTabs: React.FC<SpecCodeTabsProps> = ({
       case 'react':
         return 'TSX / React';
       case 'web-component':
-        return 'HTML / Custom Element';
+        return 'Vite HTML / Custom Element';
       case 'spec':
-        return 'TypeScript / ComponentSpec';
+        return 'TypeScript / Published ComponentSpec';
     }
   };
 

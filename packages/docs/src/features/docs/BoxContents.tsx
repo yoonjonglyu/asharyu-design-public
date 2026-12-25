@@ -147,6 +147,8 @@ const boxPropsList: PropItem[] = [
 
 const reactCodeSnippet = `import React from 'react';
 import { Box } from 'asharyu-design-react';
+import 'asharyu-design-token/index.css';
+import 'asharyu-design-react/styles.css';
 
 export const BoxDemo = () => {
   return (
@@ -156,16 +158,19 @@ export const BoxDemo = () => {
   );
 };`;
 
-const webComponentCodeSnippet = `<!-- W3C Custom Element 선언적 사용 -->
-<ash-box void="medium" pressure="fine" bleed="true"></ash-box>`;
+const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.0 -->
+<ash-box void="medium" pressure="fine" bleed="true">한지의 여백을 품은 기본 컨테이너</ash-box>
 
-const specCodeSnippet = `import { ComponentSpec } from 'asharyu-design-web';
+<script type="module">
+  import 'asharyu-design-token/index.css';
+  import 'asharyu-design-web/styles.css';
+  import 'asharyu-design-web';
+</script>`;
 
-export const BoxSpec: ComponentSpec<BoxProps> = {
-  name: 'ash-box',
-  defaultProps: { void: 'medium', pressure: 'fine', bleed: false },
-  render: (props) => <div className={cx('ash-box', ...)}>{props.children}</div>,
-};`;
+const specCodeSnippet = `import { BoxSpec } from 'asharyu-design-web';
+
+// Inspect the actual published component contract.
+console.log(BoxSpec.name, BoxSpec.defaultProps);`;
 
 const BoxContents: React.FC = () => {
   const { t } = useI18n();

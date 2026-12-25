@@ -154,6 +154,8 @@ const textareaPropsList: PropItem[] = [
 
 const reactCodeSnippet = `import React, { useState } from 'react';
 import { Textarea } from 'asharyu-design-react';
+import 'asharyu-design-token/index.css';
+import 'asharyu-design-react/styles.css';
 
 export const TextareaDemo = () => {
   const [text, setText] = useState('');
@@ -168,20 +170,19 @@ export const TextareaDemo = () => {
   );
 };`;
 
-const webComponentCodeSnippet = `<!-- W3C Custom Element 선언적 사용 -->
-<ash-textarea rows="4" placeholder="메모를 입력하세요..." variant="byeok"></ash-textarea>`;
+const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.0 -->
+<ash-textarea rows="4" placeholder="메모를 입력하세요..." variant="byeok"></ash-textarea>
 
-const specCodeSnippet = `import { ComponentSpec } from 'asharyu-design-web';
+<script type="module">
+  import 'asharyu-design-token/index.css';
+  import 'asharyu-design-web/styles.css';
+  import 'asharyu-design-web';
+</script>`;
 
-export const TextareaSpec: ComponentSpec<TextareaProps, TextareaState> = {
-  name: 'ash-textarea',
-  defaultProps: { rows: 4, size: 'md', variant: 'byeok' },
-  render: (props, state) => (
-    <div className={cx('ash-textarea-root', ...)}>
-      <textarea className="ash-textarea" ... />
-    </div>
-  ),
-};`;
+const specCodeSnippet = `import { TextareaSpec } from 'asharyu-design-web';
+
+// Inspect the actual published component contract.
+console.log(TextareaSpec.name, TextareaSpec.defaultProps);`;
 
 const TextareaContents: React.FC = () => {
   const { t } = useI18n();

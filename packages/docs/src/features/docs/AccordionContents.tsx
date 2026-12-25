@@ -133,6 +133,8 @@ const sampleItems = [
 
 const reactCodeSnippet = `import React from 'react';
 import { Accordion } from 'asharyu-design-react';
+import 'asharyu-design-token/index.css';
+import 'asharyu-design-react/styles.css';
 
 export const AccordionDemo = () => {
   const items = [
@@ -143,20 +145,24 @@ export const AccordionDemo = () => {
   return <Accordion items={items} multiple={false} />;
 };`;
 
-const webComponentCodeSnippet = `<!-- W3C Custom Element 선언적 사용 -->
-<ash-accordion multiple="false"></ash-accordion>`;
+const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.0 -->
+<ash-accordion id="topics" multiple="false"></ash-accordion>
 
-const specCodeSnippet = `import { ComponentSpec } from 'asharyu-design-web';
+<script type="module">
+  import 'asharyu-design-token/index.css';
+  import 'asharyu-design-web/styles.css';
+  import 'asharyu-design-web';
+  const topics = document.querySelector('#topics');
+  topics.setProps({ items: [
+    { id: '1', title: '음양 원칙', content: '한지와 묵선의 조화' },
+    { id: '2', title: '오행 체계', content: '기능별 색상 매핑' }
+  ] });
+</script>`;
 
-export const AccordionSpec: ComponentSpec<AccordionProps, AccordionState> = {
-  name: 'ash-accordion',
-  defaultProps: { items: [], multiple: false },
-  render: (props, state, ctx) => (
-    <div className="ash-accordion-root">
-      {props.items.map(item => <div className="ash-accordion-item">...</div>)}
-    </div>
-  ),
-};`;
+const specCodeSnippet = `import { AccordionSpec } from 'asharyu-design-web';
+
+// Inspect the actual published component contract.
+console.log(AccordionSpec.name, AccordionSpec.defaultProps);`;
 
 const AccordionContents: React.FC = () => {
   const { t } = useI18n();

@@ -155,6 +155,8 @@ const buttonPropsList: PropItem[] = [
 
 const reactCodeSnippet = `import React from 'react';
 import { Button } from 'asharyu-design-react';
+import 'asharyu-design-token/index.css';
+import 'asharyu-design-react/styles.css';
 
 export const MyComponent = () => {
   return (
@@ -182,10 +184,7 @@ export const MyComponent = () => {
   );
 };`;
 
-const webComponentCodeSnippet = `<!-- 1. Asharyu Web Component 엔진 및 스타일 로드 -->
-<script type="module" src="asharyu-design-web/dist/index.es.js"></script>
-<link rel="stylesheet" href="asharyu-design-web/dist/asharyu-design-web.css" />
-
+const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.0 -->
 <!-- 2. W3C Custom Element 선언적 사용 -->
 <ash-button variant="primary" size="md">담청 실행</ash-button>
 <ash-button variant="secondary" size="md">한지 묵선</ash-button>
@@ -197,41 +196,18 @@ const webComponentCodeSnippet = `<!-- 1. Asharyu Web Component 엔진 및 스타
 <ash-button variant="fire" size="lg">火 연적 대형</ash-button>
 <ash-button variant="water" rounded="true">水 알약형</ash-button>
 
-<script>
-  const btn = document.querySelector('ash-button');
-  btn.addEventListener('click', () => console.log('AshButton Clicked!'));
-  btn.addEventListener('variant-change', (e) => console.log('Variant changed:', e.detail));
+<script type="module">
+  import 'asharyu-design-token/index.css';
+  import 'asharyu-design-web/styles.css';
+  import 'asharyu-design-web';
+  const button = document.querySelector('ash-button');
+  button.setProps({ onClick: () => console.log('AshButton clicked') });
 </script>`;
 
-const specCodeSnippet = `import { ComponentSpec } from 'asharyu-design-web';
+const specCodeSnippet = `import { ButtonSpec } from 'asharyu-design-web';
 
-// ButtonSpec 메타 규격 구조
-export const ButtonSpec: ComponentSpec<ButtonProps, ButtonState> = {
-  name: 'ash-button',
-  defaultProps: {
-    variant: 'primary',
-    size: 'md',
-    pressure: 'light',
-    kiun: 'gentle',
-    bleed: false,
-    rounded: false,
-    disabled: false,
-  },
-  lifecycle: {
-    onMount: (ctx) => {
-      // 마운트 시 초기화 로직
-    },
-    onUpdate: (prev, next, ctx) => {
-      if (prev.variant !== next.variant) {
-        ctx.emit('variant-change', { from: prev.variant, to: next.variant });
-      }
-    },
-  },
-  render: (props, state, ctx) => {
-    // 순수 VNode 렌더링 함수
-    return <button className={...}>{props.children}</button>;
-  },
-};`;
+// Inspect the actual published component contract.
+console.log(ButtonSpec.name, ButtonSpec.defaultProps);`;
 
 const ButtonContents: React.FC = () => {
   const { t } = useI18n();

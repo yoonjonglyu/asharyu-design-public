@@ -121,6 +121,8 @@ const navPropsList: PropItem[] = [
 
 const reactCodeSnippet = `import React, { useState } from 'react';
 import { Navigation, NavigationItem } from 'asharyu-design-react';
+import 'asharyu-design-token/index.css';
+import 'asharyu-design-react/styles.css';
 
 export const MyNavBar = () => {
   const [activeTab, setActiveTab] = useState('home');
@@ -155,10 +157,7 @@ export const MyNavBar = () => {
   );
 };`;
 
-const webComponentCodeSnippet = `<!-- 1. 스크립트 및 스타일 로드 -->
-<script type="module" src="asharyu-design-web/dist/index.es.js"></script>
-<link rel="stylesheet" href="asharyu-design-web/dist/asharyu-design-web.css" />
-
+const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.0 -->
 <!-- 2. W3C Custom Element 선언적 사용 -->
 <ash-navigation>
   <ash-nav-item label="홈" active="true"></ash-nav-item>
@@ -166,31 +165,20 @@ const webComponentCodeSnippet = `<!-- 1. 스크립트 및 스타일 로드 -->
   <ash-nav-item label="컴포넌트"></ash-nav-item>
 </ash-navigation>
 
-<script>
+<script type="module">
+  import 'asharyu-design-token/index.css';
+  import 'asharyu-design-web/styles.css';
+  import 'asharyu-design-web';
   const navItem = document.querySelector('ash-nav-item');
   navItem.addEventListener('select', (e) => {
     console.log('Selected:', e.detail.label);
   });
 </script>`;
 
-const specCodeSnippet = `import { ComponentSpec } from 'asharyu-design-web';
+const specCodeSnippet = `import { NavigationSpec } from 'asharyu-design-web';
 
-export const NavigationSpec: ComponentSpec<NavigationProps> = {
-  name: 'ash-navigation',
-  render: (props) => <nav className="ash-navigation"><div className="ash-nav-inner">{props.children}</div></nav>,
-};
-
-export const NavigationItemSpec: ComponentSpec<NavigationItemProps> = {
-  name: 'ash-nav-item',
-  defaultProps: { active: false },
-  render: (props, _state, ctx) => (
-    <button className={cx(['ash-nav-item', props.active && 'ash-active'])} onClick={() => ctx.emit('select', { label: props.label })}>
-      {props.icon && <span className="ash-nav-icon">{props.icon}</span>}
-      <span className="ash-nav-label">{props.label}</span>
-      <div className="ash-nav-ink-line" />
-    </button>
-  ),
-};`;
+// Inspect the actual published component contract.
+console.log(NavigationSpec.name, NavigationSpec.defaultProps);`;
 
 const NavigationContents: React.FC = () => {
   const { t } = useI18n();
