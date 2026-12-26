@@ -18,9 +18,9 @@
 
 | 패키지 | 디렉토리 | 설명 | npm 공개 버전 |
 |---|---|---|---|
-| **Core Design Tokens** | [`packages/design-token`](./packages/design-token) | 오행/오간색, 여백(Void), 농담 그림자, 곡률, 타이포그래피, Figma DTCG 토큰 빌더 | [`asharyu-design-token@2.1.2`](https://www.npmjs.com/package/asharyu-design-token) |
-| **React Components** | [`packages/react-components`](./packages/react-components) | React 18/19, Vite 기반 컴포넌트 라이브러리 | [`asharyu-design-react@1.0.0`](https://www.npmjs.com/package/asharyu-design-react) |
-| **Lightweight Web Components** | [`packages/web`](./packages/web) | Vite 8, 자체 초경량 DOM JSX 런타임 기반 Web 컴포넌트 | [`asharyu-design-web@1.0.0`](https://www.npmjs.com/package/asharyu-design-web) |
+| **Core Design Tokens** | [`packages/design-token`](./packages/design-token) | 오행/오간색, 여백(Void), 농담 그림자, 곡률, 타이포그래피, Figma DTCG 토큰 빌더 | [`asharyu-design-token@2.1.3`](https://www.npmjs.com/package/asharyu-design-token) |
+| **React Components** | [`packages/react-components`](./packages/react-components) | React 18/19, Vite 기반 컴포넌트 라이브러리 | [`asharyu-design-react@1.0.1`](https://www.npmjs.com/package/asharyu-design-react) |
+| **Lightweight Web Components** | [`packages/web`](./packages/web) | Vite 8, 자체 초경량 DOM JSX 런타임 기반 Web 컴포넌트 | [`asharyu-design-web@1.0.1`](https://www.npmjs.com/package/asharyu-design-web) |
 | **Documentation Site** | [`packages/docs`](./packages/docs) | 공식 문서화 사이트 | `asharyu-design-docs` |
 
 ---
@@ -75,14 +75,14 @@ Read [local validation and release gates](RELEASE.md) and [source and dependency
 
 ## FREE AI Command
 
-This checkout targets **unpublished candidates**. The registry pins token 2.1.3, Web 1.0.1 and React 1.0.1. Use the local archives until all three versions are available on npm.
+Two free, copyable React starter blocks are available under the root Apache-2.0 license. They use the published token 2.1.3, Web 1.0.1 and React 1.0.1. Paid source is not included.
 
-| Free block | Local item | Raw GitHub path after merge to main |
+| Free block | Local item | Raw GitHub item |
 | --- | --- | --- |
 | StillHero | [still-hero.json](packages/docs/public/registry/still-hero.json) | [Raw item](https://raw.githubusercontent.com/yoonjonglyu/asharyu-design-public/main/packages/docs/public/registry/still-hero.json) |
 | ClearPricing | [clear-pricing.json](packages/docs/public/registry/clear-pricing.json) | [Raw item](https://raw.githubusercontent.com/yoonjonglyu/asharyu-design-public/main/packages/docs/public/registry/clear-pricing.json) |
 
-The [index](https://raw.githubusercontent.com/yoonjonglyu/asharyu-design-public/main/packages/docs/public/registry/registry.json) and [agent instructions](https://raw.githubusercontent.com/yoonjonglyu/asharyu-design-public/main/packages/docs/public/registry/llms.txt) use the same public branch. These paths depend on the source update reaching main. Site deployment is separate.
+The [index](https://raw.githubusercontent.com/yoonjonglyu/asharyu-design-public/main/packages/docs/public/registry/registry.json) and [agent instructions](https://raw.githubusercontent.com/yoonjonglyu/asharyu-design-public/main/packages/docs/public/registry/llms.txt) use the same public branch. These paths are live in the public repository.
 
 From the workspace root, build and test the local packages and registry in isolated React consumers.
 
@@ -92,13 +92,12 @@ pnpm run test:docs-samples --local-packages --react=18
 pnpm run test:docs-samples --local-packages --react=19
 ```
 
-In a React 18 or 19 app with matching React DOM, automatic JSX and CSS Modules, put the three reviewed archives in `packs/` and install them together.
+In a React 18 or 19 app with matching React DOM, automatic JSX and CSS Modules, install the published packages.
 
 ```sh
-npm install --strict-peer-deps ./packs/asharyu-design-token-2.1.3.tgz ./packs/asharyu-design-web-1.0.1.tgz ./packs/asharyu-design-react-1.0.1.tgz
+npm install --strict-peer-deps asharyu-design-token@2.1.3 asharyu-design-web@1.0.1 asharyu-design-react@1.0.1
 ```
 
-After publication, use `npm install asharyu-design-token@2.1.3 asharyu-design-web@1.0.1 asharyu-design-react@1.0.1`.
 
 Give your coding agent the local item files or review their raw JSON. For each selected item, save the three `files[].content` strings in `src/components/asharyu/` using only the listed basenames. Each block needs its named TSX and CSS module plus the identical shared `foundation.module.css`. Keep one copy of the shared file. In `src/main.tsx` with a root element named `root`, render both as follows.
 
@@ -114,6 +113,8 @@ createRoot(document.getElementById('root')!).render(<><StillHero /><ClearPricing
 
 ## Published release history
 
+The 2026-12-26 free patch release publishes token 2.1.3 (canonical token manifest, Figma and agent contract parity), Web 1.0.1 and React 1.0.1 (correct documentation links and metadata). The audited [release source](https://github.com/yoonjonglyu/asharyu-design-public/tree/c542a61b67003ba927bc8fa7c8f4a612d6a42554) passed [both React CI jobs](https://github.com/yoonjonglyu/asharyu-design-public/actions/runs/51902244186).
+
 The `asharyu-design-token@2.1.2` patch updates repository metadata and skill recipes while remaining compatible with the 2.1.1 token contract. Web and React 1.0.0 are available on the public npm registry. The [release source](https://github.com/yoonjonglyu/asharyu-design-public/tree/597bb4b41caaf681dffb676b4a756798f3b4f095) passed [both React CI jobs](https://github.com/yoonjonglyu/asharyu-design-public/actions/runs/51733813834), and fresh installs of all three published packages were verified with React 18 and 19.
 
 Load the tokens and **one** component stylesheet at application entry:
@@ -127,7 +128,7 @@ import 'asharyu-design-web/styles.css'; // Vanilla DOM/custom elements
 - Web: ESM/CJS runtime, browser UMD bundle and explicit CSS entry. Custom elements register only in the browser; the DOM-producing functions require a browser.
 - React: React 18/19 peer dependencies, server-safe module imports; interactive components should be used from client boundaries in frameworks such as Next.js.
 - Vue/Svelte: native custom-element consumption, not separately shipped adapters.
-- The updated AI skill includes complete-page recipes and visual review steps; the local skill is newer than the published token package until a separate release.
+- The published token skill includes complete-page recipes, semantic contract references and visual review steps.
 
 ## 🛠️ 개발 명령어 (Developer Commands)
 

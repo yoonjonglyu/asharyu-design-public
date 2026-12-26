@@ -770,14 +770,14 @@ const Layout: React.FC = () => {
 
             <MobileNavFooter>
               <span>Asharyu System</span>
-              <span title="Proposed GitHub repository · yoonjonglyu/asharyu-design-public">GitHub · proposed</span>
+              <a href="https://github.com/yoonjonglyu/asharyu-design-public" target="_blank" rel="noreferrer">GitHub</a>
             </MobileNavFooter>
           </Nav>
         </div>
 
         <FooterBox>
           <span>Asharyu System</span>
-          <span title="Proposed GitHub repository · yoonjonglyu/asharyu-design-public">GitHub · proposed</span>
+          <a href="https://github.com/yoonjonglyu/asharyu-design-public" target="_blank" rel="noreferrer">GitHub</a>
         </FooterBox>
       </Sidebar>
 
@@ -785,8 +785,10 @@ const Layout: React.FC = () => {
         <Outlet />
         <SiteFooter>
           <div>{t.footer.copyright}</div>
-          <div style={{ display: 'flex', gap: '16px' }}>
-            <span title="Proposed GitHub repository · yoonjonglyu/asharyu-design-public">GitHub · proposed</span>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--asharyu-spacing-base)' }}>
+            <a href="https://github.com/yoonjonglyu/asharyu-design-public" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://docs.ryuislabs.com/storybook/" target="_blank" rel="noreferrer">Storybook</a>
+            <a href="https://github.com/yoonjonglyu/asharyu-design-public#free-ai-command" target="_blank" rel="noreferrer">Free AI Command</a>
             <a
               href="https://www.npmjs.com/package/asharyu-design-token"
               target="_blank"

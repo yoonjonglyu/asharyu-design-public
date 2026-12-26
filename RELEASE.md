@@ -1,8 +1,16 @@
 # Release procedure and evidence
 
-## Unpublished FREE patch candidates
+## Published FREE patch release: 2026-12-26
 
-The [public checkout](https://github.com/yoonjonglyu/asharyu-design-public) targets token 2.1.3, Web 1.0.1 and React 1.0.1. The docs app stays private on npm. The two free blocks ship as static documentation assets. Publishing packages does not deploy those assets.
+The public release source [c542a61](https://github.com/yoonjonglyu/asharyu-design-public/tree/c542a61b67003ba927bc8fa7c8f4a612d6a42554) passed [both React CI jobs](https://github.com/yoonjonglyu/asharyu-design-public/actions/runs/51902244186). All three npm latest dist-tags and registry integrities matched the exact reviewed archives. The docs app stays private on npm; only two free blocks are distributed as static registry items.
+
+| Package | Public version | Dependency |
+| --- | --- | --- |
+| [asharyu-design-token](https://www.npmjs.com/package/asharyu-design-token/v/2.1.3) | 2.1.3 | normalize.css |
+| [asharyu-design-web](https://www.npmjs.com/package/asharyu-design-web/v/1.0.1) | 1.0.1 | token 2.1.3 |
+| [asharyu-design-react](https://www.npmjs.com/package/asharyu-design-react/v/1.0.1) | 1.0.1 | Web 1.0.1, token 2.1.3; React/DOM 18 or 19 peers |
+
+The token root JavaScript, CSS, declarations and serialized data remain compatible with 2.1.2. Canonical manifest and semantic agent references are additive; Figma elevation and semantic output are corrected. Web and React archive contents differ from 1.0.0 only in README and metadata. Four independent packaging runs were byte-identical. CI also compiled and rendered both free blocks with React 18 and 19. Fresh installs from npm using both React 18.3.1 and 19.3.1 also passed ESM, CommonJS, SSR, NodeNext/Bundler TypeScript, browser input/CSS, 27 React and 27 Web examples, 27 specifications, three quick-start imports, and the two free blocks.
 
 ## Published release: 2026-12-25
 
@@ -78,6 +86,6 @@ The first unscoped releases were `asharyu-design-web@1.0.0` and `asharyu-design-
 - Review the exact archives and hashes in the release environment. Verify npm scope, registry, versions, access, dist-tags and provenance. Require separate approval for source publication, package publication and hosting.
 - After CI passes on the exact public commit, publish the reviewed token 2.1.3 archive first. Verify integrity, tags and compatibility with 2.1.2. Repeat for Web 1.0.1 and then React 1.0.1, verifying each registry install before proceeding. Repeat both React versions with `test:consumer --registry-packages --browser` and `test:docs-samples` without the local flags.
 
-### Token 2.1.3 candidate
+### Token 2.1.3 manifest and parity
 
 The token manifest adds a JSON subpath export without changing existing root JavaScript/types or CSS. Legacy comparison preserves exact CSS/JS/types and all existing Figma values/types except intentionally corrected global elevation colors/order (now derived from the same source as CSS). Explicit light/dark elevation and formerly omitted semantic Variables are additive. The packed candidate comparisons include exact manifest and Figma JSON bytes. Use `--local-token` until a new registry version is published; repeat `--registry-packages` only once actual package versions and lock/dependencies are aligned. Live Figma drift is outside CI: independently normalized variable snapshots can be checked offline using `node packages/design-token/checkFigma.js ./snapshot.json`.

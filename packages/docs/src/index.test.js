@@ -11,3 +11,12 @@ test('the HTML shell uses a local icon and local avatar art', () => {
     expect(asset(image)).not.toMatch(/<image|<script|href=|url\(/i);
   }
 });
+
+
+test('the site footer links the public source, Storybook and free block guide', () => {
+  const layout = readFileSync(join(__dirname, 'components/layout/Layout.tsx'), 'utf8');
+  expect(layout).not.toContain('GitHub repository · yoonjonglyu');
+  expect(layout).toContain('https://github.com/yoonjonglyu/asharyu-design-public');
+  expect(layout).toContain('https://docs.ryuislabs.com/storybook/');
+  expect(layout).toContain('https://github.com/yoonjonglyu/asharyu-design-public#free-ai-command');
+});
