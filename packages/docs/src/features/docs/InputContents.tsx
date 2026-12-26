@@ -216,7 +216,7 @@ export const MyForm = () => {
   );
 };`;
 
-const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.0 -->
+const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.1 -->
 <!-- 2. W3C Custom Element 선언적 사용 -->
 <ash-input
   aria-label="검색어"

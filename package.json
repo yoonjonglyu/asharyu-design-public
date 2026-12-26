@@ -18,5 +18,8 @@
     "type": "git",
     "url": "git+https://github.com/yoonjonglyu/asharyu-design-public.git"
   },
-  "homepage": "https://github.com/yoonjonglyu/asharyu-design-public#readme"
+  "homepage": "https://docs.ryuislabs.com/",
+  "bugs": {
+    "url": "https://github.com/yoonjonglyu/asharyu-design-public/issues"
+  }
 }

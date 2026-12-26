@@ -163,7 +163,7 @@ export const SwitchDemo = () => {
   );
 };`;
 
-const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.0 -->
+const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.1 -->
 <ash-switch checked="true" label="실시간 알림 수신"></ash-switch>
 
 <script type="module">

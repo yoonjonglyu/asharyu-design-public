@@ -170,7 +170,7 @@ export const MyCardList = () => {
   );
 };`;
 
-const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.0 -->
+const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.1 -->
 <!-- 2. W3C Custom Element 선언적 렌더링 -->
 <ash-card
   elevation="dam-muk"

@@ -21,7 +21,7 @@ def require(condition):
 
 def check(directory, component, count):
     name = 'asharyu-design-' + component
-    candidate, = directory.glob(name + '-1.0.0.tgz')
+    candidate, = directory.glob(name + '-1.0.1.tgz')
     digest = sha256(candidate.read_bytes()).hexdigest()
     entries = {}
     with tarfile.open(candidate, 'r:gz') as archive:
@@ -34,7 +34,7 @@ def check(directory, component, count):
             entries[member.name] = data
     require(not guard['counts']['hits'] and len(entries) == count)
     pkg = json.loads(entries['package/package.json'])
-    require(pkg['name'] == name and pkg['version'] == '1.0.0')
+    require(pkg['name'] == name and pkg['version'] == '1.0.1')
     require(pkg['repository']['url'] == 'git+https://github.com/yoonjonglyu/asharyu-design-public.git')
     require(not {'author', 'gitHead', 'contributors'} & pkg.keys())
     source = Path('packages') / ('web' if component == 'web' else 'react-components')

@@ -134,7 +134,7 @@ export const TagDemo = () => {
   );
 };`;
 
-const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.0 -->
+const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.1 -->
 <ash-tag variant="wood">#디자인시스템</ash-tag>
 <ash-tag variant="fire" removable="true">#수묵화</ash-tag>
 

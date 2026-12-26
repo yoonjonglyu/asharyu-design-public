@@ -154,7 +154,7 @@ export const ToastDemo = () => {
   );
 };`;
 
-const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.0 -->
+const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.1 -->
 <ash-toast
   variant="success"
   title="작업 완료"

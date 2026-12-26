@@ -1,5 +1,7 @@
 # asharyu-design-token
 
+[Docs](https://docs.ryuislabs.com/) · [GitHub](https://github.com/yoonjonglyu/asharyu-design-public)
+
 <div align="center">
 
 **음양오행(陰陽五行)과 수묵·담채화의 미학을 담은 디자인 토큰 시스템**
@@ -28,13 +30,13 @@
 
 ```bash
 # npm
-npm install asharyu-design-token
+npm install asharyu-design-token@2.1.3
 
 # pnpm
-pnpm add asharyu-design-token
+pnpm add asharyu-design-token@2.1.3
 
 # yarn
-yarn add asharyu-design-token
+yarn add asharyu-design-token@2.1.3
 ```
 
 ---

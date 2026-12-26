@@ -157,7 +157,7 @@ export const MyNavBar = () => {
   );
 };`;
 
-const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.0 -->
+const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.1 -->
 <!-- 2. W3C Custom Element 선언적 사용 -->
 <ash-navigation>
   <ash-nav-item label="홈" active="true"></ash-nav-item>

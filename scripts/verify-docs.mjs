@@ -117,7 +117,7 @@ try {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(origin + '/docs');
   const overview = await page.locator('main').innerText();
-  for (const value of ['asharyu-design-token@2.1.2', 'asharyu-design-token/index.css', 'asharyu-design-web@1.0.0', 'asharyu-design-react@1.0.0']) assert.ok(overview.includes(value), value);
+  for (const value of ['asharyu-design-token@2.1.3', 'asharyu-design-token/index.css', 'asharyu-design-web@1.0.1', 'asharyu-design-react@1.0.1']) assert.ok(overview.includes(value), value);
   assert.ok(!overview.includes('asharyu-design-token/dist/index.css'));
   assert.ok(!overview.includes('asharyuColors'));
   const sourceDir = fileURLToPath(new URL('../packages/docs/src/features/docs/', import.meta.url));

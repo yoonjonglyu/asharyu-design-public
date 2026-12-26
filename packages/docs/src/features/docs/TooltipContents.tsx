@@ -127,7 +127,7 @@ export const TooltipDemo = () => {
   );
 };`;
 
-const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.0 -->
+const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.1 -->
 <ash-tooltip content="수묵 주석 설명" position="top">
   <button>도움말 확인</button>
 </ash-tooltip>

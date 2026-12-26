@@ -1,3 +1,4 @@
+import { installFreeBlocks } from './free-blocks.mjs';
 import assert from 'node:assert/strict';
 import { mkdtempSync, readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
@@ -10,15 +11,41 @@ const root = process.cwd();
 const work = mkdtempSync(path.join(tmpdir(), 'asharyu-docs-samples-'));
 const major = process.argv.find(x => x.startsWith('--react='))?.slice(8) || '19';
 assert.match(major, /^(18|19)$/);
-const manifests = ['design-token', 'web', 'react-components'].map(dir =>
+const local = process.argv.includes('--local-packages');
+const dirs = ['design-token', 'web', 'react-components'];
+const manifests = dirs.map(dir =>
   JSON.parse(readFileSync(path.join(root, 'packages', dir, 'package.json'), 'utf8')));
 const packages = manifests.map(pkg => `${pkg.name}@${pkg.version}`);
 writeFileSync(path.join(work, 'package.json'), JSON.stringify({ name: 'asharyu-docs-sample-test', version: '0.0.0', private: true, type: 'module' }));
-const run = (exe, args, shell = false) => {
-  const result = spawnSync(exe, args, { cwd: work, shell, stdio: 'inherit', env: { ...process.env, npm_config_manage_package_manager_versions: 'false' } });
+const run = (exe, args, shell = false, cwd = work) => {
+  const result = spawnSync(exe, args, { cwd, shell, stdio: 'inherit', env: { ...process.env, npm_config_manage_package_manager_versions: 'false' } });
   if (result.error || result.status !== 0) throw new Error(`${exe} failed: ${result.error || result.status}`);
 };
-run(process.platform === 'win32' ? 'npm.cmd' : 'npm', ['install', '--registry=https://registry.npmjs.org/', '--ignore-scripts', '--no-audit', '--no-fund', '--strict-peer-deps', ...packages, `react@${major}`, `react-dom@${major}`, `@types/react@${major}`, `@types/react-dom@${major}`, 'typescript@5.9.3', 'esbuild@0.28.2'], process.platform === 'win32');
+const windows = process.platform === 'win32';
+const inputs = local ? manifests.map((pkg, i) => {
+  const manager = i === 0 ? 'npm' : 'pnpm';
+  const archive = pkg.name + '-' + pkg.version + '.tgz';
+  run(manager + (windows ? '.cmd' : ''), ['pack', ...(i === 0 ? ['--ignore-scripts'] : []),
+    '--pack-destination', work], windows, path.join(root, 'packages', dirs[i]));
+  assert.ok(readdirSync(work).includes(archive), archive);
+  return './' + archive;
+}) : packages;
+console.log('Testing', local ? 'workspace archives' : 'registry packages', inputs);
+run(process.platform === 'win32' ? 'npm.cmd' : 'npm', ['install', '--registry=https://registry.npmjs.org/', '--ignore-scripts', '--no-audit', '--no-fund', '--strict-peer-deps', ...inputs, `react@${major}`, `react-dom@${major}`, `@types/react@${major}`, `@types/react-dom@${major}`, 'typescript@5.9.3', 'esbuild@0.28.2'], process.platform === 'win32');
+for (const pkg of manifests) {
+  const installed = JSON.parse(readFileSync(path.join(work, 'node_modules', pkg.name, 'package.json'), 'utf8'));
+  assert.equal(installed.version, pkg.version);
+}
+installFreeBlocks(work, packages);
+writeFileSync(path.join(work, 'css.d.ts'), "declare module '*.module.css' { const styles: Record<string, string>; export default styles; }");
+writeFileSync(path.join(work, 'blocks.tsx'), `
+import 'asharyu-design-token/index.css';
+import 'asharyu-design-react/styles.css';
+import { createRoot } from 'react-dom/client';
+import { StillHero } from './StillHero';
+import { ClearPricing } from './ClearPricing';
+createRoot(document.getElementById('root')!).render(<><StillHero /><ClearPricing /></>);
+`);
 const req = createRequire(path.join(work, 'package.json'));
 const esbuild = await import(pathToFileURL(req.resolve('esbuild')));
 const { chromium } = createRequire(new URL('../packages/web/package.json', import.meta.url))('playwright');
@@ -47,7 +74,7 @@ for (const key of ['importCode', 'webEntry', 'reactEntry']) {
 }
 writeFileSync(path.join(work, 'tsconfig.json'), JSON.stringify({ compilerOptions: { target: 'ES2022', module: 'ESNext', moduleResolution: 'Bundler', jsx: 'react-jsx', lib: ['ES2022', 'DOM'], strict: true, noEmit: true, skipLibCheck: true, esModuleInterop: true }, include: ['*.tsx', '*.ts'] }));
 run(process.execPath, [path.join(work, 'node_modules/typescript/bin/tsc'), '-p', 'tsconfig.json']);
-console.log('Published package TypeScript samples passed', samples.length, 'React examples,', samples.length, 'component specs and 3 quick-start imports');
+console.log('package TypeScript samples passed', samples.length, 'React examples,', samples.length, 'component specs and 3 quick-start imports');
 const browser = await chromium.launch({ channel: process.env.ASHARYU_BROWSER_CHANNEL });
 try {
   const page = await browser.newPage({ reducedMotion: 'reduce' });
@@ -78,6 +105,14 @@ try {
     assert.deepEqual(errors, [], name + ' browser errors');
     assert.equal(external, 0, name + ' external request');
   };
+  await build("import './blocks'; window.__sampleReady=true;", 'tsx');
+  await open('<main id="root"></main>');
+  await page.getByRole('heading', { name: 'Make space for what matters.' }).waitFor();
+  await page.getByText('$120', { exact: true }).waitFor();
+  await page.getByRole('button', { name: 'Monthly' }).click();
+  await page.getByText('$12', { exact: true }).waitFor();
+  finish('Free blocks');
+  console.log('StillHero and ClearPricing rendered and billing toggle passed');
   const imports = samples.map(({ name, exported }) => `import { ${exported} } from './${name}.tsx';`).join('\n');
   const entries = samples.map(({ name, exported }) => `${JSON.stringify(name)}: ${exported}`).join(',');
   await build(`${imports}\nimport React from 'react';\nimport { createRoot } from 'react-dom/client';\nconst entries={${entries}};\nconst Current=entries[new URLSearchParams(location.search).get('sample')];\ncreateRoot(document.getElementById('root')).render(React.createElement(Current));\nwindow.__sampleReady=true;`, 'tsx');
@@ -86,7 +121,7 @@ try {
     await page.waitForFunction(() => document.querySelector('#root').childElementCount > 0);
     finish('React ' + name);
   }
-  console.log('React published samples rendered', samples.length, 'React', major);
+  console.log('React samples rendered', samples.length, 'React', major);
   for (const { name, web } of samples) {
     const script = web.match(/<script type="module">([\s\S]*?)<\/script>/);
     assert.ok(script, name + ' requires a real module script');
@@ -115,6 +150,6 @@ try {
     }
     finish('Web ' + name);
   }
-  console.log('Web published samples rendered', samples.length, 'including interactive accordion, popover, modal, input and select');
+  console.log('Web samples rendered', samples.length, 'including interactive accordion, popover, modal, input and select');
 } finally { await browser.close(); }
-console.log('Published docs samples passed (React', major + ')', work);
+console.log('docs samples passed (React', major + ')', work);

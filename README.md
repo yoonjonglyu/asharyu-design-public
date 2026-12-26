@@ -16,7 +16,7 @@
 
 본 저장소는 `pnpm` workspace 기반의 모노레포로 구성되어 있습니다:
 
-| 패키지 | 디렉토리 | 설명 | npm 배포명 |
+| 패키지 | 디렉토리 | 설명 | npm 공개 버전 |
 |---|---|---|---|
 | **Core Design Tokens** | [`packages/design-token`](./packages/design-token) | 오행/오간색, 여백(Void), 농담 그림자, 곡률, 타이포그래피, Figma DTCG 토큰 빌더 | [`asharyu-design-token@2.1.2`](https://www.npmjs.com/package/asharyu-design-token) |
 | **React Components** | [`packages/react-components`](./packages/react-components) | React 18/19, Vite 기반 컴포넌트 라이브러리 | [`asharyu-design-react@1.0.0`](https://www.npmjs.com/package/asharyu-design-react) |
@@ -65,7 +65,7 @@
 
 ---
 
-## Local source snapshot
+## Public source
 
 The public source is [yoonjonglyu/asharyu-design-public](https://github.com/yoonjonglyu/asharyu-design-public). Browse the [documentation](https://docs.ryuislabs.com/) and [Storybook](https://docs.ryuislabs.com/storybook/). No remote is required for local development.
 
@@ -73,7 +73,46 @@ Use Node 22 and pnpm 10.34.10. This workspace retired Lerna. Keep versions in pa
 
 Read [local validation and release gates](RELEASE.md) and [source and dependency notices](THIRD_PARTY.md) before distribution.
 
-## 🚀 Published component packages
+## FREE AI Command
+
+This checkout targets **unpublished candidates**. The registry pins token 2.1.3, Web 1.0.1 and React 1.0.1. Use the local archives until all three versions are available on npm.
+
+| Free block | Local item | Raw GitHub path after merge to main |
+| --- | --- | --- |
+| StillHero | [still-hero.json](packages/docs/public/registry/still-hero.json) | [Raw item](https://raw.githubusercontent.com/yoonjonglyu/asharyu-design-public/main/packages/docs/public/registry/still-hero.json) |
+| ClearPricing | [clear-pricing.json](packages/docs/public/registry/clear-pricing.json) | [Raw item](https://raw.githubusercontent.com/yoonjonglyu/asharyu-design-public/main/packages/docs/public/registry/clear-pricing.json) |
+
+The [index](https://raw.githubusercontent.com/yoonjonglyu/asharyu-design-public/main/packages/docs/public/registry/registry.json) and [agent instructions](https://raw.githubusercontent.com/yoonjonglyu/asharyu-design-public/main/packages/docs/public/registry/llms.txt) use the same public branch. These paths depend on the source update reaching main. Site deployment is separate.
+
+From the workspace root, build and test the local packages and registry in isolated React consumers.
+
+```sh
+pnpm run build:docs
+pnpm run test:docs-samples --local-packages --react=18
+pnpm run test:docs-samples --local-packages --react=19
+```
+
+In a React 18 or 19 app with matching React DOM, automatic JSX and CSS Modules, put the three reviewed archives in `packs/` and install them together.
+
+```sh
+npm install --strict-peer-deps ./packs/asharyu-design-token-2.1.3.tgz ./packs/asharyu-design-web-1.0.1.tgz ./packs/asharyu-design-react-1.0.1.tgz
+```
+
+After publication, use `npm install asharyu-design-token@2.1.3 asharyu-design-web@1.0.1 asharyu-design-react@1.0.1`.
+
+Give your coding agent the local item files or review their raw JSON. For each selected item, save the three `files[].content` strings in `src/components/asharyu/` using only the listed basenames. Each block needs its named TSX and CSS module plus the identical shared `foundation.module.css`. Keep one copy of the shared file. In `src/main.tsx` with a root element named `root`, render both as follows.
+
+```tsx
+import 'asharyu-design-token/index.css';
+import 'asharyu-design-react/styles.css';
+import { createRoot } from 'react-dom/client';
+import { StillHero } from './components/asharyu/StillHero';
+import { ClearPricing } from './components/asharyu/ClearPricing';
+
+createRoot(document.getElementById('root')!).render(<><StillHero /><ClearPricing /></>);
+```
+
+## Published release history
 
 The `asharyu-design-token@2.1.2` patch updates repository metadata and skill recipes while remaining compatible with the 2.1.1 token contract. Web and React 1.0.0 are available on the public npm registry. The [release source](https://github.com/yoonjonglyu/asharyu-design-public/tree/597bb4b41caaf681dffb676b4a756798f3b4f095) passed [both React CI jobs](https://github.com/yoonjonglyu/asharyu-design-public/actions/runs/51733813834), and fresh installs of all three published packages were verified with React 18 and 19.
 
@@ -116,6 +155,6 @@ The design-token, Web and React packages use [Apache 2.0](./LICENSE). The docume
 
 The TypeScript definitions in `packages/design-token/src` are the source of token values. The build produces a versioned, machine-readable `asharyu-design-token/token-manifest.json` with source paths, CSS names, values, theme values, and semantic use/avoid guidance. CSS, Tokens Studio JSON, Figma Variables JSON and the agent's generated [semantic contract](.agents/skills/asharyu-design-system/references/semantic-contract.md) are derived from that manifest. Do not edit generated outputs to change token values.
 
-CI verifies complete active CSS keys and values, both semantic themes, the supported Figma values and rem-to-px conversion (16px), derived elevation layers and colors, and the packaged agent contract. It also compares published Web and React shared CSS, and preserves the previous token CSS, JavaScript exports and type declarations. Tokens Studio receives themed elevation styles; its existing global elevation is the light fallback. The Variables export contains raw and semantic colors and spacing/radius; some browser-only values (including motion, interaction, raw typography sizes and CSS elevation `none`) do not have a Figma representation in this export.
+CI verifies complete active CSS keys and values, both semantic themes, the supported Figma values and rem-to-px conversion (16px), derived elevation layers and colors, and the packaged agent contract. It also compares packaged Web and React shared CSS, and preserves the previous token CSS, JavaScript exports and type declarations. Tokens Studio receives themed elevation styles; its existing global elevation is the light fallback. The Variables export contains raw and semantic colors and spacing/radius; some browser-only values (including motion, interaction, raw typography sizes and CSS elevation `none`) do not have a Figma representation in this export.
 
 This is **not automatic synchronization with a live Figma file**. To compare an independently exported snapshot normalized to the same shape as `figma-variables.json`, run `node packages/design-token/checkFigma.js ./snapshot.json` after building tokens. Missing, extra or changed variables and modes fail the check. Raw Figma API responses require an adapter to normalize colors, units, mode IDs and aliases; this version neither connects to a live Figma account nor accepts edits back into the TypeScript source.

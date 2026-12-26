@@ -151,7 +151,7 @@ export const AvatarDemo = () => {
   );
 };`;
 
-const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.0 -->
+const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.1 -->
 <ash-avatar name="秋史" variant="seal" size="lg"></ash-avatar>
 <ash-avatar name="김정희" variant="circle" size="md"></ash-avatar>
 <ash-avatar name="서화" size="md"></ash-avatar>

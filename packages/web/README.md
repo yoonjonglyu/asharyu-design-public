@@ -5,7 +5,7 @@ Asharyu's browser-native Custom Elements and DOM component library, inspired by 
 ## Install (after public release)
 
 ```sh
-npm install asharyu-design-web asharyu-design-token@^2.1.2
+npm install asharyu-design-web@1.0.1 asharyu-design-token@2.1.3
 ```
 
 This package supports ESM and CommonJS entry points, and declarations for both. Import the two stylesheets exactly once at the application root (examples use a bundler such as Vite):
@@ -45,7 +45,7 @@ Custom elements register on browser import. Because registration is a side effec
 - Forms: Field, Input, Textarea, Select, Checkbox, Radio, Switch, Slider, TextField
 - Overlays & navigation: Modal, Popover, Tooltip, Navigation, NavigationItem
 
-See the [Asharyu docs](https://docs.ryuislabs.com/docs) and repository for examples and component prop definitions. All components share the existing Asharyu design-token 2.1.2 contract. For Vue and other frameworks, use the native custom elements; there is not a separate Vue package.
+See the [Asharyu docs](https://docs.ryuislabs.com/docs) and repository for examples and component prop definitions. All components share the existing Asharyu design-token 2.1.3 contract. For Vue and other frameworks, use the native custom elements; there is not a separate Vue package.
 
 ## Development
 

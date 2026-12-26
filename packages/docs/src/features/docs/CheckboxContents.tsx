@@ -181,7 +181,7 @@ export const CheckboxDemo = () => {
   );
 };`;
 
-const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.0 -->
+const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.1 -->
 <ash-checkbox checked="true" variant="byeok" label="담청 체크박스"></ash-checkbox>
 <ash-checkbox indeterminate="true" label="부분 선택 상태"></ash-checkbox>
 

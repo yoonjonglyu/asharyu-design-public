@@ -190,7 +190,7 @@ export const MyModalExample = () => {
   );
 };`;
 
-const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.0 -->
+const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.1 -->
 <button id="open-modal">모달 열기</button>
 <!-- 2. W3C Custom Element 선언적 사용 -->
 <ash-modal

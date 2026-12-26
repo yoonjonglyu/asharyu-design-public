@@ -158,7 +158,7 @@ export const BoxDemo = () => {
   );
 };`;
 
-const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.0 -->
+const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.1 -->
 <ash-box void="medium" pressure="fine" bleed="true">한지의 여백을 품은 기본 컨테이너</ash-box>
 
 <script type="module">

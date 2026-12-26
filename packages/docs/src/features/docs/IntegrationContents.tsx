@@ -275,8 +275,8 @@ const IntegrationContents: React.FC = () => {
 
   const figmaJsonPath = `node_modules/asharyu-design-token/dist/tokens.json`;
   const figmaVarPath = `node_modules/asharyu-design-token/dist/figma-variables.json`;
-  const agentInstallCmd = `# 1. asharyu-design-token (v2.1.2+) 설치
-pnpm add asharyu-design-token@2.1.2
+  const agentInstallCmd = `# 1. asharyu-design-token (v2.1.3+) 설치
+pnpm add asharyu-design-token@2.1.3
 
 # 2. 에이전트 스킬 및 룰 추출 (선택 사항)
 mkdir -p .agents/skills .agents/rules

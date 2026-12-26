@@ -1,6 +1,8 @@
 # Release procedure and evidence
 
-This source snapshot is intended for `yoonjonglyu/asharyu-design-public`. Stage privately, verify CI and confirm the approved public GitHub identity before making the source repository public. Local-only candidates can use a placeholder; the published root uses an approved GitHub noreply identity. Keep the original repository and its history private. npm package publication and site hosting require separate approval and checks.
+## Unpublished FREE patch candidates
+
+The [public checkout](https://github.com/yoonjonglyu/asharyu-design-public) targets token 2.1.3, Web 1.0.1 and React 1.0.1. The docs app stays private on npm. The two free blocks ship as static documentation assets. Publishing packages does not deploy those assets.
 
 ## Published release: 2026-12-25
 
@@ -33,15 +35,17 @@ pnpm --filter asharyu-design-web test:browser
 pnpm run test:docs --screenshots
 pnpm --filter asharyu-design-web build-storybook --disable-telemetry
 pnpm --filter asharyu-design-web exec vitest run --maxWorkers=1 --no-file-parallelism
-pnpm run test:consumer --browser --react=18 --local-token --baseline-token=2.1.1
-pnpm run test:consumer --browser --react=19 --local-token --baseline-token=2.1.1
+pnpm run test:consumer --browser --react=18 --local-token --baseline-token=2.1.2
+pnpm run test:consumer --browser --react=19 --local-token --baseline-token=2.1.2
+pnpm run test:docs-samples --local-packages --react=18
+pnpm run test:docs-samples --local-packages --react=19
 python scripts/verify-archives.py <consumer-18-directory> <consumer-19-directory>
 python scripts/scan-history.py
 git diff --check
 git status --short --branch
 ```
 
-Use the temporary directories printed by the two consumer commands as the archive checker arguments. Each run uses pnpm pack for Web and React, then npm with strict peers, no lifecycle scripts and no audit submission. Before token publication, `--local-token` packs the exact token candidate and `--baseline-token=2.1.1` installs the previous public token under an isolated alias for API comparison. After publication, `--registry-packages` installs all three exact registry versions instead of local packs. React and React DOM remain peers at `^18.0.0 || ^19.0.0`. Compare generated token CSS, Figma JSON files, root declarations, JS export names and serializable data with the installed registry package. Root declarations are compared with only platform-native CRLF/LF normalized; CSS and JSON remain byte-exact. Browser checks cover both resting and hover button contrast in light and dark themes. Function implementation equivalence is outside this comparison.
+Use the temporary directories printed by the two consumer commands as the archive checker arguments. Each run uses pnpm pack for Web and React, then npm with strict peers, no lifecycle scripts and no audit submission. Before token publication, `--local-token` packs the exact token candidate and `--baseline-token=2.1.2` installs the previous public token under an isolated alias for API comparison. After publication, `--registry-packages` installs all three exact registry versions instead of local packs. React and React DOM remain peers at `^18.0.0 || ^19.0.0`. Compare generated token CSS, Figma JSON files, root declarations, JS export names and serializable data with the installed registry package. Root declarations are compared with only platform-native CRLF/LF normalized; CSS and JSON remain byte-exact. Browser checks cover both resting and hover button contrast in light and dark themes. Function implementation equivalence is outside this comparison.
 
 ## Dependency review
 
@@ -66,14 +70,14 @@ No claim of a clean zero-advisory lockfile is made. Keep the final advisory resu
 
 ## Package names and migration
 
-The npm candidates are the unscoped `asharyu-design-web@1.0.0` and `asharyu-design-react@1.0.0`; both target the public npm registry. This does not rename or remove the older scoped Web package in GitHub Packages. Consumers migrating to the new npm series must install the new package names and update JS/CSS imports. `asharyu-design-token@2.1.2` updates public repository metadata and skill recipes without changing the token API; docs remain private. The GitHub owner and source repository URL are not part of the npm name change.
+The first unscoped releases were `asharyu-design-web@1.0.0` and `asharyu-design-react@1.0.0`; both targeted the public npm registry. This does not rename or remove the older scoped Web package in GitHub Packages. Consumers migrating to the new npm series must install the new package names and update JS/CSS imports. `asharyu-design-token@2.1.2` updates public repository metadata and skill recipes without changing the token API; docs remain private. The GitHub owner and source repository URL are not part of the npm name change.
 
 ## Authorization gates
 
 - Review [source provenance and notices](THIRD_PARTY.md), final staged content, credentials, contributor and branding authority. Pattern scans can miss secrets. Verify the intended destination, access, visibility, identity, CI permissions and provenance separately. Local tests alone are not evidence of a remote CI run. Verify the exact source commit in CI before changing visibility; do not infer package publication or site hosting from source publication.
 - Review the exact archives and hashes in the release environment. Verify npm scope, registry, versions, access, dist-tags and provenance. Require separate approval for source publication, package publication and hosting.
-- Release `asharyu-design-token@2.1.2` first; verify exact registry metadata and compatibility with 2.1.1. Release `asharyu-design-web@1.0.0` next, verify a clean registry install, then release `asharyu-design-react@1.0.0` and repeat both React consumers using `--registry-packages`.
+- After CI passes on the exact public commit, publish the reviewed token 2.1.3 archive first. Verify integrity, tags and compatibility with 2.1.2. Repeat for Web 1.0.1 and then React 1.0.1, verifying each registry install before proceeding. Repeat both React versions with `test:consumer --registry-packages --browser` and `test:docs-samples` without the local flags.
 
-### Next token candidate: manifest and Figma parity
+### Token 2.1.3 candidate
 
-The token manifest adds a JSON subpath export without changing existing root JavaScript/types or CSS. The next token release must use a new version; do not overwrite 2.1.2. Legacy comparison preserves exact CSS/JS/types and all existing Figma values/types except intentionally corrected global elevation colors/order (now derived from the same source as CSS). Explicit light/dark elevation and formerly omitted semantic Variables are additive. The packed candidate comparisons include exact manifest and Figma JSON bytes. Use `--local-token` until a new registry version is published; repeat `--registry-packages` only once actual package versions and lock/dependencies are aligned. Live Figma drift is outside CI: independently normalized variable snapshots can be checked offline using `node packages/design-token/checkFigma.js ./snapshot.json`.
+The token manifest adds a JSON subpath export without changing existing root JavaScript/types or CSS. Legacy comparison preserves exact CSS/JS/types and all existing Figma values/types except intentionally corrected global elevation colors/order (now derived from the same source as CSS). Explicit light/dark elevation and formerly omitted semantic Variables are additive. The packed candidate comparisons include exact manifest and Figma JSON bytes. Use `--local-token` until a new registry version is published; repeat `--registry-packages` only once actual package versions and lock/dependencies are aligned. Live Figma drift is outside CI: independently normalized variable snapshots can be checked offline using `node packages/design-token/checkFigma.js ./snapshot.json`.

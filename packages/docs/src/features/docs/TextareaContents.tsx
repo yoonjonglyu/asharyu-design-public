@@ -170,7 +170,7 @@ export const TextareaDemo = () => {
   );
 };`;
 
-const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.0 -->
+const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.1 -->
 <ash-textarea rows="4" placeholder="메모를 입력하세요..." variant="byeok"></ash-textarea>
 
 <script type="module">

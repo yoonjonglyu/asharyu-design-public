@@ -21,12 +21,12 @@ The Layout, home Header, and Overview sections are the visual references for the
 
 ```sh
 pnpm run test:docs
-pnpm run test:docs-samples --react=18
-pnpm run test:docs-samples --react=19
+pnpm run test:docs-samples --local-packages --react=18
+pnpm run test:docs-samples --local-packages --react=19
 pnpm --filter asharyu-design-web build-storybook --disable-telemetry
 ```
 
-The browser check verifies the rendered code tabs; the sample check installs the exact public npm versions, typechecks the copied React/spec/quick-start examples and runs all React and custom-element examples in a browser. HTML examples target a bundler such as Vite, not a bare browser resolution of npm paths. Use one component stylesheet and the token stylesheet at app entry.
+The browser check verifies the rendered code tabs. The sample check packs the workspace candidates, validates and renders the [free blocks](../../README.md#free-ai-command), typechecks the copied React/spec/quick-start examples and runs all React and custom-element examples in a browser. After publication, omit `--local-packages` to install the exact registry versions. HTML examples target a bundler such as Vite, not a bare browser resolution of npm paths. Use one component stylesheet and the token stylesheet at app entry.
 
 ## Existing hosted documentation
 

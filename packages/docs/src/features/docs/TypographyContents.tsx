@@ -155,7 +155,7 @@ export const TypographyDemo = () => {
   );
 };`;
 
-const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.0 -->
+const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.1 -->
 <ash-typography variant="h1">대제목</ash-typography>
 <ash-typography variant="body1">본문 설명</ash-typography>
 

@@ -182,7 +182,7 @@ export const LoadingDemo = () => {
   );
 };`;
 
-const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.0 -->
+const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.1 -->
 <ash-loading type="enso" size="md" label="여백을 정돈하는 중..."></ash-loading>
 <ash-loading type="cycle" multicolor="true" label="오행 상생"></ash-loading>
 <ash-loading type="yinyang" size="lg"></ash-loading>

@@ -186,7 +186,7 @@ export const RadioDemo = () => {
   );
 };`;
 
-const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.0 -->
+const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.1 -->
 <ash-radio name="wuxing" value="wood" checked="true" label="木 (담청)"></ash-radio>
 <ash-radio name="wuxing" value="fire" label="火 (연적)"></ash-radio>
 

@@ -141,7 +141,7 @@ export const BadgeDemo = () => {
   );
 };`;
 
-const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.0 -->
+const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.1 -->
 <ash-badge variant="wood">木 담청</ash-badge>
 <ash-badge variant="fire">火 연적</ash-badge>
 <ash-badge variant="water" rounded="true">水 둥근형</ash-badge>

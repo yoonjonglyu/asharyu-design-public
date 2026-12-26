@@ -181,7 +181,7 @@ export const SelectDemo = () => {
   );
 };`;
 
-const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.0 -->
+const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.1 -->
 <ash-select placeholder="계절 선택" size="md">
   <option value="spring">봄 (木)</option>
   <option value="summer">여름 (火)</option>

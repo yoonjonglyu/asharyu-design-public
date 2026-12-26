@@ -142,9 +142,9 @@ const UsageContents: React.FC = () => {
   const { t } = useI18n();
 
   const commands = {
-    pnpm: 'pnpm add asharyu-design-token@2.1.2',
-    npm: 'npm install asharyu-design-token@2.1.2',
-    yarn: 'yarn add asharyu-design-token@2.1.2',
+    pnpm: 'pnpm add asharyu-design-token@2.1.3',
+    npm: 'npm install asharyu-design-token@2.1.3',
+    yarn: 'yarn add asharyu-design-token@2.1.3',
   };
 
   const handleCopy = () => {

@@ -1,5 +1,7 @@
 # asharyu-design-token
 
+[Docs](https://docs.ryuislabs.com/) · [GitHub](https://github.com/yoonjonglyu/asharyu-design-public)
+
 <div align="center">
 
 **融合陰陽五行與水墨·淡彩畫美學的設計權杖（Design Token）系統**
@@ -28,13 +30,13 @@
 
 ```bash
 # npm
-npm install asharyu-design-token
+npm install asharyu-design-token@2.1.3
 
 # pnpm
-pnpm add asharyu-design-token
+pnpm add asharyu-design-token@2.1.3
 
 # yarn
-yarn add asharyu-design-token
+yarn add asharyu-design-token@2.1.3
 ```
 
 ---

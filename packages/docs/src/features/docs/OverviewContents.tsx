@@ -354,15 +354,15 @@ const OverviewContents: React.FC = () => {
     setTimeout(() => setCopiedId(null), 2000);
   };
 
-  const installCode = `npm install asharyu-design-token@2.1.2`;
-  const webInstall = `npm install asharyu-design-web@1.0.0`;
+  const installCode = `npm install asharyu-design-token@2.1.3`;
+  const webInstall = `npm install asharyu-design-web@1.0.1`;
   const webEntry = `import 'asharyu-design-token/index.css';
 import 'asharyu-design-web/styles.css';
 import 'asharyu-design-web';
 
 // In your Vite HTML entry:
 // <ash-button variant="primary">Save</ash-button>`;
-  const reactInstall = `npm install asharyu-design-react@1.0.0 react@19 react-dom@19
+  const reactInstall = `npm install asharyu-design-react@1.0.1 react@19 react-dom@19
 # Or use matching React 18 versions: react@18 react-dom@18`;
   const reactEntry = `import 'asharyu-design-token/index.css';
 import 'asharyu-design-react/styles.css';
@@ -547,11 +547,11 @@ import {
 
       <Section>
         <SectionTitle>Web &amp; React components</SectionTitle>
-        <SectionDesc>Choose one component layer. Both install tokens 2.1.2 automatically; React supports matching React and ReactDOM 18 or 19.</SectionDesc>
+        <SectionDesc>Choose one component layer. Both install tokens 2.1.3 automatically; React supports matching React and ReactDOM 18 or 19.</SectionDesc>
         <Grid columns={2}>
           {[
-            { id: 'web', title: 'Web 1.0.0', install: webInstall, entry: webEntry },
-            { id: 'react', title: 'React 1.0.0', install: reactInstall, entry: reactEntry },
+            { id: 'web', title: 'Web 1.0.1', install: webInstall, entry: webEntry },
+            { id: 'react', title: 'React 1.0.1', install: reactInstall, entry: reactEntry },
           ].map(({ id, title, install, entry }) => (
             <Card key={id}>
               <CardTitle>{title}</CardTitle>

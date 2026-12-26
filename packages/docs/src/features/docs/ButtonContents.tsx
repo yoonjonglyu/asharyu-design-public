@@ -184,7 +184,7 @@ export const MyComponent = () => {
   );
 };`;
 
-const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.0 -->
+const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.1 -->
 <!-- 2. W3C Custom Element 선언적 사용 -->
 <ash-button variant="primary" size="md">담청 실행</ash-button>
 <ash-button variant="secondary" size="md">한지 묵선</ash-button>

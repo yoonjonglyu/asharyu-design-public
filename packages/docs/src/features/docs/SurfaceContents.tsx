@@ -165,7 +165,7 @@ export const SurfaceDemo = () => {
   );
 };`;
 
-const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.0 -->
+const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.1 -->
 <ash-surface variant="soft" void="medium" pressure="fine">안정적인 한지 질감</ash-surface>
 
 <script type="module">

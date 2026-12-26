@@ -1,0 +1,65 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "asharyu-blocks",
+  "homepage": "https://github.com/yoonjonglyu/asharyu-design-public",
+  "items": [
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "still-hero",
+      "title": "Still / Landing",
+      "description": "An editorial product launch with an abstract ink landscape and a clear call to action.",
+      "type": "registry:block",
+      "dependencies": [
+        "asharyu-design-token@2.1.3",
+        "asharyu-design-web@1.0.1",
+        "asharyu-design-react@1.0.1"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/StillHero.tsx",
+          "type": "registry:file",
+          "target": "@components/asharyu/StillHero.tsx"
+        },
+        {
+          "path": "src/blocks/StillHero.module.css",
+          "type": "registry:file",
+          "target": "@components/asharyu/StillHero.module.css"
+        },
+        {
+          "path": "src/blocks/foundation.module.css",
+          "type": "registry:file",
+          "target": "@components/asharyu/foundation.module.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "clear-pricing",
+      "title": "Clear / Pricing",
+      "description": "Two plans, adjustable billing cadence and a transparent comparison of features.",
+      "type": "registry:block",
+      "dependencies": [
+        "asharyu-design-token@2.1.3",
+        "asharyu-design-web@1.0.1",
+        "asharyu-design-react@1.0.1"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/ClearPricing.tsx",
+          "type": "registry:file",
+          "target": "@components/asharyu/ClearPricing.tsx"
+        },
+        {
+          "path": "src/blocks/ClearPricing.module.css",
+          "type": "registry:file",
+          "target": "@components/asharyu/ClearPricing.module.css"
+        },
+        {
+          "path": "src/blocks/foundation.module.css",
+          "type": "registry:file",
+          "target": "@components/asharyu/foundation.module.css"
+        }
+      ]
+    }
+  ]
+}

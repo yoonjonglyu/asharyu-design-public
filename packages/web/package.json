@@ -1,8 +1,8 @@
 {
   "name": "asharyu-design-web",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Asharyu framework-independent DOM and custom elements, inspired by Korean ink-wash aesthetics",
-  "homepage": "https://github.com/yoonjonglyu/asharyu-design-public#readme",
+  "homepage": "https://docs.ryuislabs.com/",
   "license": "Apache-2.0",
   "main": "./dist/index.cjs",
   "module": "./dist/index.es.js",

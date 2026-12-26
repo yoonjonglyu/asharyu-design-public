@@ -1,0 +1,8 @@
+# Asharyu Blocks — free source
+
+Install token, web and react packages as listed in items. Import token and React CSS in your app entry.
+
+- still-hero: An editorial product launch with an abstract ink landscape and a clear call to action. (still-hero.json)
+- clear-pricing: Two plans, adjustable billing cadence and a transparent comparison of features. (clear-pricing.json)
+
+Pro source is not included.

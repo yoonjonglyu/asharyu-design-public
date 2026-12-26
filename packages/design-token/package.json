@@ -1,6 +1,6 @@
 {
   "name": "asharyu-design-token",
-  "version": "2.1.2",
+  "version": "2.1.3",
   "description": "asharyu-design-system token (Yin-Yang, Wu Xing, Spacing, Elevation, Figma DTCG, AI Agent Skill)",
   "keywords": [
     "asharyu",
@@ -13,7 +13,7 @@
     "ai-agent",
     "skill"
   ],
-  "homepage": "https://github.com/yoonjonglyu/asharyu-design-public#readme",
+  "homepage": "https://docs.ryuislabs.com/",
   "license": "Apache-2.0",
   "type": "module",
   "main": "./dist/index.js",

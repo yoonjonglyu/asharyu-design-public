@@ -205,7 +205,7 @@ test('6. AI Agent Skill & Rules Package Distribution Verification', async () => 
   // 6. package.json version verification
   const pkgJsonRaw = await fs.readFile(path.resolve('./package.json'), 'utf-8');
   const pkgJson = JSON.parse(pkgJsonRaw);
-  assert.equal(pkgJson.version, '2.1.2', 'Package version must be 2.1.2');
+  assert.equal(pkgJson.version, '2.1.3', 'Package version must be 2.1.3');
   assert.ok(pkgJson.files.includes('SKILL.md'));
   assert.ok(pkgJson.files.includes('asharyu-design-system.skill'));
   assert.ok(pkgJson.files.includes('skills'));

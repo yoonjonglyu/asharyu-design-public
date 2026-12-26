@@ -168,7 +168,7 @@ export const SliderDemo = () => {
   );
 };`;
 
-const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.0 -->
+const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.1 -->
 <ash-slider min="0" max="100" value="70" variant="byeok"></ash-slider>
 
 <script type="module">

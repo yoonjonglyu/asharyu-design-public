@@ -160,7 +160,7 @@ export const DividerDemo = () => {
   );
 };`;
 
-const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.0 -->
+const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.1 -->
 <ash-divider nongdam="dam"></ash-divider>
 <ash-divider nongdam="jung">가운데 텍스트</ash-divider>
 

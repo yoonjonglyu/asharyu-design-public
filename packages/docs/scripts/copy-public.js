@@ -8,14 +8,18 @@ if (!fs.existsSync(distDir)) {
   fs.mkdirSync(distDir, { recursive: true });
 }
 
-const files = ['ink.svg', 'ridge.svg', 'reeds.svg', 'robots.txt', 'sitemap.xml'];
+const files = ['ink.svg', 'ridge.svg', 'reeds.svg', 'robots.txt', 'sitemap.xml',
+  'registry/still-hero.json', 'registry/clear-pricing.json', 'registry/registry.json', 'registry/llms.txt'];
+fs.mkdirSync(path.join(distDir, 'registry'), { recursive: true });
 files.forEach(file => {
   const srcPath = path.join(publicDir, file);
   const destPath = path.join(distDir, file);
 
-  if (fs.statSync(srcPath).isFile()) {
+  if (fs.lstatSync(srcPath).isFile()) {
     fs.copyFileSync(srcPath, destPath);
     console.log(`[copy-public] Copied: ${file} -> dist/${file}`);
+  } else {
+    throw new Error('Expected public file ' + file);
   }
 });
 

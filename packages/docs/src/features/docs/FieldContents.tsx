@@ -153,7 +153,7 @@ export const FieldDemo = () => {
   );
 };`;
 
-const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.0 -->
+const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.1 -->
 <ash-field id="email-field" label="사용자 이메일" required="true" helper-text="알림을 수신할 주소">
   <input id="email-input" type="email" placeholder="demo@example.org" required />
 </ash-field>
