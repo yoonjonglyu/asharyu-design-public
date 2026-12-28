@@ -17,7 +17,8 @@ export const I18nProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [lang, setLangState] = useState<SupportedLang>('en');
 
   useEffect(() => {
-    const savedLang = localStorage.getItem('asharyu-lang') as SupportedLang;
+    const fromUrl = new URLSearchParams(window.location.search).get('lang') as SupportedLang | null;
+    const savedLang = (fromUrl && ['en', 'ko', 'zh-TW', 'ja'].includes(fromUrl) ? fromUrl : localStorage.getItem('asharyu-lang')) as SupportedLang;
     if (savedLang && ['en', 'ko', 'zh-TW', 'ja'].includes(savedLang)) {
       setLangState(savedLang);
       document.documentElement.lang = savedLang;
@@ -32,6 +33,8 @@ export const I18nProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setLangState(newLang);
     localStorage.setItem('asharyu-lang', newLang);
     document.documentElement.lang = newLang;
+    const url = new URL(window.location.href);
+    if (url.searchParams.has('lang')) { url.searchParams.set('lang', newLang); window.history.replaceState(window.history.state, '', url); }
   };
 
   return (

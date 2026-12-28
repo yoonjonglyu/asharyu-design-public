@@ -4,10 +4,9 @@
   "description": "Asharyu Design System - Official Documentation Site",
   "main": "index.js",
   "scripts": {
-    "dev": "webpack-dev-server --env env=dev",
+    "dev": "node scripts/prepare-free-gallery.mjs && webpack-dev-server --env env=dev",
     "dev:bundleanalyzer": "npm run dev -- --env addons=bundleanalyzer",
-    "prebuild": "rimraf dist",
-    "build": "cross-env NODE_ENV=production node ./node_modules/webpack/bin/webpack.js --progress --env env=prod && node scripts/copy-public.js",
+    "build": "rimraf dist && node scripts/prepare-free-gallery.mjs && cross-env NODE_ENV=production node ./node_modules/webpack/bin/webpack.js --progress --env env=prod && node scripts/copy-public.js",
     "build:bundleanalyzer": "npm run build -- --env addons=bundleanalyzer",
     "test": "jest --runInBand"
   },

@@ -9,6 +9,7 @@ const config = {
   },
   resolve: {
     extensions: ['.ts', '.tsx', '.js', '.jsx'],
+    extensionAlias: { '.js': ['.ts', '.tsx', '.js'] },
   },
   module: {
     rules: [

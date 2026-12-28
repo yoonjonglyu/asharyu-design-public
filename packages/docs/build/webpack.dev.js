@@ -55,7 +55,7 @@ const config = {
     // 웹팩서버
     host: 'localhost',
     port: port,
-    historyApiFallback: true,
+    historyApiFallback: { rewrites: [{ from: /^\/(?:blocks|ai-command)\/?$/, to: '/index.html' }] },
     open: true,
     hot: true,
     static: require('path').resolve(__dirname, '../public'),

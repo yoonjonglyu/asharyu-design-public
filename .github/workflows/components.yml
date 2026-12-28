@@ -39,6 +39,7 @@ jobs:
           pnpm --filter asharyu-design-docs exec tsc --noEmit
           pnpm --filter asharyu-design-docs exec jest --runInBand
           pnpm run test:docs
+          pnpm run test:free-gallery
           pnpm run test:docs-primitives
           pnpm --filter asharyu-design-react test:consumer
           pnpm --filter asharyu-design-web build-storybook --disable-telemetry

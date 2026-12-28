@@ -18,9 +18,15 @@ test('the public documentation links source, Storybook and the native free block
   expect(layout).not.toContain('GitHub repository · yoonjonglyu');
   expect(layout).toContain('https://github.com/yoonjonglyu/asharyu-design-public');
   expect(layout).toContain('https://docs.ryuislabs.com/storybook/');
-  expect(layout).toContain('const FreeBlocksLink = styled.a');
-  expect(layout).toContain('<FreeBlocksLink href="/blocks/"');
-  const catalog = readFileSync(join(__dirname, '../public/blocks/index.html'), 'utf8');
-  expect(catalog).toContain('/registry/still-hero.json');
-  expect(catalog).toContain('/registry/clear-pricing.json');
+  expect(layout).toContain('galleryCopy[lang]');
+  expect(layout).toContain('<NavLinkStyled to="/blocks/"');
+  const routes = readFileSync(join(__dirname, 'pages/index.tsx'), 'utf8');
+  expect(routes).toContain("path: '/blocks'");
+  const gallery = readFileSync(join(__dirname, 'features/freeGallery/index.tsx'), 'utf8');
+  expect(gallery).toContain('./generated/StillHero');
+  expect(gallery).toContain('./generated/ClearPricing');
+  expect(gallery).toContain('galleryCopy[lang]');
+  expect(gallery).toContain('data-palette={brand}');
 });
+
+test('AI Command is only a public coming-soon shell, not paid source',()=>{const route=readFileSync(join(__dirname,'pages/index.tsx'),'utf8');expect(route).toContain("path: '/ai-command'");const teaser=readFileSync(join(__dirname,'features/aiCommand/index.tsx'),'utf8');expect(teaser).toContain('c.soon');expect(teaser).not.toMatch(/products\/blocks|fetch\(|checkout|download=|\/registry\//);});

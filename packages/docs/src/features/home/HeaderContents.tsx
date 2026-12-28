@@ -3,6 +3,7 @@ import styled from '@emotion/styled';
 import { keyframes } from '@emotion/react';
 import { Link } from 'react-router-dom';
 import { useI18n } from '../../i18n/I18nContext';
+import { galleryCopy } from '../freeGallery/copy';
 
 const rotateAnimation = keyframes`
   0% { transform: rotate(0deg); }
@@ -327,7 +328,7 @@ const SrOnly = styled.span`
 `;
 
 const HeaderContents: React.FC = () => {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
 
   return (
     <HeroContainer aria-labelledby="hero-heading">
@@ -499,7 +500,9 @@ const HeaderContents: React.FC = () => {
       </DiagramWrapper>
 
       <ActionButtonGroup>
-        <PrimaryAction to="/docs">{t.hero.exploreBtn}</PrimaryAction>
+        <PrimaryAction to="/blocks/">{galleryCopy[lang].nav} ↗</PrimaryAction>
+        <SecondaryAction to="/ai-command/">AI Command <span className="pro-chip">PRO</span></SecondaryAction>
+        <SecondaryAction to="/docs">{t.hero.exploreBtn}</SecondaryAction>
         <SecondaryAction to="/docs/tokens">{t.hero.tokenSpecBtn}</SecondaryAction>
       </ActionButtonGroup>
     </HeroContainer>

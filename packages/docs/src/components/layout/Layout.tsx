@@ -1,3 +1,6 @@
+import { proCopy } from '../../features/aiCommand/copy';
+import { themes, themeCopy, isBrandTheme, BrandTheme } from '../../appearance/themes';
+import { getComponentGroups } from '../../features/docs/componentGroups';
 import { dataTableCopy } from '../../features/docs/DataTableContents';
 import { dataChartCopy } from '../../features/docs/DataChartContents';
 import { dataHeatmapCopy } from '../../features/docs/DataHeatmapContents';
@@ -6,10 +9,12 @@ import { notificationListCopy } from '../../features/docs/NotificationListConten
 import { multiSelectCopy } from '../../features/docs/MultiSelectContents';
 import { commandPaletteCopy } from '../../features/docs/CommandPaletteContents';
 import React, { useState, useEffect } from 'react';
+import { DocIcon } from '../common/DocIcon';
 import { Outlet, Link, useLocation } from 'react-router-dom';
 import styled from '@emotion/styled';
 import { Global, css } from '@emotion/react';
 import { useI18n } from '../../i18n/I18nContext';
+import { galleryCopy } from '../../features/freeGallery/copy';
 import { SupportedLang } from '../../i18n/translations';
 
 const globalCardStyles = css`
@@ -72,8 +77,8 @@ const Container = styled.div`
 `;
 
 const Sidebar = styled.aside`
-  width: 290px;
-  min-width: 290px;
+  width: 264px;
+  min-width: 264px;
   padding: var(--asharyu-spacing-void) var(--asharyu-spacing-base);
   border-right: var(--asharyu-stroke-weight-sharp) solid
     var(--asharyu-color-semantic-border-primary);
@@ -305,7 +310,7 @@ const NavLinkStyled = styled(Link, {
       ? 'var(--asharyu-color-semantic-action-primary)'
       : 'var(--asharyu-color-semantic-text)'};
   background-color: ${props =>
-    props.active ? 'rgba(53, 114, 133, 0.08)' : 'transparent'};
+    props.active ? 'color-mix(in srgb, var(--asharyu-color-semantic-text) 7%, transparent)' : 'transparent'};
   border-left: ${props =>
     props.active
       ? '3px solid var(--asharyu-color-semantic-action-primary)'
@@ -314,25 +319,19 @@ const NavLinkStyled = styled(Link, {
   text-decoration: none;
   transition: var(--asharyu-interaction-flow-sang-saeng);
 
-  & .icon {
+  & .doc-icon {
     font-size: 1rem;
     opacity: ${props => (props.active ? '1' : '0.7')};
   }
 
+  &:focus-visible { outline: 2px solid var(--asharyu-color-semantic-text); outline-offset: 2px; }
   &:hover {
-    background-color: rgba(53, 114, 133, 0.06);
+    background-color: color-mix(in srgb, var(--asharyu-color-semantic-text) 5%, transparent);
     color: var(--asharyu-color-semantic-action-primary);
   }
 `;
 
-const FreeBlocksLink = styled.a`
-  display: flex; align-items: center; gap: var(--asharyu-spacing-compact);
-  padding: 7px var(--asharyu-spacing-moderate);
-  border-left: 3px solid transparent; border-radius: 0 var(--asharyu-radius-gentle) var(--asharyu-radius-gentle) 0;
-  font-size: var(--asharyu-font-semantic-body2); font-weight: 500;
-  color: var(--asharyu-color-semantic-text); text-decoration: none;
-  &:hover, &:focus-visible { color: var(--asharyu-color-semantic-action-primary); text-decoration: underline; }
-`;
+
 
 const FooterBox = styled.div`
   padding-top: var(--asharyu-spacing-base);
@@ -417,7 +416,10 @@ const Layout: React.FC = () => {
   const location = useLocation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
+  const [brand,setBrand] = useState<BrandTheme>('hanji');
   const { lang, setLang, t } = useI18n();
+  const g = galleryCopy[lang];
+  const pro=proCopy[lang];
 
   useEffect(() => {
     const savedTheme =
@@ -425,8 +427,13 @@ const Layout: React.FC = () => {
       (window.matchMedia('(prefers-color-scheme: dark)').matches
         ? 'dark'
         : 'light');
-    setTheme(savedTheme);
-    document.documentElement.setAttribute('data-theme', savedTheme);
+    const mode = savedTheme === 'dark' ? 'dark' : 'light';
+    setTheme(mode);
+    document.documentElement.setAttribute('data-theme', mode);
+    const savedBrand=localStorage.getItem('asharyu-material');
+    const nextBrand=isBrandTheme(savedBrand)?savedBrand:'hanji';
+    setBrand(nextBrand);
+    document.documentElement.setAttribute('data-appearance',nextBrand);
   }, []);
 
   // Dynamic SEO & Open Graph meta updater based on active route and language
@@ -438,6 +445,16 @@ const Layout: React.FC = () => {
       case '/':
         pageTitle = `${t.nav.systemTitle} | 雅使流`;
         pageDesc = t.hero.subTitle;
+        break;
+      case '/ai-command':
+      case '/ai-command/':
+        pageTitle='AI Command | '+t.nav.systemTitle;
+        pageDesc=pro.intro;
+        break;
+      case '/blocks':
+      case '/blocks/':
+        pageTitle = g.nav + ' | ' + t.nav.systemTitle;
+        pageDesc = g.intro;
         break;
       case '/about':
         pageTitle = `${t.nav.philosophy} | ${t.nav.systemTitle}`;
@@ -609,17 +626,25 @@ const Layout: React.FC = () => {
     const twitterTitle = document.querySelector('meta[name="twitter:title"]');
     if (twitterTitle) twitterTitle.setAttribute('content', pageTitle);
 
+    const canonical = document.querySelector('link[rel="canonical"]');
+    const canonicalPath = ['/blocks','/ai-command'].includes(location.pathname) ? location.pathname + '/' : location.pathname;
+    if (canonical) canonical.setAttribute('href', 'https://docs.ryuislabs.com' + canonicalPath);
+    const ogUrl = document.querySelector('meta[property="og:url"]');
+    if (ogUrl) ogUrl.setAttribute('content', 'https://docs.ryuislabs.com' + canonicalPath);
     const twitterDesc = document.querySelector('meta[name="twitter:description"]');
     if (twitterDesc) twitterDesc.setAttribute('content', pageDesc);
   }, [location.pathname, lang, t]);
 
   const toggleTheme = () => {
-    const nextTheme = theme === 'light' ? 'dark' : 'light';
+    applyTheme(theme === 'light' ? 'dark' : 'light');
+  };
+  const applyTheme = (nextTheme: 'light' | 'dark') => {
     setTheme(nextTheme);
     document.documentElement.setAttribute('data-theme', nextTheme);
     localStorage.setItem('asharyu-theme', nextTheme);
   };
 
+  const applyBrand=(next:BrandTheme)=>{setBrand(next);document.documentElement.setAttribute('data-appearance',next);try{localStorage.setItem('asharyu-material',next);}catch{}};
   const closeMenu = () => setIsMenuOpen(false);
 
   return (
@@ -644,7 +669,7 @@ const Layout: React.FC = () => {
                 aria-expanded={isMenuOpen}
                 aria-controls="main-sidebar-nav"
               >
-                <span aria-hidden="true">{isMenuOpen ? '✕' : '☰'}</span>
+                <DocIcon name={isMenuOpen ? "close" : "menu"} size={24} />
               </MobileMenuBtn>
             </BrandRow>
 
@@ -652,12 +677,12 @@ const Layout: React.FC = () => {
               <LangSelect
                 value={lang}
                 onChange={(e) => setLang(e.target.value as SupportedLang)}
-                aria-label="Language Selector"
+                aria-label={g.language}
               >
-                <option value="en">🇺🇸 English</option>
-                <option value="ko">🇰🇷 한국어</option>
-                <option value="zh-TW">🇹🇼 繁體中文</option>
-                <option value="ja">🇯🇵 日本語</option>
+                <option value="en">English</option>
+                <option value="ko">한국어</option>
+                <option value="zh-TW">繁體中文</option>
+                <option value="ja">日本語</option>
               </LangSelect>
 
               <ThemeButton
@@ -667,29 +692,32 @@ const Layout: React.FC = () => {
                 role="switch"
                 aria-checked={theme === 'dark'}
               >
-                <span aria-hidden="true">{theme === 'light' ? '☯️' : '🌙'}</span>
-                <span>{theme === 'light' ? 'Light' : 'Dark'}</span>
+                <DocIcon name={theme} size={16} />
+                <span>{theme === 'light' ? g.light : g.dark}</span>
               </ThemeButton>
             </ControlsRow>
+            <label className="material-select"><span className="material-dot" aria-hidden="true"/><select aria-label={themeCopy[lang].choose} value={brand} onChange={e=>{if(isBrandTheme(e.target.value))applyBrand(e.target.value)}}>{themes.map(t=><option key={t.id} value={t.id}>{t.name[lang]}</option>)}</select></label>
           </HeaderTop>
 
           <Nav id="main-sidebar-nav" isOpen={isMenuOpen} aria-label={t.nav.systemTitle}>
             <Group>
               <GroupLabel id="nav-group-overview">{t.nav.groupOverview}</GroupLabel>
               <NavLinkStyled to="/" active={location.pathname === '/'} onClick={closeMenu}>
-                <span className="icon" aria-hidden="true">🏛️</span>
+                <DocIcon name="home" />
                 <span>{t.nav.home}</span>
               </NavLinkStyled>
               <NavLinkStyled to="/docs" active={location.pathname === '/docs'} onClick={closeMenu}>
-                <span className="icon" aria-hidden="true">📜</span>
+                <DocIcon name="overview" />
                 <span>{t.nav.overview}</span>
               </NavLinkStyled>
-              <FreeBlocksLink href="/blocks/" onClick={closeMenu}>
-                <span aria-hidden="true">◇</span>
-                <span>{{ en: "Free Blocks", ko: "무료 블록", ja: "無料ブロック", "zh-TW": "免費區塊" }[lang]}</span>
-              </FreeBlocksLink>
+              <NavLinkStyled to="/blocks/" active={location.pathname.replace(/\/$/, "") === "/blocks"} onClick={closeMenu}>
+                <DocIcon name="blocks" /><span>{g.nav}</span>
+              </NavLinkStyled>
+              <NavLinkStyled to="/ai-command/" active={location.pathname.replace(/\/$/,"")==="/ai-command"} onClick={closeMenu}>
+                <DocIcon name="integration"/><span>AI Command <small className="pro-chip">PRO</small></span>
+              </NavLinkStyled>
               <NavLinkStyled to="/about" active={location.pathname === '/about'} onClick={closeMenu}>
-                <span className="icon" aria-hidden="true">☯️</span>
+                <DocIcon name="about" />
                 <span>{t.nav.philosophy}</span>
               </NavLinkStyled>
             </Group>
@@ -697,154 +725,37 @@ const Layout: React.FC = () => {
             <Group>
               <GroupLabel id="nav-group-foundation">{t.nav.groupFoundation}</GroupLabel>
               <NavLinkStyled to="/docs/tokens" active={location.pathname === '/docs/tokens'} onClick={closeMenu}>
-                <span className="icon" aria-hidden="true">🎨</span>
+                <DocIcon name="tokens" />
                 <span>{t.nav.tokens}</span>
               </NavLinkStyled>
               <NavLinkStyled to="/docs/integration" active={location.pathname === '/docs/integration'} onClick={closeMenu}>
-                <span className="icon" aria-hidden="true">🤖</span>
+                <DocIcon name="integration" />
                 <span>{t.nav.figmaAi}</span>
               </NavLinkStyled>
               <NavLinkStyled to="/docs/typography" active={location.pathname === '/docs/typography'} onClick={closeMenu}>
-                <span className="icon" aria-hidden="true">🔤</span>
+                <DocIcon name="typography" />
                 <span>{t.nav.typography}</span>
               </NavLinkStyled>
               <NavLinkStyled to="/docs/divider" active={location.pathname === '/docs/divider'} onClick={closeMenu}>
-                <span className="icon" aria-hidden="true">📏</span>
+                <DocIcon name="divider" />
                 <span>{t.nav.divider}</span>
               </NavLinkStyled>
               <NavLinkStyled to="/docs/surface" active={location.pathname === '/docs/surface'} onClick={closeMenu}>
-                <span className="icon" aria-hidden="true">🏞️</span>
+                <DocIcon name="surface" />
                 <span>{t.nav.surface}</span>
               </NavLinkStyled>
               <NavLinkStyled to="/docs/box" active={location.pathname === '/docs/box'} onClick={closeMenu}>
-                <span className="icon" aria-hidden="true">📦</span>
+                <DocIcon name="box" />
                 <span>{t.nav.box}</span>
               </NavLinkStyled>
             </Group>
 
-            <Group>
-              <GroupLabel id="nav-group-components">{t.nav.groupComponents}</GroupLabel>
-              <NavLinkStyled to="/docs/button" active={location.pathname === '/docs/button'} onClick={closeMenu}>
-                <span className="icon" aria-hidden="true">🔘</span>
-                <span>{t.nav.button}</span>
-              </NavLinkStyled>
-              <NavLinkStyled to="/docs/card" active={location.pathname === '/docs/card'} onClick={closeMenu}>
-                <span className="icon" aria-hidden="true">🎴</span>
-                <span>{t.nav.card}</span>
-              </NavLinkStyled>
-              <NavLinkStyled to="/docs/badge" active={location.pathname === '/docs/badge'} onClick={closeMenu}>
-                <span className="icon" aria-hidden="true">🏷️</span>
-                <span>{t.nav.badge}</span>
-              </NavLinkStyled>
-              <NavLinkStyled to="/docs/tag" active={location.pathname === '/docs/tag'} onClick={closeMenu}>
-                <span className="icon" aria-hidden="true">🔖</span>
-                <span>{t.nav.tag}</span>
-              </NavLinkStyled>
-              <NavLinkStyled to="/docs/avatar" active={location.pathname === '/docs/avatar'} onClick={closeMenu}>
-                <span className="icon" aria-hidden="true">🪪</span>
-                <span>{t.nav.avatar}</span>
-              </NavLinkStyled>
-              <NavLinkStyled to="/docs/accordion" active={location.pathname === '/docs/accordion'} onClick={closeMenu}>
-                <span className="icon" aria-hidden="true">📜</span>
-                <span>{t.nav.accordion}</span>
-              </NavLinkStyled>
-              <NavLinkStyled to="/docs/input" active={location.pathname === '/docs/input'} onClick={closeMenu}>
-                <span className="icon" aria-hidden="true">⌨️</span>
-                <span>{t.nav.input}</span>
-              </NavLinkStyled>
-              <NavLinkStyled to="/docs/textarea" active={location.pathname === '/docs/textarea'} onClick={closeMenu}>
-                <span className="icon" aria-hidden="true">✍️</span>
-                <span>{t.nav.textarea}</span>
-              </NavLinkStyled>
-              <NavLinkStyled to="/docs/textfield" active={location.pathname === '/docs/textfield'} onClick={closeMenu}>
-                <span className="icon" aria-hidden="true">📋</span>
-                <span>{t.nav.textfield}</span>
-              </NavLinkStyled>
-              <NavLinkStyled to="/docs/field" active={location.pathname === '/docs/field'} onClick={closeMenu}>
-                <span className="icon" aria-hidden="true">🔲</span>
-                <span>{t.nav.field}</span>
-              </NavLinkStyled>
-              <NavLinkStyled to="/docs/select" active={location.pathname === '/docs/select'} onClick={closeMenu}>
-                <span className="icon" aria-hidden="true">🔽</span>
-                <span>{t.nav.select}</span>
-              </NavLinkStyled>
-              <NavLinkStyled to="/docs/command-palette" active={location.pathname === '/docs/command-palette'} onClick={closeMenu}>
-                <span className="icon" aria-hidden="true">⌕</span>
-                <span>{commandPaletteCopy[lang].title}</span>
-              </NavLinkStyled>
-              <NavLinkStyled to="/docs/data-table" active={location.pathname === '/docs/data-table'} onClick={closeMenu}>
-                <span className="icon" aria-hidden="true">▦</span>
-                <span>{dataTableCopy[lang].title}</span>
-              </NavLinkStyled>
-              <NavLinkStyled to="/docs/data-chart" active={location.pathname === '/docs/data-chart'} onClick={closeMenu}>
-                <span className="icon" aria-hidden="true">▥</span>
-                <span>{dataChartCopy[lang].title}</span>
-              </NavLinkStyled>
-              <NavLinkStyled to="/docs/data-heatmap" active={location.pathname === '/docs/data-heatmap'} onClick={closeMenu}>
-                <span className="icon" aria-hidden="true">▦</span>
-                <span>{dataHeatmapCopy[lang].title}</span>
-              </NavLinkStyled>
-              <NavLinkStyled to="/docs/tree-view" active={location.pathname === '/docs/tree-view'} onClick={closeMenu}>
-                <span className="icon" aria-hidden="true">↳</span>
-                <span>{treeViewCopy[lang].title}</span>
-              </NavLinkStyled>
-              <NavLinkStyled to="/docs/notification-list" active={location.pathname === '/docs/notification-list'} onClick={closeMenu}>
-                <span className="icon" aria-hidden="true">✉</span>
-                <span>{notificationListCopy[lang].title}</span>
-              </NavLinkStyled>
-              <NavLinkStyled to="/docs/multi-select" active={location.pathname === '/docs/multi-select'} onClick={closeMenu}>
-                <span className="icon" aria-hidden="true">☷</span>
-                <span>{multiSelectCopy[lang].title}</span>
-              </NavLinkStyled>
-              <NavLinkStyled to="/docs/checkbox" active={location.pathname === '/docs/checkbox'} onClick={closeMenu}>
-                <span className="icon" aria-hidden="true">☑️</span>
-                <span>{t.nav.checkbox}</span>
-              </NavLinkStyled>
-              <NavLinkStyled to="/docs/radio" active={location.pathname === '/docs/radio'} onClick={closeMenu}>
-                <span className="icon" aria-hidden="true">🔘</span>
-                <span>{t.nav.radio}</span>
-              </NavLinkStyled>
-              <NavLinkStyled to="/docs/switch" active={location.pathname === '/docs/switch'} onClick={closeMenu}>
-                <span className="icon" aria-hidden="true">⚡</span>
-                <span>{t.nav.switch}</span>
-              </NavLinkStyled>
-              <NavLinkStyled to="/docs/slider" active={location.pathname === '/docs/slider'} onClick={closeMenu}>
-                <span className="icon" aria-hidden="true">🎚️</span>
-                <span>{t.nav.slider}</span>
-              </NavLinkStyled>
-              <NavLinkStyled to="/docs/alert" active={location.pathname === '/docs/alert'} onClick={closeMenu}>
-                <span className="icon" aria-hidden="true">📢</span>
-                <span>{t.nav.alert}</span>
-              </NavLinkStyled>
-              <NavLinkStyled to="/docs/toast" active={location.pathname === '/docs/toast'} onClick={closeMenu}>
-                <span className="icon" aria-hidden="true">🍞</span>
-                <span>{t.nav.toast}</span>
-              </NavLinkStyled>
-              <NavLinkStyled to="/docs/loading" active={location.pathname === '/docs/loading'} onClick={closeMenu}>
-                <span className="icon" aria-hidden="true">🌀</span>
-                <span>{t.nav.loading}</span>
-              </NavLinkStyled>
-              <NavLinkStyled to="/docs/progress" active={location.pathname === '/docs/progress'} onClick={closeMenu}>
-                <span className="icon" aria-hidden="true">📈</span>
-                <span>{t.nav.progress}</span>
-              </NavLinkStyled>
-              <NavLinkStyled to="/docs/modal" active={location.pathname === '/docs/modal'} onClick={closeMenu}>
-                <span className="icon" aria-hidden="true">🪟</span>
-                <span>{t.nav.modal}</span>
-              </NavLinkStyled>
-              <NavLinkStyled to="/docs/tooltip" active={location.pathname === '/docs/tooltip'} onClick={closeMenu}>
-                <span className="icon" aria-hidden="true">💬</span>
-                <span>{t.nav.tooltip}</span>
-              </NavLinkStyled>
-              <NavLinkStyled to="/docs/popover" active={location.pathname === '/docs/popover'} onClick={closeMenu}>
-                <span className="icon" aria-hidden="true">🪟</span>
-                <span>{t.nav.popover}</span>
-              </NavLinkStyled>
-              <NavLinkStyled to="/docs/navigation" active={location.pathname === '/docs/navigation'} onClick={closeMenu}>
-                <span className="icon" aria-hidden="true">🌊</span>
-                <span>{t.nav.navigation}</span>
-              </NavLinkStyled>
-            </Group>
+            {getComponentGroups(lang,t).map(group => <Group key={group.id}>
+              <GroupLabel id={'nav-group-components-' + group.id}>{group.label}</GroupLabel>
+              {group.items.map(item => <NavLinkStyled key={item.path} to={item.path} active={location.pathname === item.path} aria-current={location.pathname === item.path ? 'page' : undefined} onClick={closeMenu}>
+                <DocIcon name={item.path.split('/').pop() || 'overview'} /><span>{item.name}</span>
+              </NavLinkStyled>)}
+            </Group>)}
 
             <MobileNavFooter>
               <span>Asharyu System</span>
@@ -860,7 +771,13 @@ const Layout: React.FC = () => {
       </Sidebar>
 
       <Content id="main-content" tabIndex={-1}>
-        <Outlet />
+        <nav className="product-nav" aria-label={pro.productNav}>
+          <Link to="/docs/tokens" aria-current={['/docs/tokens','/docs/integration','/docs/typography','/docs/divider','/docs/surface','/docs/box'].includes(location.pathname)?'page':undefined}>{pro.foundation}</Link>
+          <Link to="/docs" aria-current={location.pathname.startsWith('/docs')&&!['/docs/tokens','/docs/integration','/docs/typography','/docs/divider','/docs/surface','/docs/box'].includes(location.pathname)?'page':undefined}>{pro.components}</Link>
+          <Link to="/blocks/" aria-current={location.pathname.replace(/\/$/,'')==='/blocks'?'page':undefined}>{pro.free}</Link>
+          <Link to="/ai-command/" aria-current={location.pathname.replace(/\/$/,'')==='/ai-command'?'page':undefined}>AI Command <span className="pro-chip">PRO</span></Link>
+        </nav>
+        <Outlet context={{ theme, setTheme: applyTheme, brand, setBrand: applyBrand }} />
         <SiteFooter>
           <div>{t.footer.copyright}</div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--asharyu-spacing-base)' }}>

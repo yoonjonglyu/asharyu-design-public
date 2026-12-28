@@ -1,3 +1,5 @@
+import { ComponentIndex } from './ComponentIndex';
+import { DocIcon } from '../../components/common/DocIcon';
 import React, { useState } from 'react';
 import styled from '@emotion/styled';
 import { Link } from 'react-router-dom';
@@ -196,7 +198,8 @@ const Card = styled.div`
 `;
 
 const CardIcon = styled.div`
-  font-size: 1.8rem;
+  display: inline-flex;
+  color: var(--asharyu-color-semantic-text);
   margin-bottom: var(--asharyu-spacing-moderate);
 `;
 
@@ -346,7 +349,7 @@ const ColorChip = styled.span<{ color: string }>`
 
 const OverviewContents: React.FC = () => {
   const [copiedId, setCopiedId] = useState<string | null>(null);
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
 
   const copyCode = (text: string, id: string) => {
     navigator.clipboard.writeText(text);
@@ -415,9 +418,11 @@ import {
         <QuickActionGroup>
           <PrimaryLink to="/docs/tokens">{t.docsOverview.viewTokensBtn}</PrimaryLink>
           <SecondaryLink to="/docs/integration">{t.docsOverview.integrationBtn}</SecondaryLink>
-          <SecondaryLink to="/docs/button">{t.docsOverview.componentsBtn}</SecondaryLink>
+          <SecondaryLink to="#component-catalog" onClick={(event) => { event.preventDefault(); document.getElementById("component-catalog")?.scrollIntoView({block:"start"}); }}>{t.docsOverview.componentsBtn}</SecondaryLink>
         </QuickActionGroup>
       </HeroSection>
+
+      <ComponentIndex />
 
       {/* 4 Core Aesthetic Principles */}
       <Section>
@@ -426,25 +431,25 @@ import {
 
         <Grid columns={2}>
           <Card>
-            <CardIcon>🖋️</CardIcon>
+            <CardIcon><DocIcon name="pen" size={30} /></CardIcon>
             <CardTitle>{t.about.p1Title}</CardTitle>
             <CardText>{t.about.p1Desc}</CardText>
           </Card>
 
           <Card>
-            <CardIcon>📜</CardIcon>
+            <CardIcon><DocIcon name="void" size={30} /></CardIcon>
             <CardTitle>{t.about.p2Title}</CardTitle>
             <CardText>{t.about.p2Desc}</CardText>
           </Card>
 
           <Card>
-            <CardIcon>🌫️</CardIcon>
+            <CardIcon><DocIcon name="haze" size={30} /></CardIcon>
             <CardTitle>{t.about.p3Title}</CardTitle>
             <CardText>{t.about.p3Desc}</CardText>
           </Card>
 
           <Card>
-            <CardIcon>🌊</CardIcon>
+            <CardIcon><DocIcon name="flow" size={30} /></CardIcon>
             <CardTitle>{t.about.p4Title}</CardTitle>
             <CardText>{t.about.p4Desc}</CardText>
           </Card>
@@ -462,48 +467,44 @@ import {
                 <th>{t.docsOverview.colColor}</th>
                 <th>{t.docsOverview.colRole}</th>
                 <th>{t.docsOverview.colVar}</th>
-                <th>{t.docsOverview.colWcag}</th>
+
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td><strong>木 (Wood)</strong></td>
-                <td><ColorChip color="#355554" />담청색 (Dam-cheong)</td>
+                <td><ColorChip color="var(--asharyu-color-semantic-action-primary)" />담청색 (Dam-cheong)</td>
                 <td>{t.concept.roles.wood}</td>
                 <td><code>--asharyu-color-semantic-action-primary</code></td>
-                <td>AAA (18.52:1)</td>
               </tr>
               <tr>
                 <td><strong>火 (Fire)</strong></td>
-                <td><ColorChip color="#c84a41" />연적색 (Yeon-jeok)</td>
+                <td><ColorChip color="var(--asharyu-color-semantic-danger-primary)" />연적색 (Yeon-jeok)</td>
                 <td>{t.concept.roles.fire}</td>
                 <td><code>--asharyu-color-semantic-danger-primary</code></td>
-                <td>AA+</td>
               </tr>
               <tr>
                 <td><strong>土 (Earth)</strong></td>
-                <td><ColorChip color="#fbfaf8" />담황색 / 한지색 (Hanji Ecru)</td>
+                <td><ColorChip color="var(--asharyu-color-semantic-surface-primary)" />담황색 / 한지색 (Hanji Ecru)</td>
                 <td>{t.concept.roles.earth}</td>
                 <td><code>--asharyu-color-semantic-surface-primary</code></td>
-                <td>Base Surface</td>
               </tr>
               <tr>
                 <td><strong>金 (Metal)</strong></td>
-                <td><ColorChip color="#d9d5ce" />은백색 (Eun-baek)</td>
+                <td><ColorChip color="var(--asharyu-color-semantic-border-primary)" />은백색 (Eun-baek)</td>
                 <td>{t.concept.roles.metal}</td>
                 <td><code>--asharyu-color-semantic-border-primary</code></td>
-                <td>0.5px Sharp</td>
               </tr>
               <tr>
                 <td><strong>水 (Water)</strong></td>
-                <td><ColorChip color="#1c242c" />심묵색 (Sim-muk)</td>
+                <td><ColorChip color="var(--asharyu-color-semantic-text)" />심묵색 (Sim-muk)</td>
                 <td>{t.concept.roles.water}</td>
                 <td><code>--asharyu-color-semantic-text</code></td>
-                <td>AAA (18.52:1)</td>
               </tr>
             </tbody>
           </WuXingTable>
         </TableResponsiveWrapper>
+        <SectionDesc>{({"en":"Contrast depends on the actual foreground, background and theme.","ko":"대비는 실제 전경색, 배경색 및 테마에 따라 달라집니다.","ja":"コントラストは実際の前景色、背景色、テーマによって異なります。","zh-TW":"對比度取決於實際前景色、背景色與主題。"})[lang]}</SectionDesc>
       </Section>
 
       {/* Quick Start Guide */}
@@ -546,8 +547,8 @@ import {
       </Section>
 
       <Section>
-        <SectionTitle>Web &amp; React components</SectionTitle>
-        <SectionDesc>Choose one component layer. Both install tokens 2.1.3 automatically; React supports matching React and ReactDOM 18 or 19.</SectionDesc>
+        <SectionTitle>{({"en":"Web & React components","ko":"Web · React 컴포넌트","ja":"Web・React コンポーネント","zh-TW":"Web 與 React 元件"})[lang]}</SectionTitle>
+        <SectionDesc>{({"en":"Choose one component layer. Both install tokens 2.1.3 automatically; React supports matching React and ReactDOM 18 or 19.","ko":"두 계층 모두 토큰 2.1.3을 자동 설치하며 React와 ReactDOM은 동일한 18 또는 19 버전을 사용합니다.","ja":"両方ともトークン 2.1.3 を自動導入し、React と ReactDOM は同じ 18 または 19 を使用します。","zh-TW":"兩者均自動安裝 token 2.1.3，React 與 ReactDOM 須使用相同的 18 或 19 版本。"})[lang]}</SectionDesc>
         <Grid columns={2}>
           {[
             { id: 'web', title: 'Web 1.1.0', install: webInstall, entry: webEntry },

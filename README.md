@@ -75,7 +75,7 @@ Read [local validation and release gates](RELEASE.md) and [source and dependency
 
 ## FREE AI Command
 
-Two free, copyable React starter blocks are available under the root Apache-2.0 license. They retain their original registry dependency contract (token 2.1.3, Web/React 1.0.1). The current Web/React 1.1.0 adds seven standalone free components. Paid source is not included. See [free starter blocks](https://docs.ryuislabs.com/blocks/).
+Two free, copyable React starter blocks are available under the root Apache-2.0 license. They retain their original registry dependency contract (token 2.1.3, Web/React 1.0.1). The current Web/React 1.1.0 adds seven standalone free components. Paid source is not included. Explore the [interactive free starter blocks](https://docs.ryuislabs.com/blocks/) in four languages and seven material previews. The [AI Command PRO introduction](https://docs.ryuislabs.com/ai-command/) is coming soon; no paid source or purchase is provided.
 
 | Free block | Local item | Raw GitHub item |
 | --- | --- | --- |

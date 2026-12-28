@@ -21,12 +21,17 @@ The Layout, home Header, and Overview sections are the visual references for the
 
 ```sh
 pnpm run test:docs
+pnpm run test:free-gallery
 pnpm run test:docs-samples --local-packages --react=18
 pnpm run test:docs-samples --local-packages --react=19
 pnpm --filter asharyu-design-web build-storybook --disable-telemetry
 ```
 
 The browser check verifies the rendered code tabs. The sample check packs the workspace candidates, validates and renders the [free blocks](../../README.md#free-ai-command), typechecks the copied React/spec/quick-start examples and runs all React and custom-element examples in a browser. After publication, omit `--local-packages` to install the exact registry versions. HTML examples target a bundler such as Vite, not a bare browser resolution of npm paths. Use one component stylesheet and the token stylesheet at app entry.
+
+## Public galleries and material previews
+
+The free catalog renders the two exact installable public registry blocks in four languages, seven material appearances, light and dark, and desktop/mobile canvases. The global material selector previews document-level semantic overrides; these preview styles are part of this documentation application, not a new npm package API. The AI Command route is a public coming-soon introduction only: no paid implementation, checkout or download is included. The free registry remains two items.
 
 ## Existing hosted documentation
 

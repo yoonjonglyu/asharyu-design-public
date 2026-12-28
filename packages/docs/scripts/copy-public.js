@@ -10,7 +10,7 @@ if (!fs.existsSync(distDir)) {
 
 const files = ['ink.svg', 'ridge.svg', 'reeds.svg', 'robots.txt', 'sitemap.xml',
   'registry/still-hero.json', 'registry/clear-pricing.json', 'registry/registry.json', 'registry/llms.txt',
-  'blocks/index.html', 'blocks/style.css', 'blocks/images/still-hero.jpg', 'blocks/images/clear-pricing.jpg'];
+  'blocks/style.css', 'blocks/images/still-hero.jpg', 'blocks/images/clear-pricing.jpg'];
 fs.mkdirSync(path.join(distDir, 'registry'), { recursive: true });
 fs.mkdirSync(path.join(distDir, 'blocks', 'images'), { recursive: true });
 files.forEach(file => {
@@ -24,6 +24,12 @@ files.forEach(file => {
     throw new Error('Expected public file ' + file);
   }
 });
+
+fs.copyFileSync(path.join(distDir, 'index.html'), path.join(distDir, 'blocks', 'index.html'));
+console.log('[copy-public] Integrated /blocks/ entry generated.');
+fs.mkdirSync(path.join(distDir, 'ai-command'), { recursive: true });
+fs.copyFileSync(path.join(distDir,'index.html'),path.join(distDir,'ai-command','index.html'));
+console.log('[copy-public] AI Command public teaser entry generated.');
 
 const vercelJsonPath = path.resolve(__dirname, '../vercel.json');
 if (fs.existsSync(vercelJsonPath)) {

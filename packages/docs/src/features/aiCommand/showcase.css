@@ -1,0 +1,31 @@
+.product-nav{display:flex;flex-wrap:wrap;gap:4px 18px;border-bottom:1px solid var(--asharyu-color-semantic-border-primary);padding:0 0 12px;margin-bottom:32px;align-items:center}
+.product-nav a{display:inline-flex;align-items:center;gap:7px;padding:8px 0;text-decoration:none;color:var(--asharyu-color-semantic-text);font-size:.86rem;white-space:nowrap;border-bottom:2px solid transparent}
+.product-nav a[aria-current=page]{font-weight:650;border-bottom-color:var(--brand-accent);color:var(--brand-accent)}
+.product-nav a:hover,.product-nav a:focus-visible{color:var(--brand-accent);outline-offset:3px}
+.product-nav .pro-chip{font:600 .62rem var(--asharyu-font-family-mono);letter-spacing:.08em;padding:3px 5px;border:1px solid var(--brand-accent);color:var(--brand-accent);border-radius:2px}
+.command-showcase{display:grid;gap:44px;color:var(--brand-ink)}
+.command-hero{position:relative;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(210px,.8fr);gap:36px;padding:clamp(24px,5vw,68px);background:var(--brand-raised);border:1px solid var(--asharyu-color-semantic-border-primary);overflow:hidden;isolation:isolate;min-height:360px;align-items:center}
+.command-hero::before{content:"";position:absolute;inset:0;background:var(--brand-motif);opacity:.16;pointer-events:none;z-index:-1}
+.command-hero-type{display:grid;gap:16px;justify-items:start;min-width:0}
+.command-kicker{font:600 .72rem var(--asharyu-font-family-mono);letter-spacing:.16em;color:var(--brand-accent)}
+.command-wordmark{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;font:500 clamp(1.7rem,4.8vw,4.7rem)/.98 var(--asharyu-font-family-serif);letter-spacing:-.045em;color:var(--brand-ink)}
+.command-wordmark span{color:var(--brand-accent)}
+.command-wordmark small{font:700 .7rem var(--asharyu-font-family-mono);letter-spacing:.12em;border:1px solid currentColor;color:var(--brand-accent);padding:.3rem .45rem}
+.command-showcase h1{margin:12px 0 0;font:400 clamp(1.65rem,3vw,2.65rem)/1.2 var(--asharyu-font-family-serif);letter-spacing:-.025em;overflow-wrap:anywhere}
+.command-showcase p{margin:0;line-height:1.65;color:var(--asharyu-color-semantic-info-primary)}
+.command-soon,.command-card-status{display:inline-flex;align-items:center;gap:8px;min-height:32px;font-size:.79rem;color:var(--brand-ink);border:1px solid var(--brand-accent);padding:4px 10px;border-radius:3px}
+.command-soon i{width:7px;height:7px;background:var(--brand-accent);border-radius:50%}
+.command-emblem{position:relative;display:grid;justify-items:center;align-items:center;min-width:0;gap:16px;color:var(--brand-accent);background:radial-gradient(ellipse at center,var(--brand-washed),transparent 72%);padding:16px}
+.command-emblem svg{width:min(100%,310px);height:auto}
+.command-emblem span{font:1rem var(--asharyu-font-family-serif);letter-spacing:.25em;color:var(--brand-ink)}
+.command-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.command-row h2{font:500 clamp(1.25rem,2.5vw,1.8rem) var(--asharyu-font-family-serif);margin:0}
+.command-categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.command-categories article{border:1px solid var(--asharyu-color-semantic-border-primary);padding:24px;min-width:0;background:var(--brand-raised);display:grid;gap:14px;align-content:start}
+.command-card-top{display:flex;justify-content:space-between;align-items:center;color:var(--brand-accent);font:.77rem var(--asharyu-font-family-mono)}
+.command-categories h3{font:500 1.25rem var(--asharyu-font-family-serif);margin:0}
+.command-categories p{font-size:.88rem}
+.command-card-status{justify-self:start;color:var(--asharyu-color-semantic-info-primary);border-color:var(--asharyu-color-semantic-border-primary)}
+.command-notice{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center;padding:22px 0;border-top:1px solid var(--asharyu-color-semantic-border-primary)}
+.command-notice a{color:var(--brand-accent);text-underline-offset:4px;font-weight:600}
+@media(max-width:700px){.command-hero{grid-template-columns:1fr;padding:23px;gap:18px}.command-emblem svg{width:min(100%,224px)}.command-categories{grid-template-columns:1fr}.product-nav{gap:4px 12px;margin-bottom:24px}.command-showcase{gap:30px}.command-wordmark{font-size:2.2rem}}
