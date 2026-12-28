@@ -1,5 +1,9 @@
 # Release procedure and evidence
 
+## FREE component release candidate: Web and React 1.1.0
+
+This additive release keeps token 2.1.3 unchanged and adds CommandPalette, DataTable, TreeView, NotificationList, MultiSelect, DataChart and DataHeatmap to the existing free Web and React APIs. The Web component specs remain the source of behavior; React adapters expose host-controlled events. Seven documentation routes and Storybook examples, primitive tests and Edge/Chromium consumer checks accompany the new APIs. The two existing free registry blocks retain their original dependency metadata. The paid code and checkout are not included. Release publication and deployment are recorded only after registry and CI verification.
+
 ## Published FREE patch release: 2026-12-26
 
 The public release source [c542a61](https://github.com/yoonjonglyu/asharyu-design-public/tree/c542a61b67003ba927bc8fa7c8f4a612d6a42554) passed [both React CI jobs](https://github.com/yoonjonglyu/asharyu-design-public/actions/runs/51902244186). All three npm latest dist-tags and registry integrities matched the exact reviewed archives. The docs app stays private on npm; only two free blocks are distributed as static registry items.
@@ -39,7 +43,10 @@ node packages/design-token/syncSkill.js --check
 pnpm run type-check:components
 pnpm --filter asharyu-design-docs exec tsc --noEmit
 pnpm --filter asharyu-design-docs test
+pnpm --filter asharyu-design-web test:primitives
 pnpm --filter asharyu-design-web test:browser
+pnpm --filter asharyu-design-react test:consumer
+pnpm run test:docs-primitives
 pnpm run test:docs --screenshots
 pnpm --filter asharyu-design-web build-storybook --disable-telemetry
 pnpm --filter asharyu-design-web exec vitest run --maxWorkers=1 --no-file-parallelism
@@ -84,7 +91,7 @@ The first unscoped releases were `asharyu-design-web@1.0.0` and `asharyu-design-
 
 - Review [source provenance and notices](THIRD_PARTY.md), final staged content, credentials, contributor and branding authority. Pattern scans can miss secrets. Verify the intended destination, access, visibility, identity, CI permissions and provenance separately. Local tests alone are not evidence of a remote CI run. Verify the exact source commit in CI before changing visibility; do not infer package publication or site hosting from source publication.
 - Review the exact archives and hashes in the release environment. Verify npm scope, registry, versions, access, dist-tags and provenance. Require separate approval for source publication, package publication and hosting.
-- After CI passes on the exact public commit, publish the reviewed token 2.1.3 archive first. Verify integrity, tags and compatibility with 2.1.2. Repeat for Web 1.0.1 and then React 1.0.1, verifying each registry install before proceeding. Repeat both React versions with `test:consumer --registry-packages --browser` and `test:docs-samples` without the local flags.
+- After CI passes on the exact public 1.1.0 commit, confirm the existing token 2.1.3 registry integrity (do not republish unchanged token). Publish the reviewed Web 1.1.0 archive, verify its integrity and latest dist-tag, then publish React 1.1.0 and verify its exact Web 1.1.0/token 2.1.3 dependencies. Repeat both React versions with `test:consumer --registry-packages --browser` and `test:docs-samples` without the local flags. Deploy only the verified public documentation and Storybook artifacts; do not deploy paid or checkout source.
 
 ### Token 2.1.3 manifest and parity
 

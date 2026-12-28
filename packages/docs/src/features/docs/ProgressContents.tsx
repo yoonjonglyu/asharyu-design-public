@@ -156,7 +156,7 @@ export const ProgressDemo = () => {
   );
 };`;
 
-const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.1 -->
+const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.1.0 -->
 <ash-progress value="75" max="100" variant="wood"></ash-progress>
 
 <script type="module">

@@ -9,8 +9,10 @@ if (!fs.existsSync(distDir)) {
 }
 
 const files = ['ink.svg', 'ridge.svg', 'reeds.svg', 'robots.txt', 'sitemap.xml',
-  'registry/still-hero.json', 'registry/clear-pricing.json', 'registry/registry.json', 'registry/llms.txt'];
+  'registry/still-hero.json', 'registry/clear-pricing.json', 'registry/registry.json', 'registry/llms.txt',
+  'blocks/index.html', 'blocks/style.css', 'blocks/images/still-hero.jpg', 'blocks/images/clear-pricing.jpg'];
 fs.mkdirSync(path.join(distDir, 'registry'), { recursive: true });
+fs.mkdirSync(path.join(distDir, 'blocks', 'images'), { recursive: true });
 files.forEach(file => {
   const srcPath = path.join(publicDir, file);
   const destPath = path.join(distDir, file);

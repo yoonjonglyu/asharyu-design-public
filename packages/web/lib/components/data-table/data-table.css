@@ -1,0 +1,100 @@
+ash-data-table {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ash-data-table {
+  --table-rule: var(--asharyu-stroke-weight-sharp) solid var(--asharyu-color-semantic-stroke);
+  color: var(--asharyu-color-semantic-text);
+  background: var(--asharyu-color-semantic-background);
+  font-family: var(--asharyu-font-family-sans);
+  font-size: var(--asharyu-font-semantic-body1);
+  overflow-wrap: anywhere;
+}
+
+.ash-data-table [role="region"] {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  border: var(--table-rule);
+  border-radius: var(--asharyu-radius-gentle);
+}
+
+.ash-data-table label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--asharyu-spacing-compact);
+  margin-bottom: var(--asharyu-spacing-moderate);
+}
+
+.ash-data-table input[type="search"] {
+  flex: auto;
+  min-width: 0;
+  padding: var(--asharyu-spacing-moderate);
+  border: var(--table-rule);
+  border-radius: var(--asharyu-radius-gentle);
+  font: inherit;
+  background: inherit;
+  color: inherit;
+}
+
+.ash-data-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  color: var(--asharyu-color-semantic-text);
+}
+
+.ash-data-table :is(caption, th, td) {
+  padding: var(--asharyu-spacing-moderate) var(--asharyu-spacing-base);
+  text-align: start;
+  color: inherit;
+}
+
+.ash-data-table :is(caption, th) {
+  font-weight: var(--asharyu-font-weight-semibold);
+}
+
+.ash-data-table :is(th, td) {
+  border-top: var(--table-rule);
+  min-width: 8ch;
+}
+
+.ash-data-table th { white-space: nowrap; }
+.ash-data-table [data-align="end"] { text-align: end; }
+.ash-data-table [data-align="center"] { text-align: center; }
+
+.ash-data-table :is(th, [data-selected="true"]) {
+  background: var(--asharyu-color-semantic-action-subtle);
+}
+
+.ash-data-table button {
+  border: none;
+  padding: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  text-align: inherit;
+  min-height: 2rem;
+}
+
+.ash-data-table button:hover { text-decoration: underline; }
+.ash-data-table [aria-sort] { color: var(--asharyu-color-semantic-action-sharp); }
+
+.ash-data-table input[type="checkbox"] {
+  margin: 0;
+  width: var(--asharyu-spacing-void);
+  height: var(--asharyu-spacing-void);
+  accent-color: var(--asharyu-color-semantic-action-sharp);
+  cursor: pointer;
+}
+
+.ash-data-table :focus-visible {
+  outline: var(--asharyu-stroke-weight-bold) solid var(--asharyu-color-semantic-status-action-focus-sharp);
+}
+
+.ash-data-table [role="region"]:focus-visible {
+  outline-offset: calc(-1 * var(--asharyu-stroke-weight-bold));
+}

@@ -1,3 +1,10 @@
+import { dataTableCopy } from '../../features/docs/DataTableContents';
+import { dataChartCopy } from '../../features/docs/DataChartContents';
+import { dataHeatmapCopy } from '../../features/docs/DataHeatmapContents';
+import { treeViewCopy } from '../../features/docs/TreeViewContents';
+import { notificationListCopy } from '../../features/docs/NotificationListContents';
+import { multiSelectCopy } from '../../features/docs/MultiSelectContents';
+import { commandPaletteCopy } from '../../features/docs/CommandPaletteContents';
 import React, { useState, useEffect } from 'react';
 import { Outlet, Link, useLocation } from 'react-router-dom';
 import styled from '@emotion/styled';
@@ -318,6 +325,15 @@ const NavLinkStyled = styled(Link, {
   }
 `;
 
+const FreeBlocksLink = styled.a`
+  display: flex; align-items: center; gap: var(--asharyu-spacing-compact);
+  padding: 7px var(--asharyu-spacing-moderate);
+  border-left: 3px solid transparent; border-radius: 0 var(--asharyu-radius-gentle) var(--asharyu-radius-gentle) 0;
+  font-size: var(--asharyu-font-semantic-body2); font-weight: 500;
+  color: var(--asharyu-color-semantic-text); text-decoration: none;
+  &:hover, &:focus-visible { color: var(--asharyu-color-semantic-action-primary); text-decoration: underline; }
+`;
+
 const FooterBox = styled.div`
   padding-top: var(--asharyu-spacing-base);
   border-top: var(--asharyu-stroke-weight-sharp) solid
@@ -394,6 +410,8 @@ const SiteFooter = styled.footer`
     }
   }
 `;
+
+const repository = 'https://github.com/yoonjonglyu/asharyu-design-public';
 
 const Layout: React.FC = () => {
   const location = useLocation();
@@ -496,6 +514,34 @@ const Layout: React.FC = () => {
       case '/docs/select':
         pageTitle = `${t.nav.select} | ${t.nav.systemTitle}`;
         pageDesc = t.componentShowcase.selectSubtitle;
+        break;
+      case '/docs/command-palette':
+        pageTitle = commandPaletteCopy[lang].title + ' | ' + t.nav.systemTitle;
+        pageDesc = commandPaletteCopy[lang].intro;
+        break;
+      case '/docs/notification-list':
+        pageTitle = notificationListCopy[lang].title + ' | ' + t.nav.systemTitle;
+        pageDesc = notificationListCopy[lang].intro;
+        break;
+      case '/docs/multi-select':
+        pageTitle = multiSelectCopy[lang].title + ' | ' + t.nav.systemTitle;
+        pageDesc = multiSelectCopy[lang].intro;
+        break;
+      case '/docs/tree-view':
+        pageTitle = treeViewCopy[lang].title + ' | ' + t.nav.systemTitle;
+        pageDesc = treeViewCopy[lang].intro;
+        break;
+      case '/docs/data-chart':
+        pageTitle = dataChartCopy[lang].title + ' | ' + t.nav.systemTitle;
+        pageDesc = dataChartCopy[lang].intro;
+        break;
+      case '/docs/data-heatmap':
+        pageTitle = dataHeatmapCopy[lang].title + ' | ' + t.nav.systemTitle;
+        pageDesc = dataHeatmapCopy[lang].intro;
+        break;
+      case '/docs/data-table':
+        pageTitle = dataTableCopy[lang].title + ' | ' + t.nav.systemTitle;
+        pageDesc = dataTableCopy[lang].intro;
         break;
       case '/docs/slider':
         pageTitle = `${t.nav.slider} | ${t.nav.systemTitle}`;
@@ -638,6 +684,10 @@ const Layout: React.FC = () => {
                 <span className="icon" aria-hidden="true">📜</span>
                 <span>{t.nav.overview}</span>
               </NavLinkStyled>
+              <FreeBlocksLink href="/blocks/" onClick={closeMenu}>
+                <span aria-hidden="true">◇</span>
+                <span>{{ en: "Free Blocks", ko: "무료 블록", ja: "無料ブロック", "zh-TW": "免費區塊" }[lang]}</span>
+              </FreeBlocksLink>
               <NavLinkStyled to="/about" active={location.pathname === '/about'} onClick={closeMenu}>
                 <span className="icon" aria-hidden="true">☯️</span>
                 <span>{t.nav.philosophy}</span>
@@ -718,6 +768,34 @@ const Layout: React.FC = () => {
                 <span className="icon" aria-hidden="true">🔽</span>
                 <span>{t.nav.select}</span>
               </NavLinkStyled>
+              <NavLinkStyled to="/docs/command-palette" active={location.pathname === '/docs/command-palette'} onClick={closeMenu}>
+                <span className="icon" aria-hidden="true">⌕</span>
+                <span>{commandPaletteCopy[lang].title}</span>
+              </NavLinkStyled>
+              <NavLinkStyled to="/docs/data-table" active={location.pathname === '/docs/data-table'} onClick={closeMenu}>
+                <span className="icon" aria-hidden="true">▦</span>
+                <span>{dataTableCopy[lang].title}</span>
+              </NavLinkStyled>
+              <NavLinkStyled to="/docs/data-chart" active={location.pathname === '/docs/data-chart'} onClick={closeMenu}>
+                <span className="icon" aria-hidden="true">▥</span>
+                <span>{dataChartCopy[lang].title}</span>
+              </NavLinkStyled>
+              <NavLinkStyled to="/docs/data-heatmap" active={location.pathname === '/docs/data-heatmap'} onClick={closeMenu}>
+                <span className="icon" aria-hidden="true">▦</span>
+                <span>{dataHeatmapCopy[lang].title}</span>
+              </NavLinkStyled>
+              <NavLinkStyled to="/docs/tree-view" active={location.pathname === '/docs/tree-view'} onClick={closeMenu}>
+                <span className="icon" aria-hidden="true">↳</span>
+                <span>{treeViewCopy[lang].title}</span>
+              </NavLinkStyled>
+              <NavLinkStyled to="/docs/notification-list" active={location.pathname === '/docs/notification-list'} onClick={closeMenu}>
+                <span className="icon" aria-hidden="true">✉</span>
+                <span>{notificationListCopy[lang].title}</span>
+              </NavLinkStyled>
+              <NavLinkStyled to="/docs/multi-select" active={location.pathname === '/docs/multi-select'} onClick={closeMenu}>
+                <span className="icon" aria-hidden="true">☷</span>
+                <span>{multiSelectCopy[lang].title}</span>
+              </NavLinkStyled>
               <NavLinkStyled to="/docs/checkbox" active={location.pathname === '/docs/checkbox'} onClick={closeMenu}>
                 <span className="icon" aria-hidden="true">☑️</span>
                 <span>{t.nav.checkbox}</span>
@@ -770,14 +848,14 @@ const Layout: React.FC = () => {
 
             <MobileNavFooter>
               <span>Asharyu System</span>
-              <a href="https://github.com/yoonjonglyu/asharyu-design-public" target="_blank" rel="noreferrer">GitHub</a>
+              <a href={repository} target="_blank" rel="noreferrer">GitHub ↗</a>
             </MobileNavFooter>
           </Nav>
         </div>
 
         <FooterBox>
           <span>Asharyu System</span>
-          <a href="https://github.com/yoonjonglyu/asharyu-design-public" target="_blank" rel="noreferrer">GitHub</a>
+          <a href={repository} target="_blank" rel="noreferrer">GitHub ↗</a>
         </FooterBox>
       </Sidebar>
 
@@ -786,9 +864,8 @@ const Layout: React.FC = () => {
         <SiteFooter>
           <div>{t.footer.copyright}</div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--asharyu-spacing-base)' }}>
-            <a href="https://github.com/yoonjonglyu/asharyu-design-public" target="_blank" rel="noreferrer">GitHub</a>
-            <a href="https://docs.ryuislabs.com/storybook/" target="_blank" rel="noreferrer">Storybook</a>
-            <a href="https://github.com/yoonjonglyu/asharyu-design-public#free-ai-command" target="_blank" rel="noreferrer">Free AI Command</a>
+            <a href="https://docs.ryuislabs.com/storybook/" target="_blank" rel="noreferrer">Storybook ↗</a>
+            <a href={repository} target="_blank" rel="noreferrer">GitHub ↗</a>
             <a
               href="https://www.npmjs.com/package/asharyu-design-token"
               target="_blank"

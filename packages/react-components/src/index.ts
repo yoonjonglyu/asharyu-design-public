@@ -23,6 +23,10 @@ export { Progress, ProgressSpec, type ProgressProps, type WebProgressProps } fro
 export { Loading, LoadingSpec, type LoadingProps, type LoadingType, type LoadingSpeed, type WebLoadingProps } from './components/loading/Loading';
 
 // Form & Inputs
+export {
+  CommandPalette, CommandPaletteSpec, type CommandPaletteProps, type WebCommandPaletteProps,
+  type CommandPaletteElement, type CommandOption, type CommandFilter,
+} from './components/command-palette/CommandPalette';
 export { Field, FieldSpec, type FieldProps, type WebFieldProps } from './components/field/Field';
 export { Input, InputSpec, type InputProps, type WebInputProps } from './components/input/Input';
 export { Textarea, TextareaSpec, type TextareaProps, type WebTextareaProps } from './components/textarea/Textarea';
@@ -39,3 +43,26 @@ export { Popover, PopoverSpec, type PopoverProps, type WebPopoverProps } from '.
 export { Tooltip, TooltipSpec, type TooltipProps, type WebTooltipProps } from './components/tooltip/Tooltip';
 export { Navigation, NavigationSpec, type NavigationProps, type WebNavigationProps } from './components/navigation/Navigation';
 export { NavigationItem, NavigationItemSpec, type NavigationItemProps, type WebNavigationItemProps } from './components/navigation/NavigationItem';
+
+export {
+  DataTable, DataTableSpec, type DataTableElement, type DataTableProps, type WebDataTableProps,
+  type DataTableCell, type DataTableColumn, type DataTableRow, type DataTableSort,
+} from './components/data-table/DataTable';
+export {
+  DataChart, DataChartSpec, type DataChartElement, type DataChartProps, type WebDataChartProps, type DataChartPoint,
+} from './components/data-chart/DataChart';
+export {
+  DataHeatmap, DataHeatmapSpec, type DataHeatmapElement, type DataHeatmapProps, type WebDataHeatmapProps,
+  type DataHeatmapLabel, type DataHeatmapValues,
+} from './components/data-heatmap/DataHeatmap';
+export {
+  TreeView, TreeViewSpec, type TreeViewElement, type TreeViewProps, type WebTreeViewProps, type TreeViewNode,
+} from './components/tree-view/TreeView';
+export {
+  NotificationList, NotificationListSpec, type NotificationListElement, type NotificationListProps,
+  type WebNotificationListProps, type NotificationItem, type NotificationFilter, type NotificationEvents, type NotificationLabels,
+} from './components/notification-list/NotificationList';
+export {
+  MultiSelect, MultiSelectSpec, type MultiSelectElement, type MultiSelectProps,
+  type WebMultiSelectProps, type MultiSelectOption, type MultiSelectFilter, type MultiSelectEvents, type MultiSelectLabels,
+} from './components/multi-select/MultiSelect';

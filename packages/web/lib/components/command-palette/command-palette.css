@@ -1,0 +1,73 @@
+ash-command-palette {
+  display: block;
+  min-width: 0;
+}
+
+.ash-command {
+  background: var(--asharyu-color-semantic-background);
+  color: var(--asharyu-color-semantic-text);
+  border: var(--asharyu-stroke-weight-sharp) solid var(--asharyu-color-semantic-stroke);
+  border-radius: var(--asharyu-radius-gentle);
+  font-family: var(--asharyu-font-family-sans);
+  font-size: var(--asharyu-font-semantic-body1);
+  overflow-wrap: anywhere;
+}
+
+.ash-command input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--asharyu-spacing-moderate) var(--asharyu-spacing-base);
+  border: none;
+  border-radius: inherit;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.ash-command input:focus-visible {
+  outline: var(--asharyu-stroke-weight-bold) solid var(--asharyu-color-semantic-status-action-focus-sharp);
+}
+
+.ash-command [role="listbox"] {
+  max-height: min(45vh, 20rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.ash-command [role="listbox"]:not(:empty),
+.ash-command [role="status"]:not(:empty) {
+  border-top: var(--asharyu-stroke-weight-sharp) solid var(--asharyu-color-semantic-stroke);
+}
+
+.ash-command-heading,
+.ash-command [role="status"]:not(:empty),
+.ash-command [role="option"] {
+  padding: var(--asharyu-spacing-moderate) var(--asharyu-spacing-base);
+}
+
+.ash-command-heading {
+  font-size: var(--asharyu-font-semantic-body2);
+  font-weight: var(--asharyu-font-weight-semibold);
+  color: var(--asharyu-color-semantic-action-sharp);
+  padding-bottom: var(--asharyu-spacing-compact);
+}
+
+.ash-command [aria-disabled="false"] {
+  cursor: pointer;
+}
+
+.ash-command [aria-disabled="false"]:hover {
+  text-decoration: underline;
+}
+
+.ash-command [aria-selected="true"] {
+  background: var(--asharyu-color-semantic-action-subtle);
+  border-inline-start: var(--asharyu-stroke-weight-heavy) solid var(--asharyu-color-semantic-action-sharp);
+}
+
+.ash-command [aria-disabled="true"],
+.ash-command input:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}

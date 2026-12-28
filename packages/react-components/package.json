@@ -1,6 +1,6 @@
 {
   "name": "asharyu-design-react",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Asharyu Design System - Universal React Components (음양오행과 수묵·담채화의 미학)",
   "homepage": "https://docs.ryuislabs.com/",
   "license": "Apache-2.0",
@@ -24,7 +24,8 @@
   },
   "scripts": {
     "build": "vite build && node ../../scripts/finalize-package.mjs react",
-    "type-check": "tsc --noEmit"
+    "type-check": "tsc --noEmit",
+    "test:consumer": "node --test --test-concurrency=1 __tests__/command-palette-consumer.test.mjs __tests__/data-table-consumer.test.mjs __tests__/tree-view-consumer.test.mjs __tests__/notification-list-consumer.test.mjs __tests__/multi-select-consumer.test.mjs __tests__/data-chart-consumer.test.mjs __tests__/data-heatmap-consumer.test.mjs"
   },
   "dependencies": {
     "asharyu-design-web": "workspace:*",

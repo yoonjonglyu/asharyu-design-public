@@ -179,6 +179,10 @@ const req = createRequire(import.meta.url);
 for (const name of ['asharyu-design-web', 'asharyu-design-react']) {
   const { default: ignored, ...named } = await import(name);
   assert.deepEqual(Object.keys(named).sort(), Object.keys(req(name)).sort());
+  for (const component of ['CommandPalette', 'DataTable', 'TreeView', 'NotificationList', 'MultiSelect', 'DataChart', 'DataHeatmap']) {
+    assert.equal(typeof named[component], 'function', name + ' missing ' + component);
+    assert.equal(typeof req(name)[component], 'function', name + ' CJS missing ' + component);
+  }
   assert.equal(req.resolve(name + '/styles.css'), req.resolve(name + '/dist/asharyu-design-web.css'));
 }
 assert.equal((await import('asharyu-design-web/dist/index.es.js')).Button, WebButton);

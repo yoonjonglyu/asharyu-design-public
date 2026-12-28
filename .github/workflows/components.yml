@@ -28,6 +28,7 @@ jobs:
       - run: pnpm run build:components
       - run: pnpm run type-check:components
       - run: pnpm --filter asharyu-design-web exec playwright install --with-deps chromium
+      - run: pnpm --filter asharyu-design-web test:primitives
       - run: pnpm --filter asharyu-design-web test:browser
       - if: matrix.react == 19
         env:
@@ -38,6 +39,8 @@ jobs:
           pnpm --filter asharyu-design-docs exec tsc --noEmit
           pnpm --filter asharyu-design-docs exec jest --runInBand
           pnpm run test:docs
+          pnpm run test:docs-primitives
+          pnpm --filter asharyu-design-react test:consumer
           pnpm --filter asharyu-design-web build-storybook --disable-telemetry
           pnpm --filter asharyu-design-web exec vitest run --maxWorkers=1 --no-file-parallelism
       - run: pnpm run test:consumer --browser --react=${{ matrix.react }} --local-token --baseline-token=2.1.2

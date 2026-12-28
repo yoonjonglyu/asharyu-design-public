@@ -140,7 +140,7 @@ export const PopoverDemo = () => {
   );
 };`;
 
-const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.1 -->
+const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.1.0 -->
 <ash-popover id="settings" position="bottom">
   <p>팝오버 내용</p>
 </ash-popover>

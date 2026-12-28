@@ -11,7 +11,8 @@
     "type-check:components": "pnpm --filter asharyu-design-web type-check && pnpm --filter asharyu-design-react type-check",
     "test:docs": "node scripts/verify-docs.mjs",
     "test:docs-samples": "node scripts/verify-docs-samples.mjs",
-    "test:consumer": "node scripts/verify-package-consumer.mjs"
+    "test:consumer": "node scripts/verify-package-consumer.mjs",
+    "test:docs-primitives": "node scripts/verify-data-primitives.mjs"
   },
   "packageManager": "pnpm@10.34.10",
   "repository": {

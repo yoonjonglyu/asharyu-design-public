@@ -19,6 +19,13 @@ import CheckboxContents from '../features/docs/CheckboxContents';
 import RadioContents from '../features/docs/RadioContents';
 import SwitchContents from '../features/docs/SwitchContents';
 import SelectContents from '../features/docs/SelectContents';
+import CommandPaletteContents from '../features/docs/CommandPaletteContents';
+import DataTableContents from '../features/docs/DataTableContents';
+import DataChartContents from '../features/docs/DataChartContents';
+import DataHeatmapContents from '../features/docs/DataHeatmapContents';
+import TreeViewContents from '../features/docs/TreeViewContents';
+import NotificationListContents from '../features/docs/NotificationListContents';
+import MultiSelectContents from '../features/docs/MultiSelectContents';
 import SliderContents from '../features/docs/SliderContents';
 import TextareaContents from '../features/docs/TextareaContents';
 import TextFieldContents from '../features/docs/TextFieldContents';
@@ -106,6 +113,34 @@ const DocsRoutes: RouteObject = {
     {
       path: 'select',
       element: <SelectContents />,
+    },
+    {
+      path: 'command-palette',
+      element: <CommandPaletteContents />,
+    },
+    {
+      path: 'data-table',
+      element: <DataTableContents />,
+    },
+    {
+      path: 'data-chart',
+      element: <DataChartContents />,
+    },
+    {
+      path: 'data-heatmap',
+      element: <DataHeatmapContents />,
+    },
+    {
+      path: 'tree-view',
+      element: <TreeViewContents />,
+    },
+    {
+      path: 'notification-list',
+      element: <NotificationListContents />,
+    },
+    {
+      path: 'multi-select',
+      element: <MultiSelectContents />,
     },
     {
       path: 'checkbox',

@@ -1,0 +1,82 @@
+ash-data-heatmap, .ash-data-heatmap {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ash-data-heatmap {
+  background: var(--asharyu-color-semantic-background);
+  color: var(--asharyu-color-semantic-text);
+  font-family: var(--asharyu-font-family-sans);
+  font-size: var(--asharyu-font-semantic-body1);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.ash-data-heatmap .heatmap-scale {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--asharyu-spacing-fine);
+  font-size: var(--asharyu-font-semantic-body2);
+  margin-bottom: var(--asharyu-spacing-base);
+}
+
+.ash-data-heatmap .heatmap-scale span {
+  padding: var(--asharyu-spacing-compact) var(--asharyu-spacing-fine);
+}
+
+.ash-data-heatmap .heatmap-scroll { overflow-x: auto; }
+.ash-data-heatmap .heatmap-scroll:focus-visible {
+  outline: var(--asharyu-stroke-weight-fine) solid currentColor;
+  outline-offset: calc(-1 * var(--asharyu-stroke-weight-fine));
+}
+
+.ash-data-heatmap table {
+  width: 100%;
+  border-collapse: collapse;
+  color: inherit;
+}
+
+.ash-data-heatmap .heatmap-caption {
+  color: inherit;
+  font-family: var(--asharyu-font-family-serif);
+  font-size: var(--asharyu-font-semantic-h5);
+  font-weight: 700;
+  padding-block: var(--asharyu-spacing-fine);
+}
+
+/* A wrapped visible title sits outside the horizontal scroller; the native
+   caption still supplies the table's accessible name. */
+.ash-data-heatmap caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  color: inherit;
+}
+.ash-data-heatmap :is(thead, tbody, tr, th, td) { color: inherit; }
+.ash-data-heatmap :is(th, td) {
+  min-width: 7ch;
+  max-width: 24ch;
+  padding: var(--asharyu-spacing-moderate);
+  border: var(--asharyu-stroke-weight-sharp) solid var(--asharyu-color-semantic-stroke);
+  text-align: center;
+}
+.ash-data-heatmap th:first-child { text-align: start; }
+.ash-data-heatmap td[data-level] { white-space: nowrap; }
+
+/* Keep the field subtle under text. The edge shows the full intensity scale. */
+.ash-data-heatmap [data-level="1"] { --ink: 4%; --edge: 12%; }
+.ash-data-heatmap [data-level="2"] { --ink: 11%; --edge: 34%; }
+.ash-data-heatmap [data-level="3"] { --ink: 18%; --edge: 56%; }
+.ash-data-heatmap [data-level="4"] { --ink: 25%; --edge: 78%; }
+.ash-data-heatmap [data-level="5"] { --ink: 32%; --edge: 100%; }
+.ash-data-heatmap [data-level] {
+  background-color: color-mix(in srgb, currentColor var(--ink), var(--asharyu-color-semantic-background));
+  background-image: linear-gradient(to top, color-mix(in srgb, currentColor var(--edge), transparent)
+    var(--asharyu-spacing-compact), transparent var(--asharyu-spacing-compact));
+}

@@ -1,6 +1,6 @@
 {
   "name": "asharyu-design-web",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Asharyu framework-independent DOM and custom elements, inspired by Korean ink-wash aesthetics",
   "homepage": "https://docs.ryuislabs.com/",
   "license": "Apache-2.0",
@@ -32,7 +32,8 @@
     "build-storybook": "storybook build",
     "type-check": "tsc --noEmit",
     "build": "vite build && tsc --emitDeclarationOnly --outDir dist --rootDir lib && node ../../scripts/finalize-package.mjs web",
-    "test:browser": "node --test __tests__/browser-smoke.test.mjs"
+    "test:browser": "node --test --test-concurrency=1 __tests__/browser-smoke.test.mjs __tests__/data-table.browser.test.mjs __tests__/tree-view.browser.test.mjs __tests__/notification-list.browser.test.mjs __tests__/multi-select.browser.test.mjs __tests__/data-chart.browser.test.mjs __tests__/data-heatmap.browser.test.mjs",
+    "test:primitives": "node --experimental-strip-types --test __tests__/command-palette.test.mjs __tests__/data-table.test.mjs __tests__/tree-view.test.mjs __tests__/notification-list.test.mjs __tests__/multi-select.test.mjs __tests__/data-chart.test.mjs __tests__/data-heatmap.test.mjs"
   },
   "bugs": {
     "url": "https://github.com/yoonjonglyu/asharyu-design-public/issues"

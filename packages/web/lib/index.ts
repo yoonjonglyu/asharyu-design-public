@@ -30,6 +30,11 @@ export { type ProgressProps, ProgressSpec, AshProgress, default as Progress } fr
 export { type LoadingProps, type LoadingType, type LoadingSpeed, LoadingSpec, AshLoading, default as Loading } from './components/loading/Loading';
 
 // Form & Inputs
+export {
+  AshCommandPalette, CommandPaletteSpec, default as CommandPalette,
+  type CommandPaletteElement, type CommandPaletteProps, type CommandPaletteState,
+  type CommandOption, type CommandFilter,
+} from './components/command-palette/CommandPalette';
 export { type FieldProps, FieldSpec, AshField, default as Field } from './components/field/Field';
 export { type InputProps, type InputState, InputSpec, AshInput, default as Input } from './components/input/Input';
 export { type TextareaProps, type TextareaState, TextareaSpec, AshTextarea, default as Textarea } from './components/textarea/Textarea';
@@ -46,3 +51,26 @@ export { type PopoverProps, type PopoverState, PopoverSpec, AshPopover, default 
 export { type TooltipProps, type TooltipState, TooltipSpec, AshTooltip, default as Tooltip } from './components/tooltip/Tooltip';
 export { type NavigationProps, NavigationSpec, AshNavigation, default as Navigation } from './components/navigation/Navigation';
 export { type NavigationItemProps, NavigationItemSpec, AshNavigationItem, default as NavigationItem } from './components/navigation/NavigationItem';
+
+export {
+  AshDataTable, DataTableSpec, DataTable, type DataTableElement, type DataTableProps,
+  type DataTableCell, type DataTableColumn, type DataTableRow, type DataTableSort,
+} from './components/data-table/DataTable';
+export {
+  AshDataChart, DataChartSpec, DataChart, type DataChartElement, type DataChartProps, type DataChartPoint,
+} from './components/data-chart/DataChart';
+export {
+  AshDataHeatmap, DataHeatmapSpec, DataHeatmap, type DataHeatmapElement, type DataHeatmapProps,
+  type DataHeatmapLabel, type DataHeatmapValues,
+} from './components/data-heatmap/DataHeatmap';
+export {
+  AshTreeView, TreeViewSpec, TreeView, type TreeViewElement, type TreeViewProps, type TreeViewNode,
+} from './components/tree-view/TreeView';
+export {
+  AshNotificationList, NotificationListSpec, NotificationList, type NotificationListElement,
+  type NotificationListProps, type NotificationItem, type NotificationFilter, type NotificationEvents, type NotificationLabels,
+} from './components/notification-list/NotificationList';
+export {
+  AshMultiSelect, MultiSelectSpec, MultiSelect, type MultiSelectElement,
+  type MultiSelectProps, type MultiSelectOption, type MultiSelectFilter, type MultiSelectEvents, type MultiSelectLabels,
+} from './components/multi-select/MultiSelect';

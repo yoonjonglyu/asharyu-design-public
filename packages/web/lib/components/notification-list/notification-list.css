@@ -1,0 +1,68 @@
+ash-notification-list {
+  display: block;
+  min-inline-size: 0;
+}
+
+.ash-notification-list {
+  background: var(--asharyu-color-semantic-background);
+  color: var(--asharyu-color-semantic-text);
+  font-family: var(--asharyu-font-family-sans);
+  font-size: var(--asharyu-font-semantic-body1);
+  line-height: var(--asharyu-font-line-height-relaxed);
+  overflow-wrap: anywhere;
+  padding: var(--asharyu-spacing-base);
+  border: var(--asharyu-stroke-weight-sharp) solid var(--asharyu-color-semantic-stroke);
+  border-radius: var(--asharyu-radius-gentle);
+}
+
+.ash-notification-list ul, .ash-notification-list p {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.ash-notification-list li, .ash-notification-list > p {
+  margin-block-start: var(--asharyu-spacing-base);
+  padding-block-start: var(--asharyu-spacing-base);
+  border-block-start: var(--asharyu-stroke-weight-sharp) solid var(--asharyu-color-semantic-stroke);
+}
+
+.ash-notification-list li > div:first-child {
+  font-size: var(--asharyu-font-semantic-body2);
+  margin-block-end: var(--asharyu-spacing-compact);
+}
+
+.ash-notification-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--asharyu-spacing-compact);
+}
+
+.ash-notification-controls strong { margin-inline-end: auto; }
+.ash-notification-list li .ash-notification-controls { margin-block-start: var(--asharyu-spacing-compact); }
+
+.ash-notification-controls button {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-inline-size: 0;
+  min-block-size: 2.75rem;
+  padding: var(--asharyu-spacing-compact);
+  border: var(--asharyu-stroke-weight-sharp) solid currentColor;
+  border-radius: var(--asharyu-radius-gentle);
+}
+
+.ash-notification-controls button[aria-pressed="true"] {
+  color: var(--asharyu-color-semantic-background);
+  background: var(--asharyu-color-semantic-text);
+}
+
+.ash-notification-controls button:hover { text-decoration: underline; }
+.ash-notification-controls button:focus-visible {
+  outline: var(--asharyu-stroke-weight-bold) solid var(--asharyu-color-semantic-text);
+  outline-offset: var(--asharyu-stroke-weight-bold);
+}

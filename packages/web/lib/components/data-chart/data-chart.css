@@ -1,0 +1,119 @@
+ash-data-chart {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ash-data-chart {
+  --chart-rule: var(--asharyu-stroke-weight-sharp) solid var(--asharyu-color-semantic-stroke);
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-family: var(--asharyu-font-family-sans);
+  font-size: var(--asharyu-font-semantic-body1);
+  font-variant-numeric: tabular-nums;
+  background: var(--asharyu-color-semantic-background);
+  color: var(--asharyu-color-semantic-text);
+}
+
+.ash-data-chart figcaption {
+  font-family: var(--asharyu-font-family-serif);
+  font-weight: 700;
+  font-size: var(--asharyu-font-semantic-h5);
+}
+
+.ash-data-chart .chart-heading,
+.ash-data-chart .chart-row {
+  margin-block-start: var(--asharyu-spacing-base);
+}
+
+.ash-data-chart .chart-axis {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: var(--asharyu-spacing-fine);
+  text-align: center;
+  font-size: var(--asharyu-font-semantic-body2);
+  padding-block: var(--asharyu-spacing-fine);
+  border-bottom: var(--chart-rule);
+}
+
+.ash-data-chart .chart-axis span:first-child { text-align: left; }
+.ash-data-chart .chart-axis span:last-child:not(:only-child) { text-align: right; }
+
+.ash-data-chart .chart-label {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--asharyu-spacing-fine);
+  flex-wrap: wrap;
+}
+
+.ash-data-chart .chart-track {
+  position: relative;
+  margin-top: var(--asharyu-spacing-fine);
+  height: var(--asharyu-spacing-moderate);
+  background: color-mix(in srgb, currentColor 7%, transparent);
+}
+
+.ash-data-chart .chart-bar,
+.ash-data-chart .chart-mid,
+.ash-data-chart .chart-zero {
+  position: absolute;
+  inset-block: 0;
+  background: currentColor;
+}
+
+.ash-data-chart .chart-bar {
+  background: color-mix(in srgb, var(--asharyu-color-semantic-action-primary) 55%, currentColor);
+}
+
+.ash-data-chart .chart-bar.negative {
+  background: color-mix(in srgb, var(--asharyu-color-semantic-danger-primary) 55%, currentColor);
+}
+
+.ash-data-chart .chart-mid {
+  left: 50%;
+  width: var(--asharyu-stroke-weight-sharp);
+  background: var(--asharyu-color-semantic-stroke);
+}
+
+.ash-data-chart .chart-zero {
+  inset-block: calc(-1 * var(--asharyu-spacing-compact));
+  width: var(--asharyu-stroke-weight-fine);
+  transform: translateX(-50%);
+}
+
+.ash-data-chart table {
+  color: inherit;
+  table-layout: fixed;
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: var(--asharyu-spacing-void);
+  font-size: var(--asharyu-font-semantic-body2);
+}
+
+.ash-data-chart caption {
+  color: inherit;
+  text-align: start;
+  font-weight: 600;
+  padding-bottom: var(--asharyu-spacing-fine);
+}
+
+.ash-data-chart :is(th, td) {
+  color: inherit;
+  padding-block: var(--asharyu-spacing-fine);
+  text-align: start;
+  border-block: var(--chart-rule);
+}
+
+.ash-data-chart th[scope="row"] { font-weight: 400; }
+.ash-data-chart tr > :last-child {
+  padding-inline-start: var(--asharyu-spacing-fine);
+  text-align: end;
+}
+
+@media (forced-colors: active) {
+  .ash-data-chart :is(.chart-bar, .chart-zero) {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+}

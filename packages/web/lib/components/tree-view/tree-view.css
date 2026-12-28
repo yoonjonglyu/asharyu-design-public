@@ -1,0 +1,60 @@
+ash-tree-view {
+  display: block;
+  min-width: 0;
+}
+
+.ash-tree-view {
+  color: var(--asharyu-color-semantic-text);
+  background: var(--asharyu-color-semantic-background);
+  font-family: var(--asharyu-font-family-sans);
+  font-size: var(--asharyu-font-semantic-body1);
+  overflow-wrap: anywhere;
+  overflow-x: auto;
+}
+
+.ash-tree-view [role="group"] {
+  margin-inline-start: var(--asharyu-spacing-base);
+  border-inline-start: var(--asharyu-stroke-weight-sharp) solid var(--asharyu-color-semantic-stroke);
+}
+
+.ash-tree-view [role="treeitem"] { outline: none; }
+
+.ash-tree-row {
+  display: flex;
+  align-items: center;
+  min-inline-size: 8ch;
+  min-block-size: 2.5rem;
+  padding-inline: var(--asharyu-spacing-compact);
+  gap: var(--asharyu-spacing-compact);
+  border-radius: var(--asharyu-radius-gentle);
+  cursor: pointer;
+  color: var(--asharyu-color-semantic-text);
+}
+
+.ash-tree-row > span {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--asharyu-spacing-void);
+  min-height: 2rem;
+}
+
+.ash-tree-view [aria-selected="true"] > .ash-tree-row {
+  background: var(--asharyu-color-semantic-action-subtle);
+  font-weight: var(--asharyu-font-weight-semibold);
+  text-decoration: underline;
+}
+
+.ash-tree-view [aria-disabled="true"] > .ash-tree-row {
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+.ash-tree-view [aria-disabled="false"] > .ash-tree-row:hover {
+  background: var(--asharyu-color-semantic-action-subtle);
+}
+
+.ash-tree-view [role="treeitem"]:focus > .ash-tree-row {
+  outline: var(--asharyu-stroke-weight-bold) solid currentColor;
+  outline-offset: calc(-1 * var(--asharyu-stroke-weight-bold));
+}

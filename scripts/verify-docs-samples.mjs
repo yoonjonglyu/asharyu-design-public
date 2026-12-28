@@ -36,7 +36,9 @@ for (const pkg of manifests) {
   const installed = JSON.parse(readFileSync(path.join(work, 'node_modules', pkg.name, 'package.json'), 'utf8'));
   assert.equal(installed.version, pkg.version);
 }
-installFreeBlocks(work, packages);
+// The frozen registry items retain their original dependency contract. Their
+// source is exercised against the newly installed candidate packages above.
+installFreeBlocks(work, ['asharyu-design-token@2.1.3', 'asharyu-design-web@1.0.1', 'asharyu-design-react@1.0.1']);
 writeFileSync(path.join(work, 'css.d.ts'), "declare module '*.module.css' { const styles: Record<string, string>; export default styles; }");
 writeFileSync(path.join(work, 'blocks.tsx'), `
 import 'asharyu-design-token/index.css';

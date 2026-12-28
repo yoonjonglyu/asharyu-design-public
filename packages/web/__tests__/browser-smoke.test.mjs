@@ -4,6 +4,57 @@ import { chromium } from 'playwright';
 import { fileURLToPath } from 'node:url';
 
 const path = relative => fileURLToPath(new URL(relative, import.meta.url));
+test('command palette keeps input focus and dispatches only enabled commands', async () => {
+  const browser = await chromium.launch(process.env.ASHARYU_BROWSER_CHANNEL ? { channel: process.env.ASHARYU_BROWSER_CHANNEL } : {});
+  try {
+    const page = await browser.newPage();
+    await page.setContent('<main data-theme="dark"><ash-command-palette></ash-command-palette><button>Outside</button></main>');
+    await page.addStyleTag({ path: path('../../design-token/dist/index.css') });
+    await page.addStyleTag({ path: path('../dist/asharyu-design-web.css') });
+    await page.addScriptTag({ path: path('../dist/index.umd.js') });
+    await page.evaluate(() => {
+      const palette = document.querySelector('ash-command-palette');
+      palette.setProps({ options: [
+        { label: 'Open', value: 'one', group: 'Files' },
+        { label: 'Locked', value: 'locked', group: 'Files', disabled: true },
+        { label: 'Open', value: 'two', group: 'Tools', keywords: ['['] },
+      ] });
+      window.selections = [];
+      document.addEventListener('command-select', event => window.selections.push(event.detail));
+      palette.addEventListener('query-change', event => window.query = event.detail);
+    });
+    const field = page.getByRole('combobox', { name: 'Search commands' });
+    await field.focus();
+    assert.equal(await page.getByRole('group').count(), 2);
+    await page.getByRole('option', { name: 'Locked' }).click({ force: true });
+    await page.keyboard.press('ArrowDown');
+    assert.equal(await field.getAttribute('aria-activedescendant'),
+      await page.getByRole('group', { name: 'Tools' }).getByRole('option').getAttribute('id'));
+    await field.dispatchEvent('keydown', { key: 'Enter', isComposing: true });
+    assert.deepEqual(await page.evaluate(() => window.selections), []);
+    await page.keyboard.press('Enter');
+    assert.deepEqual(await page.evaluate(() => window.selections), ['two']);
+    await page.keyboard.type('missing');
+    assert.equal(await page.getByRole('status').textContent(), 'No matching commands');
+    await page.keyboard.press('Enter');
+    await field.fill('[');
+    assert.equal(await page.evaluate(() => window.query), '[');
+    await page.keyboard.press('Escape');
+    assert.equal(await field.getAttribute('aria-expanded'), 'false');
+    assert.equal(await field.evaluate(el => document.activeElement === el), true);
+    await page.keyboard.press('ArrowUp');
+    await page.getByRole('option').click();
+    await page.getByRole('button').focus();
+    await page.keyboard.press('ArrowDown');
+    assert.equal(await field.getAttribute('aria-expanded'), 'false');
+    await page.locator('ash-command-palette').evaluate(el => el.setProps({ disabled: true }));
+    assert.equal(await field.isDisabled(), true);
+    assert.deepEqual(await page.evaluate(() => window.selections), ['two', 'two']);
+  } finally {
+    await browser.close();
+  }
+});
+
 test('published Web build: forms, composition, attributes and modal keyboard behavior', async () => {
   const browser = await chromium.launch(process.env.ASHARYU_BROWSER_CHANNEL ? { channel: process.env.ASHARYU_BROWSER_CHANNEL } : {});
   try {

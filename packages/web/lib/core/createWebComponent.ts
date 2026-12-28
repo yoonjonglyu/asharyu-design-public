@@ -113,6 +113,8 @@ export function createWebComponent<P extends Record<string, any>, S extends Reco
         ...this._props,
         children: this._props.children ?? this._capturedChildren,
       }, this._state, ctx);
+      // A spec can patch its sole light DOM root in place. Reinsertion would blur live inputs.
+      if (this._root === this && content instanceof Node && this.firstChild === content && this.lastChild === content) return;
       // Never retain a stale dialog or view when the render result is empty.
       if (content instanceof Node) this._root.replaceChildren(content);
       else if (typeof content === 'string') this._root.replaceChildren(document.createTextNode(content));

@@ -145,7 +145,7 @@ export const AccordionDemo = () => {
   return <Accordion items={items} multiple={false} />;
 };`;
 
-const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.0.1 -->
+const webComponentCodeSnippet = `<!-- Vite HTML entry: npm install asharyu-design-web@1.1.0 -->
 <ash-accordion id="topics" multiple="false"></ash-accordion>
 
 <script type="module">

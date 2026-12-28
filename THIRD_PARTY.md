@@ -18,3 +18,7 @@ The three standalone SVGs in the docs public directory were drawn for this candi
 | Build tools | The lockfile identifies versions, including TypeScript, Vite, webpack and Babel. Installed dependencies, generated docs, Storybook output and source maps are outside this source snapshot. |
 
 The table covers principal dependencies. It is not a complete distribution notice for a hosted site or Storybook. Before hosting, inventory the exact generated chunks, fonts, assets and transitive components, retain applicable license and NOTICE files and check requests and source maps. Separately confirm contributor permissions, project name and branding authority, intended repository and registry access. Hold distribution for any unverified third-party material.
+
+## Free catalog screenshots (1.1.0 documentation)
+
+The two images in `packages/docs/public/blocks/images/` are self-rendered screenshots of the existing Apache-2.0 Still Hero and Clear Pricing free blocks. Still Hero uses the existing original SVG artwork; Clear Pricing has no sample price amounts in the catalog image. No external photographs, assets or third-party source were imported. Existing dependency and artwork notices remain applicable.
