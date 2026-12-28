@@ -181,7 +181,7 @@ for (const name of ['asharyu-design-web', 'asharyu-design-react']) {
   assert.deepEqual(Object.keys(named).sort(), Object.keys(req(name)).sort());
   for (const component of ['CommandPalette', 'DataTable', 'TreeView', 'NotificationList', 'MultiSelect', 'DataChart', 'DataHeatmap']) {
     const valid = value => typeof value === 'function' ||
-      [Symbol.for('react.forward_ref'), Symbol.for('react.memo')].includes(value?.$typeof);
+      [Symbol.for('react.forward_ref'), Symbol.for('react.memo')].includes(value?.['$$typeof']);
     assert.ok(valid(named[component]), name + ' missing ' + component);
     assert.ok(valid(req(name)[component]), name + ' CJS missing ' + component);
   }
