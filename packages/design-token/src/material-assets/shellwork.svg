@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320">
+  <defs>
+    <linearGradient id="shell" x2=".8" y2="1">
+      <stop stop-color="#92d9cd"/><stop offset=".27" stop-color="#f6f8f6"/>
+      <stop offset=".43" stop-color="#c6bada"/><stop offset=".71" stop-color="#76bcb9"/>
+      <stop offset="1" stop-color="#edd9ef"/>
+    </linearGradient>
+    <path id="petal" d="M0-8Q-28-34 0-65Q28-34 0-8M0-17Q8-36 0-54Q-8-36 0-17" fill-rule="evenodd"/>
+    <g id="pair"><use href="#petal"/><use href="#petal" transform="rotate(180)"/></g>
+    <g id="bloom" fill="url(#shell)">
+      <use href="#pair"/><use href="#pair" transform="rotate(45)"/>
+      <use href="#pair" transform="rotate(90)"/><use href="#pair" transform="rotate(135)"/>
+      <circle r="5"/>
+    </g>
+    <pattern id="joinery" width="80" height="80" patternUnits="userSpaceOnUse">
+      <path d="M0 0L80 80M80 0L0 80M40 18L62 40 40 62 18 40Z" fill="none" stroke="#92d9cd" stroke-width="1.4"/>
+    </pattern>
+  </defs>
+  <path d="M0 0H220L0 220ZM480 320H260L480 100Z" fill="url(#joinery)" opacity=".56"/>
+  <path d="M0 230L230 0M250 320L480 90M0 240L240 0M240 320L480 80" stroke="url(#shell)" fill="none" stroke-width="2"/>
+  <use href="#bloom" transform="translate(240 160) scale(1.55)"/>
+  <use href="#bloom" transform="translate(108 250) scale(.58)"/>
+  <use href="#bloom" transform="translate(372 70) scale(.58)"/>
+</svg>

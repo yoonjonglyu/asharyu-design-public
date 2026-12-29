@@ -2,6 +2,7 @@ import React from 'react';
 
 import 'asharyu-design-token/index.css';
 import 'asharyu-design-web/styles.css';
+import 'asharyu-design-token/themes.css';
 import './appearance/themes.css';
 import './features/aiCommand/showcase.css';
 

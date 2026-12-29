@@ -6,3 +6,5 @@ Install token, web and react packages as listed in items. Import token and React
 - clear-pricing: Two plans, adjustable billing cadence and a transparent comparison of features. (clear-pricing.json)
 
 Pro source is not included.
+
+Optional material themes: download https://docs.ryuislabs.com/themes/materials.css, load it after the base design-token and Web or React styles, then set data-appearance (hanji, celadon, najeon, moonlit-ink, dancheong, maehwa, lotus) and data-theme (light or dark) on the same containing element. The four signature visual profiles reproduce the shared material layer; the other three are palettes at this stage. No paid sources are included.

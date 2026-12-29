@@ -1,0 +1,60 @@
+import assert from 'node:assert/strict';
+import {mkdtempSync,mkdirSync,symlinkSync,realpathSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join,basename} from 'node:path';
+import {createRequire} from 'node:module';
+import {fileURLToPath} from 'node:url';
+import {installFreeBlocks} from './free-blocks.mjs';
+const root=fileURLToPath(new URL('../',import.meta.url));
+const work=mkdtempSync(join(tmpdir(),'asharyu-material-consumer-'));
+const modules=join(work,'node_modules');mkdirSync(modules);
+const link=(name,path)=>symlinkSync(realpathSync(path),join(modules,name),'junction');
+for(const [name,p] of [['asharyu-design-token','design-token'],['asharyu-design-react','react-components'],['asharyu-design-web','web']])link(name,join(root,'packages',p));
+for(const name of ['react','react-dom'])link(name,join(root,'packages/docs/node_modules',name));
+installFreeBlocks(work,['asharyu-design-token@2.1.3','asharyu-design-web@1.0.1','asharyu-design-react@1.0.1']);
+const {build}=createRequire(new URL('../packages/design-token/package.json',import.meta.url))('esbuild');
+const {chromium}=createRequire(new URL('../packages/web/package.json',import.meta.url))('playwright');
+const result=await build({stdin:{contents:"import 'asharyu-design-token/index.css'; import 'asharyu-design-react/styles.css'; import 'asharyu-design-web'; import 'asharyu-design-token/themes.css'; import {createRoot} from 'react-dom/client'; import {StillHero} from './StillHero'; import {ClearPricing} from './ClearPricing'; createRoot(document.getElementById('root')).render(<><StillHero/><ClearPricing/></>);",loader:'tsx',resolveDir:work,sourcefile:'entry.tsx'},jsx:'automatic',bundle:true,write:false,format:'esm',outfile:join(work,'sample.js'),logLevel:'silent'});
+const assets=new Map(result.outputFiles.map(f=>['/'+basename(f.path),Buffer.from(f.contents)]));
+assert.ok(assets.has('/sample.css'));
+assets.set('/',Buffer.from('<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="/sample.css"></head><body><main data-appearance="hanji" data-theme="light" id="scope"><ash-button>Web button</ash-button><div id="root"></div></main><script type="module" src="/sample.js"></script></body></html>'));
+const browser=await chromium.launch({channel:process.env.ASHARYU_BROWSER_CHANNEL||'msedge',headless:true});
+try{
+  const page=await browser.newPage({viewport:{width:1100,height:800},reducedMotion:'reduce'});
+  const errors=[],missing=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.route('**/*',async route=>{const u=new URL(route.request().url());if(u.origin!=='http://material-consumer.test')return route.abort();const b=assets.get(u.pathname);if(!b){missing.push(u.pathname);return route.abort();}return route.fulfill({body:b,contentType:u.pathname.endsWith('.js')?'text/javascript':u.pathname.endsWith('.css')?'text/css':'text/html'});});
+  await page.goto('http://material-consumer.test/');
+  await page.locator('#root section').first().waitFor();
+  assert.equal(await page.evaluate(()=>!!customElements.get('ash-button')),true);
+  const brands=['hanji','celadon','najeon','moonlit-ink','dancheong','maehwa','lotus'];
+  const profiles=[];
+  for(const mode of ['light','dark']){
+    for(const brand of brands){
+      await page.locator('#scope').evaluate((el,v)=>{el.dataset.appearance=v.brand;el.dataset.theme=v.mode;},{brand,mode});
+      await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+      const data=await page.locator('#root').evaluate(async el=>{
+        const art=el.querySelector('section div:has(>svg)'),svg=art.querySelector('svg');
+        const btn=el.querySelector('.ash-btn'),web=el.parentElement.querySelector('ash-button .ash-btn');
+        const card=el.querySelector('article');
+        const bg=getComputedStyle(art).backgroundImage;
+        const urls=[...bg.matchAll(/url\("([^"]+)"\)/g)].map(m=>m[1]);
+        const decoded=await Promise.all(urls.map(src=>{const im=new Image();im.src=src;return im.decode().then(()=>true,()=>false);}));
+        return {scope:el.parentElement.dataset.appearance,scopeVar:getComputedStyle(el.parentElement).getPropertyValue('--asharyu-material-hero-svg'),var:getComputedStyle(art).getPropertyValue('--asharyu-material-hero-svg'),artClass:art.className,svg:getComputedStyle(svg).visibility,artRadius:getComputedStyle(art).borderRadius,radius:getComputedStyle(btn).borderRadius,card:getComputedStyle(card).borderRadius,webRadius:web?getComputedStyle(web).borderRadius:null,decoded};
+      });
+      const usesArt=['celadon','najeon','moonlit-ink'].includes(brand);
+      assert.equal(data.svg,usesArt?'hidden':'visible',brand+' art visibility');
+      assert.equal(data.decoded.length,usesArt?1:0);
+      assert.ok(data.decoded.every(Boolean),brand+' artwork');
+      assert.equal(data.webRadius,data.radius,brand+' React/Web radius parity');
+      profiles.push({brand,mode,...data});
+    }
+  }
+  const rows=profiles.filter(x=>x.mode==='light');
+  assert.equal(rows.find(x=>x.brand==='hanji').radius,'4px');
+  assert.equal(rows.find(x=>x.brand==='celadon').radius,'12px');
+  assert.equal(rows.find(x=>x.brand==='najeon').radius,'0px');
+  await page.getByRole('button',{name:'Monthly',exact:true}).click();
+  await page.getByText('$12',{exact:true}).waitFor();
+  assert.deepEqual(errors,[]);assert.deepEqual(missing,[]);
+  console.log(JSON.stringify({consumer:'Isolated copy of registry sources + local package builds (no documentation CSS)',passed:profiles.length,blocks:2,webReactParity:true,artworkDecoded:true,profiles:rows.map(x=>({brand:x.brand,art:x.svg,radius:x.radius,card:x.card}))},null,2));
+}finally{await browser.close();}

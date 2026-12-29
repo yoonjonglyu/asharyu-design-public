@@ -25,6 +25,12 @@ files.forEach(file => {
   }
 });
 
+// Publish the self-contained, exact material stylesheet from the token build.
+const themeSource=path.resolve(__dirname, '../../design-token/dist/themes.css');
+fs.mkdirSync(path.join(distDir, 'themes'), { recursive: true });
+fs.copyFileSync(themeSource, path.join(distDir, 'themes', 'materials.css'));
+console.log('[copy-public] Shared material CSS published to dist/themes/materials.css');
+
 fs.copyFileSync(path.join(distDir, 'index.html'), path.join(distDir, 'blocks', 'index.html'));
 console.log('[copy-public] Integrated /blocks/ entry generated.');
 fs.mkdirSync(path.join(distDir, 'ai-command'), { recursive: true });

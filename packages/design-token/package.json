@@ -31,7 +31,8 @@
     "./skill": "./asharyu-design-system.skill",
     "./skills/*": "./skills/*",
     "./references/*": "./references/*",
-    "./rules/*": "./rules/*"
+    "./rules/*": "./rules/*",
+    "./themes.css": "./dist/themes.css"
   },
   "directories": {
     "dist": "dist"
@@ -55,7 +56,7 @@
   },
   "scripts": {
     "build": "tsc && esbuild src/index.ts --bundle --format=esm --outdir=dist",
-    "postbuild": "node makeTokenManifest.js && node makeCSS.js && node makeFigmaTokens.js && node syncSkill.js",
+    "postbuild": "node makeTokenManifest.js && node makeCSS.js && node makeFigmaTokens.js && node syncSkill.js && node makeMaterialThemes.js",
     "prepack": "node syncSkill.js",
     "test": "node --test __tests__/*.test.mjs"
   },
