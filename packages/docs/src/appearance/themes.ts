@@ -1,6 +1,16 @@
 import type { SupportedLang } from '../i18n/translations';
 export const themes = [
   {
+    id: 'base',
+    name: { en: 'Original', ko: '기본', ja: '標準', 'zh-TW': '原始' },
+    description: {
+      en: 'Original component design · no material layer',
+      ko: '원본 컴포넌트 · 소재 효과 없음',
+      ja: '元のコンポーネント・素材効果なし',
+      'zh-TW': '原始元件 · 無材質效果'
+    }
+  },
+  {
     "id": "hanji",
     "name": {
       "en": "Hanji",
@@ -110,22 +120,22 @@ export type BrandTheme = typeof themes[number]['id'];
 export const themeCopy: Record<SupportedLang,{title:string;summary:string;choose:string}> = {
   "en": {
     "title": "Material themes",
-    "summary": "Four signature AI Command atmospheres, plus three seasonal studies. Every theme works in light and dark.",
+    "summary": "Original components plus seven optional material themes. Every appearance works in light and dark.",
     "choose": "Material theme"
   },
   "ko": {
     "title": "소재 테마",
-    "summary": "AI Command의 네 가지 대표 분위기와 세 가지 새로운 전통 소재. 모든 테마는 밝은 모드와 어두운 모드를 지원합니다.",
+    "summary": "기본 디자인과 일곱 가지 선택형 소재 테마. 모든 외형은 밝은 모드와 어두운 모드를 지원합니다.",
     "choose": "소재 테마"
   },
   "ja": {
     "title": "素材テーマ",
-    "summary": "AI Command の4つの代表テーマと3つの伝統素材。全てライト・ダーク対応。",
+    "summary": "元のデザインと7つの選択式素材テーマ。全てライト・ダーク対応。",
     "choose": "素材テーマ"
   },
   "zh-TW": {
     "title": "材質主題",
-    "summary": "AI Command 的四種代表風格，另加三種傳統素材。全數支援明暗模式。",
+    "summary": "原始設計與七種選用材質主題，全數支援明暗模式。",
     "choose": "材質主題"
   }
 };

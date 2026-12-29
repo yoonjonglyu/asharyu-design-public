@@ -1,6 +1,6 @@
 # Material themes (local integration preview)
 
-This first integration reuses the existing private gallery's four signature material profiles (Hanji, Celadon, Najeon, Moonlit Ink), including the three original decorative SVGs below. Only these decorative free-block assets are copied; no paid block or commercial source is included. Dancheong, Plum Blossom and Lotus retain their public palettes for a subsequent full visual pass.
+Seven material profiles share one optional CSS layer across Web, React, the documentation shell and two installable blocks. Select a material independently of light or dark mode. These changes are local and await release approval.
 
 ## Consumer contract
 
@@ -12,7 +12,38 @@ import 'asharyu-design-react/styles.css';
 import 'asharyu-design-token/themes.css';
 ```
 
-Set `data-appearance="celadon"` (or one of the other six IDs) and `data-theme="light"|"dark"` on the material scope. The existing base token contract is unchanged. The new entry is not deployed or published yet; use the local workspace build for review. The two free registry modules retain their old three-file install contract and fall back without the material layer. The colors, surface geometry and original scene materials are shared with the official documentation; paid gallery integration needs separate parity testing. No purchase or paid content has been enabled.
+The original design is the default: leave data-appearance absent and set only data-theme. The documentation picker offers Original / 기본 followed by seven optional materials. When explicitly opting into a material, set both attributes on the same scope. Use the document root when overlays render outside your application container.
+
+```html
+<html lang="en" data-appearance="celadon" data-theme="light">
+```
+
+| Appearance | Treatment |
+| --- | --- |
+| hanji | Fine paper lines and the original landscape |
+| celadon | Porcelain, arched art and soft panels |
+| najeon | Inlaid shell and square lacquer edges |
+| moonlit-ink | Moonlight over layered ridges |
+| dancheong | Repeating painted bands and crisp controls |
+| maehwa | Plum branches and alternating corners |
+| lotus | Petal canopy and rounded upper panel corners |
+
+StillHero and ClearPricing retain the three-file registry format and share an identical foundation module. Their optional CSS variables also work without documentation styles. Keep explicit rounded controls and semantic states when adding new material rules.
+
+### Installation with published packages
+
+The registry pins token 2.1.3 and Web/React 1.0.1. In an existing React app with CSS Modules, install those dependencies and copy the files for each free block from the matching registry JSON. Preserve the relative filenames and keep one shared foundation.module.css. For the local preview copy packages/docs/dist/themes/materials.css into the app and replace the final import above with `import './materials.css';`. Use one theme stylesheet. The current online copy may differ from the local build. For repeatable installs keep the registry JSON and CSS from the same build together. The optional themes.css package entry was tested using local tarballs and is not assumed available in the published token package.
+
+### Verification
+
+Run after building the token, Web, React and docs packages. On Windows the material scripts default to Edge. Set ASHARYU_BROWSER_CHANNEL=msedge for verify-free-gallery.mjs.
+
+- `node scripts/verify-material-components.mjs` compares selected computed styles on 36 components across both adapters, seven appearances, two modes and 1280/390 widths. The 2,016 renders include a primary badge and default button contrast check (minimum 6.03:1). Additional checks cover rounded CSS overrides, checkbox Space, focus and reduced motion. The fixture confines modal overlays to their cells.
+- `node scripts/verify-material-docs.mjs` captures six representative views across four languages, checks width and exercises the live modal using Enter and Escape.
+- `node scripts/verify-material-themes.mjs` checks 56 block renders and artwork decoding. `node scripts/verify-free-gallery.mjs` checks 112 gallery combinations and 16 teaser combinations with purchase and paid download controls absent.
+- `node scripts/verify-material-consumer.mjs` bundles the free registry sources against local packages. For an installed build run `node scripts/verify-package-consumer.mjs --offline` with cached dependencies, set ASHARYU_PACKED_CONSUMER to the reported installation directory and rerun the material consumer. It compares packed themes.css against the docs download byte for byte.
+- To check published pins, set that variable to a clean directory containing node_modules with React, React DOM and the three pinned registry packages. Run `node scripts/verify-material-consumer.mjs --standalone`. Both installed paths passed 14 material/mode combinations on React 19. These checks do not cover every prop or paid block.
+
 
 ## SVG provenance
 
@@ -24,4 +55,4 @@ Copied byte-for-byte from the original private gallery decorative assets used by
 
 - najeon-inlay.svg: converted from the original NajeonInlay SVG in the gallery's Appearance.tsx; identical geometry, fixed original motif palette, no third-party artwork. Used in the documentation exhibition header.
 
-Public docs distribution: /themes/materials.css is copied byte-for-byte from the generated token theme stylesheet. It is a standalone download for consumers of the existing npm releases; the new npm export will be published separately after full theme parity verification. The installation registry remains two free blocks, with no Pro source or checkout.
+The public docs build copies the generated stylesheet to /themes/materials.css. Dancheong, Maehwa and Lotus use new decorative vectors from packages/design-token/src/material-assets. The private gallery remains separate and its paid previews have not been verified.

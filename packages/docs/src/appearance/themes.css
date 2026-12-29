@@ -1,7 +1,64 @@
+/* Base mode is the unmodified token/component design. Only supply visual aliases
+   for the docs controls and artwork, never override semantic or material tokens. */
+:root:not([data-appearance]), [data-theme-swatch="base"] {
+ --brand-paper:var(--asharyu-color-semantic-background);
+ --brand-raised:var(--asharyu-color-semantic-scale-subtle);
+ --brand-washed:var(--asharyu-color-semantic-scale-deep);
+ --brand-ink:var(--asharyu-color-semantic-text);
+ --brand-accent:var(--asharyu-color-semantic-action-primary);
+ --brand-ornament:var(--asharyu-color-raw-earth-3);
+ --brand-motif:none;
+}
 /* Docs-specific theme picker and gallery chrome; shared styles come from the token package. */
-.material-select{display:flex;gap:8px;align-items:center;min-width:0;}
-.material-select select{font:inherit;color:var(--brand-ink);border:1px solid var(--asharyu-color-semantic-border-primary);border-radius:var(--asharyu-radius-gentle);background:var(--brand-raised);padding:8px;min-width:0;flex:1;width:100%;}
-.material-select .material-dot{width:24px;height:24px;border-radius:4px;background:var(--brand-motif),var(--brand-washed);border:1px solid var(--brand-accent);flex-shrink:0;}
+.material-select {
+  display:grid;gap:var(--asharyu-spacing-fine);width:100%;min-width:0;
+  font-family:var(--asharyu-font-family-sans);
+}
+.material-label {
+  color:var(--asharyu-color-semantic-info-primary);
+  font-size:var(--asharyu-font-semantic-caption);font-weight:600;
+  line-height:1.4;
+}
+.material-field {
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;
+  position:relative;min-height:44px;min-width:0;box-sizing:border-box;
+  border:var(--asharyu-stroke-weight-sharp) solid var(--asharyu-surface-card-border,var(--asharyu-color-semantic-border-primary));
+  border-radius:var(--asharyu-material-control-radius,var(--asharyu-radius-gentle));
+  background:var(--asharyu-surface-card,var(--asharyu-color-semantic-scale-subtle));
+}
+.material-select .material-dot {
+  width:26px;height:26px;margin-inline-start:9px;pointer-events:none;
+  border-radius:var(--asharyu-radius-delicate);
+  background:var(--brand-motif),var(--brand-washed);
+  border:var(--asharyu-stroke-weight-sharp) solid var(--brand-accent);
+  box-sizing:border-box;
+}
+.material-select select {
+  grid-column:2;appearance:none;-webkit-appearance:none;display:block;
+  font:600 var(--asharyu-font-semantic-body3)/1.4 var(--asharyu-font-family-sans);
+  color:var(--asharyu-color-semantic-text);
+  min-width:0;width:100%;height:44px;padding:0 30px 0 9px;
+  border:0;border-radius:inherit;background:transparent;cursor:pointer;
+  text-overflow:ellipsis;outline:none;
+}
+.material-select select option {
+  background:var(--asharyu-color-semantic-background);
+  color:var(--asharyu-color-semantic-text);
+}
+[data-theme="dark"] .material-select select {color-scheme:dark;}
+.material-chevron {
+  position:absolute;inset-inline-end:13px;top:50%;
+  width:8px;height:8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;
+  transform:translateY(-70%) rotate(45deg);pointer-events:none;
+  color:var(--asharyu-color-semantic-info-primary);
+}
+.material-field:hover,
+.material-field:focus-within {
+  border-color:var(--asharyu-color-semantic-action-primary);
+}
+.material-field:focus-within {
+  outline:2px solid var(--asharyu-color-semantic-action-primary);outline-offset:2px;
+}
 .material-options{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:8px!important;width:100%;}
 .material-options button{display:grid!important;grid-template-columns:38px minmax(0,1fr);text-align:left;height:auto;min-height:56px;gap:8px!important;}
 .material-options button[aria-pressed=true]{border:2px solid var(--brand-accent)!important;background:var(--brand-raised)!important;color:var(--brand-ink)!important;}
@@ -12,4 +69,53 @@
 .free-gallery-hero .gallery-ink-art{background:var(--brand-motif),var(--brand-washed);}
 .free-gallery-hero .gallery-ink-art:after{content:"";position:absolute;inset:0;pointer-events:none;background:var(--brand-motif);mix-blend-mode:soft-light;opacity:.66}
 .free-gallery-hero .gallery-ink-art span{z-index:1;}
-.gallery-canvas{--asharyu-color-raw-wood-0:color-mix(in srgb,var(--brand-paper) 82%,var(--brand-accent));--asharyu-color-raw-wood-1:color-mix(in srgb,var(--brand-paper) 50%,var(--brand-accent));--asharyu-color-raw-wood-2:var(--brand-accent);--asharyu-color-raw-wood-3:color-mix(in srgb,var(--brand-accent) 70%,var(--brand-ink));--asharyu-color-raw-wood-4:color-mix(in srgb,var(--brand-accent) 38%,var(--brand-ink));}
+[data-appearance] .gallery-canvas{--asharyu-color-raw-wood-0:color-mix(in srgb,var(--brand-paper) 82%,var(--brand-accent));--asharyu-color-raw-wood-1:color-mix(in srgb,var(--brand-paper) 50%,var(--brand-accent));--asharyu-color-raw-wood-2:var(--brand-accent);--asharyu-color-raw-wood-3:color-mix(in srgb,var(--brand-accent) 70%,var(--brand-ink));--asharyu-color-raw-wood-4:color-mix(in srgb,var(--brand-accent) 38%,var(--brand-ink));}
+
+/* Give the navigation its own material sample, outside live examples. */
+[data-appearance] #main-content > .product-nav {
+  position:relative;
+  gap:var(--asharyu-spacing-compact) var(--asharyu-spacing-base);
+  padding:var(--asharyu-spacing-base);
+  margin-block-end:var(--asharyu-spacing-spacious);
+  border:var(--asharyu-stroke-weight-sharp) solid var(--asharyu-material-panel-edge);
+  border-radius:var(--asharyu-material-panel-radius);
+  background:var(--asharyu-material-panel-background);
+}
+[data-appearance] .product-nav::after {
+  content:"";
+  flex:1 0 12%;
+  max-width:9rem;
+  margin-inline-start:auto;
+  height:3rem;
+  background:var(--asharyu-material-frontispiece) center / contain no-repeat,var(--asharyu-material-frontispiece-background);
+  border-radius:var(--asharyu-material-header-radius);
+  pointer-events:none;
+}
+[data-appearance="hanji"] .product-nav::after {
+  background:var(--asharyu-material-frieze);
+  height:var(--asharyu-spacing-base);
+}
+[data-appearance] .product-nav a:focus-visible {
+  outline:medium solid var(--asharyu-material-control-focus);
+  outline-offset:var(--asharyu-spacing-fine);
+}
+[data-appearance] #main-content h1:not([class*="ash-"]) {
+  font-family:var(--asharyu-material-heading-font);
+  text-wrap:balance;
+  overflow-wrap:anywhere;
+}
+[data-appearance] #main-content > footer::before {
+  content:"";
+  flex:0 0 100%;
+  height:min(var(--asharyu-material-frieze-size),var(--asharyu-spacing-compact));
+  background:var(--asharyu-material-frieze);
+}
+@media(max-width:74rem) {
+  [data-appearance] .product-nav::after {display:none;}
+}
+@media(max-width:42rem) {
+  [data-appearance] #main-content > .product-nav {padding:var(--asharyu-spacing-compact) var(--asharyu-spacing-base);margin-block-end:var(--asharyu-spacing-void);}
+  [data-appearance] .product-nav a {min-height:2.75rem;box-sizing:border-box;white-space:normal;}
+}
+
+:lang(ko) #main-content :is(h1,h2) {word-break:keep-all;overflow-wrap:anywhere;}

@@ -416,7 +416,7 @@ const Layout: React.FC = () => {
   const location = useLocation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
-  const [brand,setBrand] = useState<BrandTheme>('hanji');
+  const [brand,setBrand] = useState<BrandTheme>('base');
   const { lang, setLang, t } = useI18n();
   const g = galleryCopy[lang];
   const pro=proCopy[lang];
@@ -431,9 +431,10 @@ const Layout: React.FC = () => {
     setTheme(mode);
     document.documentElement.setAttribute('data-theme', mode);
     const savedBrand=localStorage.getItem('asharyu-material');
-    const nextBrand=isBrandTheme(savedBrand)?savedBrand:'hanji';
+    const nextBrand=isBrandTheme(savedBrand)?savedBrand:'base';
     setBrand(nextBrand);
-    document.documentElement.setAttribute('data-appearance',nextBrand);
+    if(nextBrand==='base') document.documentElement.removeAttribute('data-appearance');
+    else document.documentElement.setAttribute('data-appearance',nextBrand);
   }, []);
 
   // Dynamic SEO & Open Graph meta updater based on active route and language
@@ -644,7 +645,7 @@ const Layout: React.FC = () => {
     localStorage.setItem('asharyu-theme', nextTheme);
   };
 
-  const applyBrand=(next:BrandTheme)=>{setBrand(next);document.documentElement.setAttribute('data-appearance',next);try{localStorage.setItem('asharyu-material',next);}catch{}};
+  const applyBrand=(next:BrandTheme)=>{setBrand(next);if(next==='base')document.documentElement.removeAttribute('data-appearance');else document.documentElement.setAttribute('data-appearance',next);try{localStorage.setItem('asharyu-material',next);}catch{}};
   const closeMenu = () => setIsMenuOpen(false);
 
   return (
@@ -696,7 +697,16 @@ const Layout: React.FC = () => {
                 <span>{theme === 'light' ? g.light : g.dark}</span>
               </ThemeButton>
             </ControlsRow>
-            <label className="material-select"><span className="material-dot" aria-hidden="true"/><select aria-label={themeCopy[lang].choose} value={brand} onChange={e=>{if(isBrandTheme(e.target.value))applyBrand(e.target.value)}}>{themes.map(t=><option key={t.id} value={t.id}>{t.name[lang]}</option>)}</select></label>
+            <label className="material-select">
+              <span className="material-label">{themeCopy[lang].choose}</span>
+              <span className="material-field">
+                <span className="material-dot" data-theme-swatch={brand} aria-hidden="true"/>
+                <select aria-label={themeCopy[lang].choose} value={brand} onChange={e=>{if(isBrandTheme(e.target.value))applyBrand(e.target.value)}}>
+                  {themes.map(material=><option key={material.id} value={material.id}>{material.name[lang]}</option>)}
+                </select>
+                <span className="material-chevron" aria-hidden="true"/>
+              </span>
+            </label>
           </HeaderTop>
 
           <Nav id="main-sidebar-nav" isOpen={isMenuOpen} aria-label={t.nav.systemTitle}>

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {mkdtempSync,mkdirSync,symlinkSync,realpathSync} from 'node:fs';
+import {readFileSync,mkdtempSync,mkdirSync,symlinkSync,realpathSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join,basename} from 'node:path';
 import {createRequire} from 'node:module';
@@ -8,13 +8,26 @@ import {installFreeBlocks} from './free-blocks.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const work=mkdtempSync(join(tmpdir(),'asharyu-material-consumer-'));
 const modules=join(work,'node_modules');mkdirSync(modules);
+const standalone=process.argv.includes('--standalone');
+const packed=process.env.ASHARYU_PACKED_CONSUMER;
+if(standalone){
+  assert.ok(packed,'Set ASHARYU_PACKED_CONSUMER to the installed registry consumer');
+  for(const [name,version] of [['token','2.1.3'],['web','1.0.1'],['react','1.0.1']]){
+    assert.equal(JSON.parse(readFileSync(join(packed,'node_modules','asharyu-design-'+name,'package.json'),'utf8')).version,version);
+  }
+}
 const link=(name,path)=>symlinkSync(realpathSync(path),join(modules,name),'junction');
-for(const [name,p] of [['asharyu-design-token','design-token'],['asharyu-design-react','react-components'],['asharyu-design-web','web']])link(name,join(root,'packages',p));
-for(const name of ['react','react-dom'])link(name,join(root,'packages/docs/node_modules',name));
+for(const [name,p] of [['asharyu-design-token','design-token'],['asharyu-design-react','react-components'],['asharyu-design-web','web']])link(name,packed?join(packed,"node_modules",name):join(root,'packages',p));
+for(const name of ['react','react-dom'])link(name,packed?join(packed,'node_modules',name):join(root,'packages/docs/node_modules',name));
 installFreeBlocks(work,['asharyu-design-token@2.1.3','asharyu-design-web@1.0.1','asharyu-design-react@1.0.1']);
 const {build}=createRequire(new URL('../packages/design-token/package.json',import.meta.url))('esbuild');
 const {chromium}=createRequire(new URL('../packages/web/package.json',import.meta.url))('playwright');
-const result=await build({stdin:{contents:"import 'asharyu-design-token/index.css'; import 'asharyu-design-react/styles.css'; import 'asharyu-design-web'; import 'asharyu-design-token/themes.css'; import {createRoot} from 'react-dom/client'; import {StillHero} from './StillHero'; import {ClearPricing} from './ClearPricing'; createRoot(document.getElementById('root')).render(<><StillHero/><ClearPricing/></>);",loader:'tsx',resolveDir:work,sourcefile:'entry.tsx'},jsx:'automatic',bundle:true,write:false,format:'esm',outfile:join(work,'sample.js'),logLevel:'silent'});
+if(standalone){
+  const {copyFileSync}=await import('node:fs');
+  copyFileSync(join(root,'packages/docs/dist/themes/materials.css'),join(work,'materials.css'));
+}
+else if(packed)assert.deepEqual(readFileSync(join(modules,'asharyu-design-token/dist/themes.css')),readFileSync(join(root,'packages/docs/dist/themes/materials.css')));
+const result=await build({stdin:{contents:"import 'asharyu-design-token/index.css'; import 'asharyu-design-react/styles.css'; import 'asharyu-design-web'; import '"+(standalone?"./materials.css":"asharyu-design-token/themes.css")+"'; import {createRoot} from 'react-dom/client'; import {StillHero} from './StillHero'; import {ClearPricing} from './ClearPricing'; createRoot(document.getElementById('root')).render(<><StillHero/><ClearPricing/></>);",loader:'tsx',resolveDir:work,sourcefile:'entry.tsx'},jsx:'automatic',bundle:true,write:false,format:'esm',outfile:join(work,'sample.js'),logLevel:'silent'});
 const assets=new Map(result.outputFiles.map(f=>['/'+basename(f.path),Buffer.from(f.contents)]));
 assert.ok(assets.has('/sample.css'));
 assets.set('/',Buffer.from('<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="/sample.css"></head><body><main data-appearance="hanji" data-theme="light" id="scope"><ash-button>Web button</ash-button><div id="root"></div></main><script type="module" src="/sample.js"></script></body></html>'));
@@ -32,6 +45,7 @@ try{
     for(const brand of brands){
       await page.locator('#scope').evaluate((el,v)=>{el.dataset.appearance=v.brand;el.dataset.theme=v.mode;},{brand,mode});
       await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+      await page.waitForFunction(expected=>getComputedStyle(document.querySelector("#root section div > svg")).visibility===expected,brand==="hanji"?"visible":"hidden",{timeout:3000});
       const data=await page.locator('#root').evaluate(async el=>{
         const art=el.querySelector('section div:has(>svg)'),svg=art.querySelector('svg');
         const btn=el.querySelector('.ash-btn'),web=el.parentElement.querySelector('ash-button .ash-btn');
@@ -41,7 +55,7 @@ try{
         const decoded=await Promise.all(urls.map(src=>{const im=new Image();im.src=src;return im.decode().then(()=>true,()=>false);}));
         return {scope:el.parentElement.dataset.appearance,scopeVar:getComputedStyle(el.parentElement).getPropertyValue('--asharyu-material-hero-svg'),var:getComputedStyle(art).getPropertyValue('--asharyu-material-hero-svg'),artClass:art.className,svg:getComputedStyle(svg).visibility,artRadius:getComputedStyle(art).borderRadius,radius:getComputedStyle(btn).borderRadius,card:getComputedStyle(card).borderRadius,webRadius:web?getComputedStyle(web).borderRadius:null,decoded};
       });
-      const usesArt=['celadon','najeon','moonlit-ink'].includes(brand);
+      const usesArt=brand!=='hanji';
       assert.equal(data.svg,usesArt?'hidden':'visible',brand+' art visibility');
       assert.equal(data.decoded.length,usesArt?1:0);
       assert.ok(data.decoded.every(Boolean),brand+' artwork');
@@ -56,5 +70,5 @@ try{
   await page.getByRole('button',{name:'Monthly',exact:true}).click();
   await page.getByText('$12',{exact:true}).waitFor();
   assert.deepEqual(errors,[]);assert.deepEqual(missing,[]);
-  console.log(JSON.stringify({consumer:'Isolated copy of registry sources + local package builds (no documentation CSS)',passed:profiles.length,blocks:2,webReactParity:true,artworkDecoded:true,profiles:rows.map(x=>({brand:x.brand,art:x.svg,radius:x.radius,card:x.card}))},null,2));
+  console.log(JSON.stringify({consumer:standalone?'Pinned registry packages + standalone CSS':packed?'Installed tarballs + registry files':'Isolated copy of registry sources + local package builds (no documentation CSS)',passed:profiles.length,blocks:2,webReactParity:true,artworkDecoded:true,profiles:rows.map(x=>({brand:x.brand,art:x.svg,radius:x.radius,card:x.card}))},null,2));
 }finally{await browser.close();}

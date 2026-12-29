@@ -54,10 +54,10 @@
 /* A themed exhibition shell, matching the installed block rather than only tinting it. */
 [data-appearance] .gallery-exhibition > .gallery-section-heading {padding:var(--asharyu-spacing-void);border-radius:var(--asharyu-material-header-radius,0);background:var(--asharyu-material-frontispiece-background,var(--asharyu-material-header-background));color:var(--asharyu-material-frontispiece-ink,var(--asharyu-material-header-ink));}
 [data-appearance] .gallery-exhibition > .gallery-section-heading > span {color:var(--asharyu-material-frontispiece-accent,var(--asharyu-material-header-ink));}
-:is([data-appearance="celadon"],[data-appearance="najeon"],[data-appearance="moonlit-ink"]) .gallery-exhibition > .gallery-section-heading {display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,28%);align-content:center;gap:var(--asharyu-spacing-base);min-height:11rem;}
-:is([data-appearance="celadon"],[data-appearance="najeon"],[data-appearance="moonlit-ink"]) .gallery-exhibition > .gallery-section-heading::after {content:"";grid-column:2;grid-row:1/span 2;align-self:stretch;background:var(--asharyu-material-frontispiece) center / contain no-repeat;min-height:8rem;}
-:is([data-appearance="celadon"],[data-appearance="najeon"],[data-appearance="moonlit-ink"]) .gallery-exhibition > .gallery-section-heading > h2 {grid-column:1;grid-row:1;}
-:is([data-appearance="celadon"],[data-appearance="najeon"],[data-appearance="moonlit-ink"]) .gallery-exhibition > .gallery-section-heading > span {grid-column:1;grid-row:2;}
+:is([data-appearance="celadon"],[data-appearance="najeon"],[data-appearance="moonlit-ink"],[data-appearance="dancheong"],[data-appearance="maehwa"],[data-appearance="lotus"]) .gallery-exhibition > .gallery-section-heading {display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,28%);align-content:center;gap:var(--asharyu-spacing-base);min-height:11rem;}
+:is([data-appearance="celadon"],[data-appearance="najeon"],[data-appearance="moonlit-ink"],[data-appearance="dancheong"],[data-appearance="maehwa"],[data-appearance="lotus"]) .gallery-exhibition > .gallery-section-heading::after {content:"";grid-column:2;grid-row:1/span 2;align-self:stretch;background:var(--asharyu-material-frontispiece) center / contain no-repeat;min-height:8rem;}
+:is([data-appearance="celadon"],[data-appearance="najeon"],[data-appearance="moonlit-ink"],[data-appearance="dancheong"],[data-appearance="maehwa"],[data-appearance="lotus"]) .gallery-exhibition > .gallery-section-heading > h2 {grid-column:1;grid-row:1;}
+:is([data-appearance="celadon"],[data-appearance="najeon"],[data-appearance="moonlit-ink"],[data-appearance="dancheong"],[data-appearance="maehwa"],[data-appearance="lotus"]) .gallery-exhibition > .gallery-section-heading > span {grid-column:1;grid-row:2;}
 [data-appearance="najeon"] .free-gallery-hero {background:#101820;color:#f6f8f6;padding:var(--asharyu-spacing-void);border:var(--gallery-line);}
 [data-appearance="najeon"] .free-gallery-hero .gallery-kicker,[data-appearance="najeon"] .free-gallery-hero .gallery-intro p {color:#92d9cd;}
 [data-appearance="najeon"] .free-gallery-hero .gallery-ink-art {background:var(--asharyu-material-frontispiece) center / contain no-repeat #101820;}
@@ -65,4 +65,18 @@
 [data-appearance="najeon"] .free-gallery-hero .gallery-primary {background:#92d9cd;color:#101820;}
 [data-appearance="najeon"] .free-gallery-hero .gallery-secondary {background:transparent;color:#f6f8f6;border-color:#92d9cd;}
 [data-appearance="najeon"] .free-gallery-hero :is(a,button):focus-visible {outline-color:#92d9cd;}
-@media(max-width:650px){:is([data-appearance="celadon"],[data-appearance="najeon"],[data-appearance="moonlit-ink"]) .gallery-exhibition > .gallery-section-heading {min-height:7rem;grid-template-columns:minmax(0,1fr) minmax(80px,34%);padding:var(--asharyu-spacing-base);}.gallery-exhibition > .gallery-section-heading::after {min-height:5rem;}}
+@media(max-width:650px){:is([data-appearance="celadon"],[data-appearance="najeon"],[data-appearance="moonlit-ink"],[data-appearance="dancheong"],[data-appearance="maehwa"],[data-appearance="lotus"]) .gallery-exhibition > .gallery-section-heading {min-height:7rem;grid-template-columns:minmax(0,1fr) minmax(80px,34%);padding:var(--asharyu-spacing-base);}.gallery-exhibition > .gallery-section-heading::after {min-height:5rem;}}
+
+/* Let the complete collection carry the material grammar, not only the sample. */
+[data-appearance] .gallery-item {border-radius:var(--asharyu-material-panel-radius);background:var(--asharyu-material-panel-background);border-color:var(--asharyu-material-panel-edge);}
+[data-appearance] .gallery-item strong,[data-appearance] .free-gallery :is(h1,h2) {font-family:var(--asharyu-material-heading-font);}
+[data-appearance] .gallery-controls {border-radius:var(--asharyu-material-panel-radius);background:var(--asharyu-material-panel-background);}
+[data-appearance] .gallery-controls button,[data-appearance] :is(.gallery-primary,.gallery-secondary) {border-radius:var(--asharyu-material-control-radius);}
+[data-appearance] .gallery-stage {border-radius:var(--asharyu-material-panel-radius);background:var(--asharyu-material-panel-background);box-shadow:var(--asharyu-material-panel-depth);}
+[data-appearance] .gallery-exhibition > .gallery-section-heading {border-block-end:var(--asharyu-material-frieze-size) solid transparent;background-clip:padding-box;}
+[data-appearance] .gallery-exhibition > .gallery-section-heading {position:relative;}
+[data-appearance] .gallery-exhibition > .gallery-section-heading::before {content:"";position:absolute;inset:auto 0 calc(-1 * var(--asharyu-material-frieze-size)) 0;height:var(--asharyu-material-frieze-size);background:var(--asharyu-material-frieze);pointer-events:none;}
+:is([data-appearance="celadon"],[data-appearance="dancheong"],[data-appearance="maehwa"],[data-appearance="lotus"],[data-appearance="moonlit-ink"]) .free-gallery-hero .gallery-ink-art {background:var(--asharyu-material-hero-art);}
+:is([data-appearance="celadon"],[data-appearance="dancheong"],[data-appearance="maehwa"],[data-appearance="lotus"],[data-appearance="moonlit-ink"]) .free-gallery-hero .gallery-ink-art svg,
+:is([data-appearance="celadon"],[data-appearance="dancheong"],[data-appearance="maehwa"],[data-appearance="lotus"],[data-appearance="moonlit-ink"]) .free-gallery-hero .gallery-ink-art::after {visibility:hidden;}
+[data-appearance] .free-gallery-hero .gallery-ink-art span {color:var(--asharyu-material-art-caption);}

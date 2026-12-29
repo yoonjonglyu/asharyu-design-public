@@ -14,10 +14,10 @@ type Block = 'still-hero'|'clear-pricing';
 export function FreeGallery() {
  const {lang}=useI18n(); const c=galleryCopy[lang];
  const materialInstall = {
-   en:{download:'Download material CSS',help:'Use the exact shared material CSS after the base tokens and component stylesheet. Choose a material and light/dark mode on your HTML or a containing element. Four signature visual recipes are included; the other three currently use the palette layer.'},
-   ko:{download:'소재 테마 CSS 다운로드',help:'기본 토큰과 컴포넌트 CSS 다음에 동일한 공통 소재 CSS를 불러오세요. HTML 또는 상위 컨테이너에 소재와 밝음/어두움 모드를 지정합니다. 네 가지 대표 소재는 외형 레시피를, 나머지 세 가지는 현재 팔레트 레이어를 지원합니다.'},
-   ja:{download:'素材テーマ CSS をダウンロード',help:'基本トークンとコンポーネント CSS の後に共通素材 CSS を読み込み、HTML または親要素に素材と明暗モードを指定します。4つの代表素材は形状レシピ、残り3つは現在パレットを提供します。'},
-   'zh-TW':{download:'下載材質主題 CSS',help:'在基礎權杖與元件 CSS 後載入共用材質 CSS，於 HTML 或父元素指定材質與明暗模式。四款代表材質含外觀樣式，其餘三款目前提供配色。'}
+   en:{download:'Download material CSS',help:'Use the exact shared material CSS after the base tokens and component stylesheet. Choose a material and light/dark mode on your HTML or a containing element. Seven material recipes are optional. Omit data-appearance to retain the original component design.'},
+   ko:{download:'소재 테마 CSS 다운로드',help:'기본 토큰과 컴포넌트 CSS 다음에 동일한 공통 소재 CSS를 불러오세요. HTML 또는 상위 컨테이너에 소재와 밝음/어두움 모드를 지정합니다. 일곱 가지 소재는 선택 사항입니다. data-appearance를 제거하면 기존 기본 디자인을 유지합니다.'},
+   ja:{download:'素材テーマ CSS をダウンロード',help:'基本トークンとコンポーネント CSS の後に共通素材 CSS を読み込み、HTML または親要素に素材と明暗モードを指定します。7つの素材は選択式です。data-appearanceを省略すると元のデザインになります。'},
+   'zh-TW':{download:'下載材質主題 CSS',help:'在基礎權杖與元件 CSS 後載入共用材質 CSS，於 HTML 或父元素指定材質與明暗模式。七種材質皆為選用。省略 data-appearance 可保留原始設計。'}
  }[lang];
  const {theme,setTheme,brand,setBrand}=useOutletContext<{theme:Mode;setTheme:(mode:Mode)=>void;brand:BrandTheme;setBrand:(brand:BrandTheme)=>void}>();
  const [canvas,setCanvas]=useState<'desktop'|'mobile'>('desktop');

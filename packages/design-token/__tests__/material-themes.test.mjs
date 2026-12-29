@@ -12,12 +12,12 @@ test('optional material export leaves default token CSS independent',()=>{
     assert.ok(css.includes('[data-appearance="'+id+'"][data-theme="dark"]'));
   }
 });
-test('all four original or converted original vectors are self-contained and included',()=>{
+test('all seven original or converted original vectors are self-contained and included',()=>{
   const embedded = new Set([...css.matchAll(/url\("data:image\/svg\+xml;base64,([^"]+)"\)/g)].map(m=>m[1]));
-  for(const name of ['porcelain.svg','shellwork.svg','night-crossing.svg','najeon-inlay.svg']){
+  for(const name of ['porcelain.svg','shellwork.svg','night-crossing.svg','najeon-inlay.svg','dancheong.svg','maehwa.svg','lotus.svg']){
     const bytes=read('../src/material-assets/'+name);
     assert.deepEqual(read('../dist/material-assets/'+name),bytes);
     assert.ok(embedded.has(bytes.toString('base64')),name+' missing embedded artwork');
   }
-  assert.equal(embedded.size,4);
+  assert.equal(embedded.size,7);
 });

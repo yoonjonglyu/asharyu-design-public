@@ -36,6 +36,13 @@ try {
     await page.waitForFunction(lang=>document.documentElement.lang===lang,lang);
     assert.equal(await page.locator('.free-gallery-hero h1').innerText(),title);
     assert.equal(await page.locator('.gallery-canvas h1').innerText(),hero);
+    await page.locator('.material-select select').selectOption('base');
+    assert.equal(await page.locator('html').getAttribute('data-appearance'),null);
+    assert.equal(await page.locator('.gallery-canvas').getAttribute('data-palette'),'base');
+    assert.equal(await page.locator('html').evaluate(el=>getComputedStyle(el).getPropertyValue('--asharyu-material-panel-radius').trim()),'');
+    await page.reload();await page.locator('.gallery-canvas').waitFor();
+    assert.equal(await page.locator('.material-select select').inputValue(),'base');
+
     for(const width of [1440,390]){
       await page.setViewportSize({width,height:900});
       for(const mode of ['light','dark']){
@@ -43,7 +50,7 @@ try {
         await page.waitForFunction(mode=>document.documentElement.dataset.theme===mode,mode);
         const colors=new Set();
         for(const palette of palettes){
-          await page.locator('.gallery-controls fieldset').nth(1).locator('button').nth(palettes.indexOf(palette)).click();
+          await page.locator('.material-options button').filter({has:page.locator('[data-theme-swatch="'+palette+'"]')}).click();
           const canvas=page.locator('.gallery-canvas');
           assert.equal(await canvas.getAttribute('data-palette'),palette);
           assert.equal(await page.locator('html').getAttribute('data-appearance'),palette);
@@ -58,6 +65,13 @@ try {
           checked++;
         }
         assert.equal(colors.size,7,'material theme colors must actually differ');
+        await page.locator('.material-options button').filter({has:page.locator('[data-theme-swatch="base"]')}).click();
+        assert.equal(await page.locator('html').getAttribute('data-appearance'),null);
+        assert.equal(await page.locator('.gallery-canvas').getAttribute('data-palette'),'base');
+        assert.equal(await page.locator('html').evaluate(el=>getComputedStyle(el).getPropertyValue('--asharyu-material-panel-radius').trim()),'');
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+        // Leave material selection unchanged for existing navigation persistence checks.
+        await page.locator('.material-select select').selectOption('lotus');
         await page.locator('.gallery-controls fieldset').nth(2).locator('button').nth(0).click();
       }
     }
