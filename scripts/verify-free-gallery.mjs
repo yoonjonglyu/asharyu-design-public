@@ -41,7 +41,7 @@ try {
     if(file.startsWith('registry/'))assert.deepEqual(bytes,readFileSync(join(dist,'../public',file)));
     await download.delete();
   }
-  const palettes=['hanji','celadon','najeon','moonlit-ink'];
+  const palettes=['hanji','celadon','najeon','moonlit-ink','dancheong','maehwa','lotus'];
   const samples=[
     ['en','Space for what you create.','Make space for what matters.','Monthly'],
     ['ko','당신의 창작을 위한 여백.','소중한 것에 여백을.','월간'],
@@ -67,13 +67,14 @@ try {
         await page.locator('.gallery-controls fieldset').nth(0).locator('button').nth(mode==='light'?0:1).click();
         await page.waitForFunction(mode=>document.documentElement.dataset.theme===mode,mode);
         await page.locator('.material-select select').selectOption('lotus');
+        assert.equal(await page.locator('.gallery-canvas').getAttribute('data-palette'),'lotus');
         const colors=new Set();
         for(const palette of palettes){
           await page.locator('.material-options button').filter({has:page.locator('[data-theme-swatch="'+palette+'"]')}).click();
           const canvas=page.locator('.gallery-canvas');
           assert.equal(await canvas.getAttribute('data-palette'),palette);
-          assert.equal(await page.locator('html').getAttribute('data-appearance'),'lotus');
-          assert.equal(await page.locator('.material-select select').inputValue(),'lotus');
+          assert.equal(await page.locator('html').getAttribute('data-appearance'),palette);
+          assert.equal(await page.locator('.material-select select').inputValue(),palette);
           colors.add(await canvas.evaluate(el=>getComputedStyle(el.querySelector('.ash-btn')).backgroundColor));
           await page.locator('.gallery-controls fieldset').nth(2).locator('button').nth(1).click();
           assert.ok(await canvas.evaluate(el=>el.getBoundingClientRect().width<=391));
@@ -83,9 +84,10 @@ try {
           if(screenshots&&lang==='ko'&&width===1440&&mode==='dark')await page.screenshot({path:join(screenshots,palette+'-dark.png'),fullPage:true});
           checked++;
         }
-        assert.equal(colors.size,4,'material theme colors must actually differ');
+        assert.equal(colors.size,7,'material theme colors must actually differ');
         await page.locator('.material-options button').filter({has:page.locator('[data-theme-swatch="base"]')}).click();
-        assert.equal(await page.locator('html').getAttribute('data-appearance'),'lotus');
+        assert.equal(await page.locator('html').getAttribute('data-appearance'),null);
+        assert.equal(await page.locator('.material-select select').inputValue(),'base');
         assert.equal(await page.locator('.gallery-canvas').getAttribute('data-palette'),'base');
         assert.equal(await page.locator('.gallery-canvas').evaluate(el=>getComputedStyle(el).getPropertyValue('--asharyu-material-panel-radius').trim()),'');
         assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
@@ -115,7 +117,7 @@ try {
     if(screenshots)await page.screenshot({path:join(screenshots,lang+'-pricing-mobile.png'),fullPage:true});
   }
   await page.goto(origin+'/');await page.locator('main a[href="/blocks/"]').first().waitFor();
-  assert.equal(await page.locator('html').getAttribute('data-appearance'),'lotus');
+  assert.equal(await page.locator('html').getAttribute('data-appearance'),'celadon');
   await page.locator('.material-select select').selectOption('najeon');
   await page.goto(origin+'/docs');await page.locator('#component-catalog').waitFor();
   assert.equal(await page.locator('html').getAttribute('data-appearance'),'najeon');

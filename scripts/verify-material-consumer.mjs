@@ -43,8 +43,8 @@ try{
   // public gallery elements without importing gallery CSS or app components.
   if(process.env.ASHARYU_FREE_REFERENCE){
     const {results}=JSON.parse(readFileSync(process.env.ASHARYU_FREE_REFERENCE,'utf8'));
-    const selected=results.filter(r=>['base','hanji','celadon','najeon','moonlit-ink'].includes(r.material));
-    assert.equal(selected.length,40);
+    const selected=results;
+    assert.equal(selected.length,64);
     const mismatches=[];
     for(const {material,mode,key,width,public:reference} of selected){
       const actual=await page.evaluate(async({material,mode,key,width})=>{

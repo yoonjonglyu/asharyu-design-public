@@ -19,15 +19,7 @@ export function FreeGallery() {
    ja:{download:'素材テーマ CSS をダウンロード',help:'基本トークンとコンポーネントの CSS の後に素材 CSS を読み込み、ブロックを囲む要素に以下の属性を設定します。オリジナルでは素材 CSS は不要です。'},
    'zh-TW':{download:'下載材質主題 CSS',help:'請在基礎權杖和元件 CSS 後載入材質 CSS，並將以下屬性套用至包住區塊的元素。原始樣式不需材質 CSS。'}
  }[lang];
- const {theme,setTheme}=useOutletContext<{theme:Mode;setTheme:(mode:Mode)=>void}>();
- const blockThemes=themes.filter(t=>['base','hanji','celadon','najeon','moonlit-ink'].includes(t.id));
- const [brand,setBrand]=useState<BrandTheme>('base');
- const summary={
-   en:'Choose a finish for the two free blocks. Your documentation theme stays the same.',
-   ko:'무료 블록 두 개에 적용할 소재를 선택하세요. 문서 테마는 그대로 유지됩니다.',
-   ja:'無料ブロック用の素材を選びます。ドキュメントのテーマは変わりません。',
-   'zh-TW':'為兩個免費區塊選擇材質。文件主題將維持不變。'
- }[lang];
+ const {theme,setTheme,brand,setBrand}=useOutletContext<{theme:Mode;setTheme:(mode:Mode)=>void;brand:BrandTheme;setBrand:(brand:BrandTheme)=>void}>();
  const attributes=(brand==='base'?'':' data-appearance="'+brand+'"')+' data-theme="'+theme+'"';
  const example=(brand==='base'?'':'<link rel="stylesheet" href="https://docs.ryuislabs.com/themes/materials.css">\n')+'<div'+attributes+'></div>';
  const [canvas,setCanvas]=useState<'desktop'|'mobile'>('desktop');
@@ -69,9 +61,9 @@ export function FreeGallery() {
    </section>
    <section className="gallery-exhibition" id="live-demo" aria-label={c.live}>
      <div className="gallery-section-heading"><h2>{selected.name}</h2><span className="gallery-live"><span aria-hidden="true">●</span> {c.live}</span></div>
-     <div className="material-overview"><p>{summary}</p></div><div className="gallery-controls" aria-label={c.preview}>
+     <div className="material-overview"><p>{themeCopy[lang].summary}</p></div><div className="gallery-controls" aria-label={c.preview}>
        <fieldset><legend>{c.mode}</legend><button type="button" aria-pressed={theme==='light'} onClick={()=>setTheme('light')}>{c.light}</button><button type="button" aria-pressed={theme==='dark'} onClick={()=>setTheme('dark')}>{c.dark}</button></fieldset>
-       <fieldset className="material-options"><legend>{themeCopy[lang].title}</legend>{blockThemes.map(item=><button type="button" key={item.id} aria-pressed={brand===item.id} onClick={()=>{setBrand(item.id);setCopyState('')}}><span className="material-swatch" data-theme-swatch={item.id} aria-hidden="true"/><span><strong>{item.name[lang]}</strong><small>{item.description[lang]}</small></span></button>)}</fieldset>
+       <fieldset className="material-options"><legend>{themeCopy[lang].title}</legend>{themes.map(item=><button type="button" key={item.id} aria-pressed={brand===item.id} onClick={()=>{setBrand(item.id);setCopyState('')}}><span className="material-swatch" data-theme-swatch={item.id} aria-hidden="true"/><span><strong>{item.name[lang]}</strong><small>{item.description[lang]}</small></span></button>)}</fieldset>
        <fieldset><legend>{c.size}</legend><button type="button" aria-pressed={canvas==='desktop'} onClick={()=>setCanvas('desktop')}>{c.desktop}</button><button type="button" aria-pressed={canvas==='mobile'} onClick={()=>setCanvas('mobile')}>{c.mobile}</button></fieldset>
      </div>
      <div className="gallery-stage"><div className={`gallery-canvas ${canvas}`} data-palette={brand} data-theme={theme} data-appearance={brand==='base'?undefined:brand} data-appearance-reset={brand==='base'?true:undefined}>

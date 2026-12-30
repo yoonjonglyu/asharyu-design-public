@@ -6,8 +6,8 @@ import { fileURLToPath } from 'node:url';
 const { chromium }=createRequire(new URL('../packages/web/package.json',import.meta.url))('playwright');
 const dist=fileURLToPath(new URL('../packages/docs/dist/',import.meta.url));
 const browser=await chromium.launch({channel:process.env.ASHARYU_BROWSER_CHANNEL||'msedge',headless:true});
-const brands=['hanji','celadon','najeon','moonlit-ink'];
-const signature=new Set(brands);
+const brands=['hanji','celadon','najeon','moonlit-ink','dancheong','maehwa','lotus'];
+const signature=new Set(brands.slice(0,4));
 const external=[],missing=[],errors=[],results=[];
 try{
   const page=await browser.newPage({reducedMotion:'reduce',viewport:{width:1280,height:900}});

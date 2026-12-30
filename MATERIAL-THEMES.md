@@ -1,6 +1,6 @@
 # Material themes (local integration preview)
 
-The documentation shell supports seven materials and Original. The two free blocks have a separate picker for Original, Hanji, Celadon, Najeon and Moonlit Ink. Changing this picker leaves the documentation material intact. Choose light or dark independently of the material. The example and copied instructions reflect the current block selection.
+The documentation and both free blocks share seven materials plus Original, with one synchronized selection. The four heritage finishes restore original gallery geometry, ornamentation and artwork. The seasonal finishes remain available. Choose light or dark independently of the material. The example and copied instructions reflect the current block selection.
 
 ## Consumer contract
 
@@ -40,9 +40,9 @@ Run after building the token, Web, React and docs packages. On Windows the mater
 
 - `node scripts/verify-material-components.mjs` compares selected computed styles on 36 components across both adapters, seven appearances, two modes and 1280/390 widths. The 2,016 renders include a primary badge and default button contrast check (minimum 6.03:1). Additional checks cover rounded CSS overrides, checkbox Space, focus and reduced motion. The fixture confines modal overlays to their cells.
 - `node scripts/verify-material-docs.mjs` captures six representative views across four languages, checks width and exercises the live modal using Enter and Escape.
-- `node scripts/verify-material-themes.mjs` checks 32 block renders and artwork decoding. `node scripts/verify-free-gallery.mjs` checks 64 gallery combinations and 16 teaser combinations with purchase and paid download controls absent.
+- `node scripts/verify-material-themes.mjs` checks 56 block renders and artwork decoding. `node scripts/verify-free-gallery.mjs` checks 112 gallery combinations and 16 teaser combinations with purchase and paid download controls absent.
 - `node scripts/verify-material-consumer.mjs` bundles the free registry sources against local packages. For an installed build run `node scripts/verify-package-consumer.mjs --offline` with cached dependencies, set ASHARYU_PACKED_CONSUMER to the reported installation directory and rerun the material consumer. It compares packed themes.css against the docs download byte for byte.
-- To check published pins, set that variable to a clean directory containing node_modules with React, React DOM and the three pinned registry packages. Run `node scripts/verify-material-consumer.mjs --standalone`. Both installed paths passed 14 material/mode combinations on React 19. Set ASHARYU_FREE_REFERENCE to a local final-parity.json report to compare 40 installed combinations against gallery measurements. The 64 gallery comparisons cover the five free choices and Original fallback under each seasonal host, light and dark, 720 and 390 CSS pixels, and both blocks. They compare text, dimensions and selected computed styles. These checks do not cover every prop or paid block.
+- To check published pins, set that variable to a clean directory containing node_modules with React, React DOM and the three pinned registry packages. Run `node scripts/verify-material-consumer.mjs --standalone`. Both installed paths passed 14 material/mode combinations on React 19. Set ASHARYU_FREE_REFERENCE to a local final-parity.json report to compare 64 installed combinations against gallery measurements. The 64 gallery comparisons cover the all eight free choices, light and dark, 720 and 390 CSS pixels, and both blocks. They compare text, dimensions and selected computed styles. These checks do not cover every prop or paid block.
 
 
 ## SVG provenance
