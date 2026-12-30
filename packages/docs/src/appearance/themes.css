@@ -99,7 +99,7 @@
   outline:medium solid var(--asharyu-material-control-focus);
   outline-offset:var(--asharyu-spacing-fine);
 }
-[data-appearance] #main-content h1:not([class*="ash-"]) {
+[data-appearance] #main-content h1:not([class*="ash-"],.gallery-canvas *) {
   font-family:var(--asharyu-material-heading-font);
   text-wrap:balance;
   overflow-wrap:anywhere;
@@ -118,4 +118,4 @@
   [data-appearance] .product-nav a {min-height:2.75rem;box-sizing:border-box;white-space:normal;}
 }
 
-:lang(ko) #main-content :is(h1,h2) {word-break:keep-all;overflow-wrap:anywhere;}
+:lang(ko) #main-content :is(h1,h2):not(.gallery-canvas *) {word-break:keep-all;overflow-wrap:anywhere;}

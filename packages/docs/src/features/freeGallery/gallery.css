@@ -69,7 +69,7 @@
 
 /* Let the complete collection carry the material grammar, not only the sample. */
 [data-appearance] .gallery-item {border-radius:var(--asharyu-material-panel-radius);background:var(--asharyu-material-panel-background);border-color:var(--asharyu-material-panel-edge);}
-[data-appearance] .gallery-item strong,[data-appearance] .free-gallery :is(h1,h2) {font-family:var(--asharyu-material-heading-font);}
+[data-appearance] .gallery-item strong,[data-appearance] .free-gallery :is(h1,h2):not(.gallery-canvas *) {font-family:var(--asharyu-material-heading-font);}
 [data-appearance] .gallery-controls {border-radius:var(--asharyu-material-panel-radius);background:var(--asharyu-material-panel-background);}
 [data-appearance] .gallery-controls button,[data-appearance] :is(.gallery-primary,.gallery-secondary) {border-radius:var(--asharyu-material-control-radius);}
 [data-appearance] .gallery-stage {border-radius:var(--asharyu-material-panel-radius);background:var(--asharyu-material-panel-background);box-shadow:var(--asharyu-material-panel-depth);}
@@ -80,3 +80,26 @@
 :is([data-appearance="celadon"],[data-appearance="dancheong"],[data-appearance="maehwa"],[data-appearance="lotus"],[data-appearance="moonlit-ink"]) .free-gallery-hero .gallery-ink-art svg,
 :is([data-appearance="celadon"],[data-appearance="dancheong"],[data-appearance="maehwa"],[data-appearance="lotus"],[data-appearance="moonlit-ink"]) .free-gallery-hero .gallery-ink-art::after {visibility:hidden;}
 [data-appearance] .free-gallery-hero .gallery-ink-art span {color:var(--asharyu-material-art-caption);}
+
+/* Original previews may live under a different document material. */
+.gallery-canvas[data-appearance-reset] {
+  --asharyu-material-header-background: initial;
+  --asharyu-material-header-radius: initial;
+  --asharyu-material-header-padding: initial;
+  --asharyu-material-header-ink: initial;
+  --asharyu-material-heading-font: initial;
+  --asharyu-material-hero-art: initial;
+  --asharyu-material-hero-radius: initial;
+  --asharyu-material-hero-outline: initial;
+  --asharyu-material-hero-svg: initial;
+  --asharyu-material-art-caption: initial;
+  --asharyu-material-frieze-size: initial;
+  --asharyu-material-frieze: initial;
+  --asharyu-material-control-radius: initial;
+  --asharyu-material-panel-depth: initial;
+  --asharyu-material-panel-edge: initial;
+  --asharyu-material-panel-background: initial;
+  --asharyu-material-panel-radius: initial;
+}
+
+.gallery-canvas[data-appearance-reset] .ash-btn:not(.ash-rounded) {border-radius:var(--asharyu-radius-gentle);}

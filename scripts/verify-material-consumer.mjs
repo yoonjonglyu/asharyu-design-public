@@ -39,6 +39,43 @@ try{
   await page.goto('http://material-consumer.test/');
   await page.locator('#root section').first().waitFor();
   assert.equal(await page.evaluate(()=>!!customElements.get('ash-button')),true);
+  // An optional report compares the installed registry files with measured
+  // public gallery elements without importing gallery CSS or app components.
+  if(process.env.ASHARYU_FREE_REFERENCE){
+    const {results}=JSON.parse(readFileSync(process.env.ASHARYU_FREE_REFERENCE,'utf8'));
+    const selected=results.filter(r=>['base','hanji','celadon','najeon','moonlit-ink'].includes(r.material));
+    assert.equal(selected.length,40);
+    const mismatches=[];
+    for(const {material,mode,key,width,public:reference} of selected){
+      const actual=await page.evaluate(async({material,mode,key,width})=>{
+        const scope=document.querySelector('#scope');
+        if(material==='base')scope.removeAttribute('data-appearance');
+        else scope.dataset.appearance=material;
+        scope.dataset.theme=mode;
+        const section=document.querySelectorAll('#root > section')[key==='still-hero'?0:1];
+        section.style.width=width+'px';
+        await document.fonts.ready;
+        await new Promise(requestAnimationFrame);
+        await Promise.all(document.getAnimations().filter(a=>a.effect.getTiming().iterations!==Infinity).map(a=>a.finished.catch(()=>{})));
+        const data={height:Math.round(section.getBoundingClientRect().height),width:section.clientWidth,overflow:section.scrollWidth>section.clientWidth+1,text:section.innerText};
+        for(const [role,selector] of Object.entries({title:'h1,h2',header:'header',button:'button',art:'div:has(>svg)',panel:'article',caption:'div:has(>svg) > span',svg:'svg'})){
+          const el=section.querySelector(selector);
+          if(!el)continue;
+          const cs=getComputedStyle(el);
+          data[role]={bg:cs.backgroundColor,color:cs.color,radius:cs.borderRadius,padding:cs.padding,font:cs.fontFamily,size:cs.fontSize,visibility:cs.visibility};
+        }
+        return data;
+      },{material,mode,key,width});
+      for(const [role,value] of Object.entries(actual)){
+        if(typeof value==='object'){
+          for(const [field,v] of Object.entries(value))if(v!==reference[role]?.[field])mismatches.push([material,mode,key,width,role,field,v,reference[role]?.[field]]);
+        }else if(value!==reference[role])mismatches.push([material,mode,key,width,role,value,reference[role]]);
+      }
+    }
+    if(mismatches.length)console.log(JSON.stringify([...new Map(mismatches.map(m=>[m[4]+m[5],m])).values()].slice(-9)));
+    assert.equal(mismatches.length,0,'Installed block drift');
+    console.log('Installed gallery comparisons:',selected.length);
+  }
   const brands=['hanji','celadon','najeon','moonlit-ink','dancheong','maehwa','lotus'];
   const profiles=[];
   // Wait for all material controls and panels, not just artwork visibility:

@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 const { chromium }=createRequire(new URL('../packages/web/package.json',import.meta.url))('playwright');
 const dist=fileURLToPath(new URL('../packages/docs/dist/',import.meta.url));
 const browser=await chromium.launch({channel:process.env.ASHARYU_BROWSER_CHANNEL||'msedge',headless:true});
-const brands=['hanji','celadon','najeon','moonlit-ink','dancheong','maehwa','lotus'];
+const brands=['hanji','celadon','najeon','moonlit-ink'];
 const signature=new Set(brands);
 const external=[],missing=[],errors=[],results=[];
 try{
@@ -31,7 +31,7 @@ try{
       for(const brand of brands){
         await page.locator('.gallery-controls fieldset').first().locator('button').nth(mode==='light'?0:1).click();
         await page.locator('.material-options button').filter({has:page.locator('[data-theme-swatch="'+brand+'"]')}).click();
-        await page.waitForFunction(v=>document.documentElement.dataset.appearance===v.brand&&document.documentElement.dataset.theme===v.mode,{brand,mode});
+        await page.waitForFunction(v=>document.querySelector('.gallery-canvas').dataset.appearance===v.brand&&document.documentElement.dataset.theme===v.mode,{brand,mode});
         await page.locator('.gallery-item').first().click();
         const art=page.locator('.gallery-canvas section div:has(> svg)').first();
         await art.waitFor();
@@ -60,7 +60,7 @@ try{
     }
   }
   const rows=results.filter(x=>x.mode==='light'&&x.width===1280&&signature.has(x.brand));
-  assert.equal(new Set(rows.map(x=>x.hero.background+'|'+x.hero.svgVisibility)).size,7);
+  assert.equal(new Set(rows.map(x=>x.hero.background+'|'+x.hero.svgVisibility)).size,4);
   assert.ok(rows.find(x=>x.brand==='celadon').hero.radius.includes('%'));
   assert.notEqual(rows.find(x=>x.brand==='celadon').pricing.radius, rows.find(x=>x.brand==='najeon').pricing.radius);
   assert.equal(errors.length,0,errors.join('\n'));

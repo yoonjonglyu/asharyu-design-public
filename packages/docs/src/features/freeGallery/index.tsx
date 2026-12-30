@@ -14,12 +14,22 @@ type Block = 'still-hero'|'clear-pricing';
 export function FreeGallery() {
  const {lang}=useI18n(); const c=galleryCopy[lang];
  const materialInstall = {
-   en:{download:'Download material CSS',help:'Use the exact shared material CSS after the base tokens and component stylesheet. Choose a material and light/dark mode on your HTML or a containing element. Seven material recipes are optional. Omit data-appearance to retain the original component design.'},
-   ko:{download:'소재 테마 CSS 다운로드',help:'기본 토큰과 컴포넌트 CSS 다음에 동일한 공통 소재 CSS를 불러오세요. HTML 또는 상위 컨테이너에 소재와 밝음/어두움 모드를 지정합니다. 일곱 가지 소재는 선택 사항입니다. data-appearance를 제거하면 기존 기본 디자인을 유지합니다.'},
-   ja:{download:'素材テーマ CSS をダウンロード',help:'基本トークンとコンポーネント CSS の後に共通素材 CSS を読み込み、HTML または親要素に素材と明暗モードを指定します。7つの素材は選択式です。data-appearanceを省略すると元のデザインになります。'},
-   'zh-TW':{download:'下載材質主題 CSS',help:'在基礎權杖與元件 CSS 後載入共用材質 CSS，於 HTML 或父元素指定材質與明暗模式。七種材質皆為選用。省略 data-appearance 可保留原始設計。'}
+   en:{download:'Download material CSS',help:'Use the exact shared material CSS after the base tokens and component stylesheet. Choose a material and light/dark mode on your HTML or a containing element. Omit data-appearance to retain the original component design.'},
+   ko:{download:'소재 테마 CSS 다운로드',help:'기본 토큰과 컴포넌트 CSS 다음에 소재 CSS를 불러오세요. 무료 블록을 감싼 요소에 아래 속성을 지정합니다. 기본 디자인은 소재 CSS 없이 사용할 수 있습니다.'},
+   ja:{download:'素材テーマ CSS をダウンロード',help:'基本トークンとコンポーネントの CSS の後に素材 CSS を読み込み、ブロックを囲む要素に以下の属性を設定します。オリジナルでは素材 CSS は不要です。'},
+   'zh-TW':{download:'下載材質主題 CSS',help:'請在基礎權杖和元件 CSS 後載入材質 CSS，並將以下屬性套用至包住區塊的元素。原始樣式不需材質 CSS。'}
  }[lang];
- const {theme,setTheme,brand,setBrand}=useOutletContext<{theme:Mode;setTheme:(mode:Mode)=>void;brand:BrandTheme;setBrand:(brand:BrandTheme)=>void}>();
+ const {theme,setTheme}=useOutletContext<{theme:Mode;setTheme:(mode:Mode)=>void}>();
+ const blockThemes=themes.filter(t=>['base','hanji','celadon','najeon','moonlit-ink'].includes(t.id));
+ const [brand,setBrand]=useState<BrandTheme>('base');
+ const summary={
+   en:'Choose a finish for the two free blocks. Your documentation theme stays the same.',
+   ko:'무료 블록 두 개에 적용할 소재를 선택하세요. 문서 테마는 그대로 유지됩니다.',
+   ja:'無料ブロック用の素材を選びます。ドキュメントのテーマは変わりません。',
+   'zh-TW':'為兩個免費區塊選擇材質。文件主題將維持不變。'
+ }[lang];
+ const attributes=(brand==='base'?'':' data-appearance="'+brand+'"')+' data-theme="'+theme+'"';
+ const example=(brand==='base'?'':'<link rel="stylesheet" href="https://docs.ryuislabs.com/themes/materials.css">\n')+'<div'+attributes+'></div>';
  const [canvas,setCanvas]=useState<'desktop'|'mobile'>('desktop');
  const [block,setBlock]=useState<Block>('still-hero');
  const [action,setAction]=useState('');
@@ -27,7 +37,7 @@ export function FreeGallery() {
  const items=[{id:'still-hero' as const,name:c.heroName,desc:c.heroDesc},{id:'clear-pricing' as const,name:c.pricingName,desc:c.pricingDesc}];
  const selected=items.find(item=>item.id===block)!;
  const url=`https://docs.ryuislabs.com/registry/${block}.json`;
- const prompt=`${c.instruction}\n${url}\nhttps://docs.ryuislabs.com/registry/llms.txt`;
+ const prompt=`${c.instruction}\n${url}\nhttps://docs.ryuislabs.com/registry/llms.txt\n${example}`;
  const copyPrompt=async()=>{try{await navigator.clipboard.writeText(prompt);setCopyState(c.copied);}catch{setCopyState(c.copyError);}};
  const setSelected=(id:Block)=>{setBlock(id);setAction('');setCopyState('');};
  return <div className="free-gallery">
@@ -59,12 +69,12 @@ export function FreeGallery() {
    </section>
    <section className="gallery-exhibition" id="live-demo" aria-label={c.live}>
      <div className="gallery-section-heading"><h2>{selected.name}</h2><span className="gallery-live"><span aria-hidden="true">●</span> {c.live}</span></div>
-     <div className="material-overview"><p>{themeCopy[lang].summary}</p></div><div className="gallery-controls" aria-label={c.preview}>
+     <div className="material-overview"><p>{summary}</p></div><div className="gallery-controls" aria-label={c.preview}>
        <fieldset><legend>{c.mode}</legend><button type="button" aria-pressed={theme==='light'} onClick={()=>setTheme('light')}>{c.light}</button><button type="button" aria-pressed={theme==='dark'} onClick={()=>setTheme('dark')}>{c.dark}</button></fieldset>
-       <fieldset className="material-options"><legend>{themeCopy[lang].title}</legend>{themes.map(item=><button type="button" key={item.id} aria-pressed={brand===item.id} onClick={()=>setBrand(item.id)}><span className="material-swatch" data-theme-swatch={item.id} aria-hidden="true"/><span><strong>{item.name[lang]}</strong><small>{item.description[lang]}</small></span></button>)}</fieldset>
+       <fieldset className="material-options"><legend>{themeCopy[lang].title}</legend>{blockThemes.map(item=><button type="button" key={item.id} aria-pressed={brand===item.id} onClick={()=>{setBrand(item.id);setCopyState('')}}><span className="material-swatch" data-theme-swatch={item.id} aria-hidden="true"/><span><strong>{item.name[lang]}</strong><small>{item.description[lang]}</small></span></button>)}</fieldset>
        <fieldset><legend>{c.size}</legend><button type="button" aria-pressed={canvas==='desktop'} onClick={()=>setCanvas('desktop')}>{c.desktop}</button><button type="button" aria-pressed={canvas==='mobile'} onClick={()=>setCanvas('mobile')}>{c.mobile}</button></fieldset>
      </div>
-     <div className="gallery-stage"><div className={`gallery-canvas ${canvas}`} data-palette={brand}>
+     <div className="gallery-stage"><div className={`gallery-canvas ${canvas}`} data-palette={brand} data-theme={theme} data-appearance={brand==='base'?undefined:brand} data-appearance-reset={brand==='base'?true:undefined}>
        {block==='still-hero'?<StillHero title={c.heroTitle} description={c.heroDescription} copy={c.heroCopy} onExplore={()=>setAction(c.openDemo)}/>:
         <ClearPricing locale={lang} copy={c.pricingCopy} plans={[{id:'essential',title:c.plan1,monthly:0,yearly:0,description:c.plan1desc,features:c.features1},{id:'studio',title:c.plan2,monthly:12,yearly:120,description:c.plan2desc,features:c.features2,featured:true}]} onSelect={(id,billing)=>setAction(`${c.exampleSelection}: ${id==='studio'?c.plan2:c.plan1} · ${billing==='monthly'?c.pricingCopy.monthly:c.pricingCopy.yearly}`)}/>}
      </div></div>
@@ -72,7 +82,7 @@ export function FreeGallery() {
      <div className="gallery-download"><a className="gallery-primary" href={`/registry/${block}.json`} download>{c.download} ↓</a><button className="gallery-secondary" type="button" onClick={()=>void copyPrompt()}>{c.agent}</button><span role="status">{copyState}</span></div>
    </section>
    <section className="gallery-install"><h2>{c.install}</h2><p>{c.instruction}</p><pre tabIndex={0}>{prompt}</pre>
-     <p>{materialInstall.help}</p><pre tabIndex={0}>{'<link rel="stylesheet" href="https://docs.ryuislabs.com/themes/materials.css">\n<html data-appearance="celadon" data-theme="light">'}</pre><div className="gallery-install-links"><a href="/themes/materials.css" download="asharyu-material-themes.css">{materialInstall.download} ↓</a><a href="/registry/registry.json">{c.code} ↗</a><a href="/registry/llms.txt">{c.guides} ↗</a></div>
+     <p>{materialInstall.help}</p><pre tabIndex={0}>{example}</pre><div className="gallery-install-links"><a href="/themes/materials.css" download="asharyu-material-themes.css">{materialInstall.download} ↓</a><a href="/registry/registry.json">{c.code} ↗</a><a href="/registry/llms.txt">{c.guides} ↗</a></div>
    </section>
  </div>;
 }

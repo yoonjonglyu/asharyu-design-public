@@ -6,10 +6,20 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 const {chromium}=createRequire(new URL('../packages/web/package.json',import.meta.url))('playwright');
 const dist=fileURLToPath(new URL('../packages/docs/dist/',import.meta.url));
-const origin='http://localhost';
+import {createServer} from 'node:http';
+// Chromium can bypass intercepted requests when following <a download>.
+// Serve only the three public artifacts on an ephemeral loopback port.
+const downloads=new Set(['/registry/still-hero.json','/registry/clear-pricing.json','/themes/materials.css']);
+const server=createServer((req,res)=>{
+  if(!downloads.has(req.url)){res.writeHead(404);res.end();return;}
+  res.setHeader('Content-Type',req.url.endsWith('.css')?'text/css':'application/json');
+  res.end(readFileSync(join(dist,req.url.slice(1))));
+});
 const browser=await chromium.launch({channel:process.env.ASHARYU_BROWSER_CHANNEL});
 const screenshots=process.argv.includes('--screenshots')?mkdtempSync(join(tmpdir(),'asharyu-free-gallery-')):null;
 try {
+  await new Promise((resolve,reject)=>server.once('error',reject).listen(0,'127.0.0.1',resolve));
+  const origin='http://127.0.0.1:'+server.address().port;
   assert.deepEqual(readFileSync(join(dist,'blocks/index.html')),readFileSync(join(dist,'index.html')));
   assert.deepEqual(readFileSync(join(dist,'ai-command/index.html')),readFileSync(join(dist,'index.html')));
   assert.deepEqual(readdirSync(join(dist,'registry')).sort(),['clear-pricing.json','llms.txt','registry.json','still-hero.json']);
@@ -19,11 +29,19 @@ try {
   await page.route('**/*',route=>{
     const url=new URL(route.request().url());
     if(url.origin!==origin){external++;return route.abort();}
-    const file=route.request().isNavigationRequest()?(url.pathname.startsWith('/blocks')?'blocks/index.html':url.pathname.startsWith('/ai-command')?'ai-command/index.html':'index.html'):url.pathname.slice(1);
+    if(downloads.has(url.pathname))return route.continue();
+    const file=route.request().isNavigationRequest()&&!url.pathname.startsWith('/registry/')&&!url.pathname.startsWith('/themes/')?(url.pathname.startsWith('/blocks')?'blocks/index.html':url.pathname.startsWith('/ai-command')?'ai-command/index.html':'index.html'):url.pathname.slice(1);
     if(!/^[\w./-]+$/.test(file)||file.includes('..'))return route.abort();
     return route.fulfill({path:join(dist,file)});
   });
-  const palettes=['hanji','celadon','najeon','moonlit-ink','dancheong','maehwa','lotus'];
+  async function checkDownload(link,file){
+    const [download]=await Promise.all([page.waitForEvent('download'),link.click()]);
+    const bytes=readFileSync(await download.path());
+    assert.deepEqual(bytes,readFileSync(join(dist,file)),file+' download differs from production build');
+    if(file.startsWith('registry/'))assert.deepEqual(bytes,readFileSync(join(dist,'../public',file)));
+    await download.delete();
+  }
+  const palettes=['hanji','celadon','najeon','moonlit-ink'];
   const samples=[
     ['en','Space for what you create.','Make space for what matters.','Monthly'],
     ['ko','당신의 창작을 위한 여백.','소중한 것에 여백을.','월간'],
@@ -48,13 +66,14 @@ try {
       for(const mode of ['light','dark']){
         await page.locator('.gallery-controls fieldset').nth(0).locator('button').nth(mode==='light'?0:1).click();
         await page.waitForFunction(mode=>document.documentElement.dataset.theme===mode,mode);
+        await page.locator('.material-select select').selectOption('lotus');
         const colors=new Set();
         for(const palette of palettes){
           await page.locator('.material-options button').filter({has:page.locator('[data-theme-swatch="'+palette+'"]')}).click();
           const canvas=page.locator('.gallery-canvas');
           assert.equal(await canvas.getAttribute('data-palette'),palette);
-          assert.equal(await page.locator('html').getAttribute('data-appearance'),palette);
-          assert.equal(await page.locator('.material-select select').inputValue(),palette);
+          assert.equal(await page.locator('html').getAttribute('data-appearance'),'lotus');
+          assert.equal(await page.locator('.material-select select').inputValue(),'lotus');
           colors.add(await canvas.evaluate(el=>getComputedStyle(el.querySelector('.ash-btn')).backgroundColor));
           await page.locator('.gallery-controls fieldset').nth(2).locator('button').nth(1).click();
           assert.ok(await canvas.evaluate(el=>el.getBoundingClientRect().width<=391));
@@ -64,16 +83,20 @@ try {
           if(screenshots&&lang==='ko'&&width===1440&&mode==='dark')await page.screenshot({path:join(screenshots,palette+'-dark.png'),fullPage:true});
           checked++;
         }
-        assert.equal(colors.size,7,'material theme colors must actually differ');
+        assert.equal(colors.size,4,'material theme colors must actually differ');
         await page.locator('.material-options button').filter({has:page.locator('[data-theme-swatch="base"]')}).click();
-        assert.equal(await page.locator('html').getAttribute('data-appearance'),null);
+        assert.equal(await page.locator('html').getAttribute('data-appearance'),'lotus');
         assert.equal(await page.locator('.gallery-canvas').getAttribute('data-palette'),'base');
-        assert.equal(await page.locator('html').evaluate(el=>getComputedStyle(el).getPropertyValue('--asharyu-material-panel-radius').trim()),'');
+        assert.equal(await page.locator('.gallery-canvas').evaluate(el=>getComputedStyle(el).getPropertyValue('--asharyu-material-panel-radius').trim()),'');
         assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
         // Leave material selection unchanged for existing navigation persistence checks.
         await page.locator('.material-select select').selectOption('lotus');
         await page.locator('.gallery-controls fieldset').nth(2).locator('button').nth(0).click();
       }
+    }
+    if(lang==='en'){
+      await checkDownload(page.locator('.gallery-download a'),'registry/still-hero.json');
+      await checkDownload(page.locator('.gallery-install-links a[download]'),'themes/materials.css');
     }
     await page.locator('.gallery-canvas button').click();
     assert.ok((await page.locator('.gallery-action-status').innerText()).length>0);
@@ -83,8 +106,11 @@ try {
     await page.locator('.gallery-canvas .ash-btn').last().click();
     assert.ok((await page.locator('.gallery-action-status').innerText()).length>0);
     assert.equal(await page.locator('.gallery-download a').getAttribute('href'),'/registry/clear-pricing.json');
+    if(lang==='en')await checkDownload(page.locator('.gallery-download a'),'registry/clear-pricing.json');
+    await page.locator('.material-options button:has([data-theme-swatch="celadon"])').click();
     await page.locator('.gallery-download button').click();
     const clip=await page.evaluate(()=>navigator.clipboard.readText());
+    assert.ok(clip.includes('data-appearance="celadon"')&&clip.includes('themes/materials.css'));
     assert.ok(clip.includes('https://docs.ryuislabs.com/registry/clear-pricing.json'));
     if(screenshots)await page.screenshot({path:join(screenshots,lang+'-pricing-mobile.png'),fullPage:true});
   }
@@ -107,4 +133,4 @@ try {
   assert.equal(errors.length,0,errors.join('\n'));
   assert.equal(external,0,'unexpected external dependencies');
   console.log('Free gallery production checks passed:',checked,'language/mode/palette/width combinations; source and interactions verified.',screenshots||'');
-} finally { await browser.close(); }
+} finally { server.close();await browser.close(); }
