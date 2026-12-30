@@ -12,7 +12,7 @@ import 'asharyu-design-react/styles.css';
 import 'asharyu-design-token/themes.css';
 ```
 
-The original design is the default: leave data-appearance absent and set only data-theme. The documentation picker offers Original / 기본 followed by seven optional materials. When explicitly opting into a material, set both attributes on the same scope. Use the document root when overlays render outside your application container.
+The original design is the default: leave data-appearance absent and set only data-theme. For an Original preview inside a host that overrides semantic colors, an explicit data-appearance-reset together with data-theme restores the canonical active light/dark color values; keep data-appearance absent. It does not clear unrelated custom styles inherited from an appearance-decorated ancestor. The documentation picker offers Original / 기본 followed by seven optional materials. When explicitly opting into a material, set both attributes on the same scope. Use the document root when overlays render outside your application container.
 
 ```html
 <html lang="en" data-appearance="celadon" data-theme="light">
@@ -42,7 +42,7 @@ Run after building the token, Web, React and docs packages. On Windows the mater
 - `node scripts/verify-material-docs.mjs` captures six representative views across four languages, checks width and exercises the live modal using Enter and Escape.
 - `node scripts/verify-material-themes.mjs` checks 56 block renders and artwork decoding. `node scripts/verify-free-gallery.mjs` checks 112 gallery combinations and 16 teaser combinations with purchase and paid download controls absent.
 - `node scripts/verify-material-consumer.mjs` bundles the free registry sources against local packages. For an installed build run `node scripts/verify-package-consumer.mjs --offline` with cached dependencies, set ASHARYU_PACKED_CONSUMER to the reported installation directory and rerun the material consumer. It compares packed themes.css against the docs download byte for byte.
-- To check published pins, set that variable to a clean directory containing node_modules with React, React DOM and the three pinned registry packages. Run `node scripts/verify-material-consumer.mjs --standalone`. Both installed paths passed 14 material/mode combinations on React 19. These checks do not cover every prop or paid block.
+- To check published pins, set that variable to a clean directory containing node_modules with React, React DOM and the three pinned registry packages. Run `node scripts/verify-material-consumer.mjs --standalone`. Both installed paths passed 14 material/mode combinations on React 19. The 7 material families and Original were also compared between the public and private free gallery in 64 light/dark and 720/390 px cases: measured styles, text and dimensions matched and no overflow or page errors were detected. The screenshots were not compared pixel-by-pixel. These checks do not cover every prop or paid block.
 
 
 ## SVG provenance
@@ -55,4 +55,4 @@ Copied byte-for-byte from the original private gallery decorative assets used by
 
 - najeon-inlay.svg: converted from the original NajeonInlay SVG in the gallery's Appearance.tsx; identical geometry, fixed original motif palette, no third-party artwork. Used in the documentation exhibition header.
 
-The public docs build copies the generated stylesheet to /themes/materials.css. Dancheong, Maehwa and Lotus use new decorative vectors from packages/design-token/src/material-assets. The private gallery remains separate and its paid previews have not been verified.
+The public docs build copies the generated stylesheet to /themes/materials.css. Dancheong, Maehwa and Lotus use new decorative vectors from packages/design-token/src/material-assets. The private paid gallery remains separate. Only the public/free registry code and optional material stylesheet are shared with the two free gallery previews.

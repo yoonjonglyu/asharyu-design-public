@@ -21,3 +21,15 @@ test('all seven original or converted original vectors are self-contained and in
   }
   assert.equal(embedded.size,7);
 });
+
+test('explicit original appearance scope restores the canonical semantic palette',()=>{
+  const manifest=JSON.parse(read('../dist/token-manifest.json'));
+  for(const mode of ['light','dark']){
+    const selector='[data-appearance-reset][data-theme="'+mode+'"]:not([data-appearance])';
+    const rule=css.slice(css.indexOf(selector)).split('}')[0];
+    assert.ok(rule.startsWith(selector));
+    for(const entry of manifest.entries.filter(entry=>entry.role)){
+      assert.ok(rule.includes(entry.css+': '+entry[mode]+';'),entry.css);
+    }
+  }
+});

@@ -41,11 +41,15 @@ try{
   assert.equal(await page.evaluate(()=>!!customElements.get('ash-button')),true);
   const brands=['hanji','celadon','najeon','moonlit-ink','dancheong','maehwa','lotus'];
   const profiles=[];
+  // Wait for all material controls and panels, not just artwork visibility:
+  // lazy CSS and browser frame processing can leave a prior radius visible.
+  const panelRadii={'hanji':'4px','celadon':'32px','najeon':'0px','moonlit-ink':'0px','dancheong':'4px','maehwa':'4px 32px','lotus':'32px 32px 4px 4px'};
   for(const mode of ['light','dark']){
     for(const brand of brands){
       await page.locator('#scope').evaluate((el,v)=>{el.dataset.appearance=v.brand;el.dataset.theme=v.mode;},{brand,mode});
       await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
       await page.waitForFunction(expected=>getComputedStyle(document.querySelector("#root section div > svg")).visibility===expected,brand==="hanji"?"visible":"hidden",{timeout:3000});
+      await page.waitForFunction(expected=>getComputedStyle(document.querySelector('#root article')).borderRadius===expected,panelRadii[brand],{timeout:3000});
       const data=await page.locator('#root').evaluate(async el=>{
         const art=el.querySelector('section div:has(>svg)'),svg=art.querySelector('svg');
         const btn=el.querySelector('.ash-btn'),web=el.parentElement.querySelector('ash-button .ash-btn');
@@ -60,6 +64,7 @@ try{
       assert.equal(data.decoded.length,usesArt?1:0);
       assert.ok(data.decoded.every(Boolean),brand+' artwork');
       assert.equal(data.webRadius,data.radius,brand+' React/Web radius parity');
+      assert.equal(data.card,panelRadii[brand],brand+' stable panel radius');
       profiles.push({brand,mode,...data});
     }
   }

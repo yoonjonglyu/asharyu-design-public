@@ -4,13 +4,13 @@
   gap:var(--asharyu-spacing-spacious); font-family:var(--asharyu-font-family-sans);
 }
 .free-gallery *, .free-gallery *::before,.free-gallery *::after { box-sizing:border-box }
-.free-gallery h1,.free-gallery h2,.free-gallery p {margin:0}
-.free-gallery h1,.free-gallery h2 {font-family:var(--asharyu-font-family-serif);font-weight:400;line-height:1.18;word-break:keep-all;overflow-wrap:break-word}
-.free-gallery h1 {font-size:clamp(2rem,5vw,4rem);letter-spacing:-.04em}
-.free-gallery h2 {font-size:clamp(1.25rem,2.5vw,1.85rem)}
-.free-gallery button,.free-gallery a {font:inherit}
-.free-gallery button {cursor:pointer}
-.free-gallery :is(a,button):focus-visible {outline:2px solid var(--asharyu-color-semantic-action-sharp);outline-offset:3px}
+.free-gallery :is(h1,h2,p):not(.gallery-canvas *) {margin:0}
+.free-gallery :is(h1,h2):not(.gallery-canvas *) {font-family:var(--asharyu-font-family-serif);font-weight:400;line-height:1.18;word-break:keep-all;overflow-wrap:break-word}
+.free-gallery h1:not(.gallery-canvas *) {font-size:clamp(2rem,5vw,4rem);letter-spacing:-.04em}
+.free-gallery h2:not(.gallery-canvas *) {font-size:clamp(1.25rem,2.5vw,1.85rem)}
+.free-gallery :is(button,a):not(.gallery-canvas *) {font:inherit}
+.free-gallery button:not(.gallery-canvas *) {cursor:pointer}
+.free-gallery :is(a,button):not(.gallery-canvas *):focus-visible {outline:2px solid var(--asharyu-color-semantic-action-sharp);outline-offset:3px}
 .free-gallery-hero {display:grid;grid-template-columns:minmax(0,1fr) minmax(0, .8fr);min-height:256px;border-bottom:var(--gallery-line);gap:var(--asharyu-spacing-base);align-items:stretch}
 .gallery-intro {padding:var(--asharyu-spacing-void) 0 var(--asharyu-spacing-spacious);display:grid;gap:var(--asharyu-spacing-base);align-content:center}
 .gallery-kicker {font-size:var(--asharyu-font-semantic-caption);letter-spacing:.16em;font-weight:600;color:var(--asharyu-color-semantic-info-soft)}

@@ -1,0 +1,2 @@
+# Preserve the exact bytes consumed by the verified free registry snapshot.
+/packages/docs/public/registry/** -text
