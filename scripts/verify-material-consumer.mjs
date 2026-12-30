@@ -5,6 +5,14 @@ import {join,basename} from 'node:path';
 import {createRequire} from 'node:module';
 import {fileURLToPath} from 'node:url';
 import {installFreeBlocks} from './free-blocks.mjs';
+// Browsers/bundlers serialize equivalent opaque sRGB colors as rgb() or
+// color(srgb ...). Compare their actual eight-bit channels, not string spelling.
+function colorKey(value){
+ if(typeof value!=='string')return value;
+ const match=value.match(/^color\(srgb ([\d.]+) ([\d.]+) ([\d.]+)\)$/);
+ if(match)return 'rgb('+match.slice(1).map(n=>Math.round(Number(n)*255)).join(', ')+')';
+ return value;
+}
 const root=fileURLToPath(new URL('../',import.meta.url));
 const work=mkdtempSync(join(tmpdir(),'asharyu-material-consumer-'));
 const modules=join(work,'node_modules');mkdirSync(modules);
@@ -68,7 +76,7 @@ try{
       },{material,mode,key,width});
       for(const [role,value] of Object.entries(actual)){
         if(typeof value==='object'){
-          for(const [field,v] of Object.entries(value))if(v!==reference[role]?.[field])mismatches.push([material,mode,key,width,role,field,v,reference[role]?.[field]]);
+          for(const [field,v] of Object.entries(value))if((['bg','color','border'].includes(field)?colorKey(v):v)!==(['bg','color','border'].includes(field)?colorKey(reference[role]?.[field]):reference[role]?.[field]))mismatches.push([material,mode,key,width,role,field,v,reference[role]?.[field]]);
         }else if(value!==reference[role])mismatches.push([material,mode,key,width,role,value,reference[role]]);
       }
     }
